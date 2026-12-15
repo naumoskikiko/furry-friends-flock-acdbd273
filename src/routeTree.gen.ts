@@ -37,6 +37,13 @@ import { Route as ProviderIdRouteImport } from './routes/provider/$id'
 import { Route as StoreIdRouteImport } from './routes/store/$id'
 import { Route as TagTagRouteImport } from './routes/tag/$tag'
 import { Route as UserUsernameRouteImport } from './routes/user/$username'
+import { Route as ApiPublicPlacesRouteImport } from './routes/api/public/places'
+import { Route as ApiPublicProductsRouteImport } from './routes/api/public/products'
+import { Route as ApiPublicStoresRouteImport } from './routes/api/public/stores'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicPlacesIdRouteImport } from './routes/api/public/places.$id'
+import { Route as ApiPublicProductsIdRouteImport } from './routes/api/public/products.$id'
+import { Route as ApiPublicStoresIdRouteImport } from './routes/api/public/stores.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -178,6 +185,41 @@ const UserUsernameRoute = UserUsernameRouteImport.update({
   path: '/user/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPlacesRoute = ApiPublicPlacesRouteImport.update({
+  id: '/api/public/places',
+  path: '/api/public/places',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProductsRoute = ApiPublicProductsRouteImport.update({
+  id: '/api/public/products',
+  path: '/api/public/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStoresRoute = ApiPublicStoresRouteImport.update({
+  id: '/api/public/stores',
+  path: '/api/public/stores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPlacesIdRoute = ApiPublicPlacesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicPlacesRoute,
+} as any)
+const ApiPublicProductsIdRoute = ApiPublicProductsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicProductsRoute,
+} as any)
+const ApiPublicStoresIdRoute = ApiPublicStoresIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicStoresRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -208,6 +250,13 @@ export interface FileRoutesByFullPath {
   '/tag/$tag': typeof TagTagRoute
   '/user/$username': typeof UserUsernameRoute
   '/legal/': typeof LegalIndexRoute
+  '/api/public/places': typeof ApiPublicPlacesRouteWithChildren
+  '/api/public/products': typeof ApiPublicProductsRouteWithChildren
+  '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/places/$id': typeof ApiPublicPlacesIdRoute
+  '/api/public/products/$id': typeof ApiPublicProductsIdRoute
+  '/api/public/stores/$id': typeof ApiPublicStoresIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -238,6 +287,13 @@ export interface FileRoutesByTo {
   '/tag/$tag': typeof TagTagRoute
   '/user/$username': typeof UserUsernameRoute
   '/legal': typeof LegalIndexRoute
+  '/api/public/places': typeof ApiPublicPlacesRouteWithChildren
+  '/api/public/products': typeof ApiPublicProductsRouteWithChildren
+  '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/places/$id': typeof ApiPublicPlacesIdRoute
+  '/api/public/products/$id': typeof ApiPublicProductsIdRoute
+  '/api/public/stores/$id': typeof ApiPublicStoresIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -269,6 +325,13 @@ export interface FileRoutesById {
   '/tag/$tag': typeof TagTagRoute
   '/user/$username': typeof UserUsernameRoute
   '/legal/': typeof LegalIndexRoute
+  '/api/public/places': typeof ApiPublicPlacesRouteWithChildren
+  '/api/public/products': typeof ApiPublicProductsRouteWithChildren
+  '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/places/$id': typeof ApiPublicPlacesIdRoute
+  '/api/public/products/$id': typeof ApiPublicProductsIdRoute
+  '/api/public/stores/$id': typeof ApiPublicStoresIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -301,6 +364,13 @@ export interface FileRouteTypes {
     | '/tag/$tag'
     | '/user/$username'
     | '/legal/'
+    | '/api/public/places'
+    | '/api/public/products'
+    | '/api/public/stores'
+    | '/api/public/version'
+    | '/api/public/places/$id'
+    | '/api/public/products/$id'
+    | '/api/public/stores/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -331,6 +401,13 @@ export interface FileRouteTypes {
     | '/tag/$tag'
     | '/user/$username'
     | '/legal'
+    | '/api/public/places'
+    | '/api/public/products'
+    | '/api/public/stores'
+    | '/api/public/version'
+    | '/api/public/places/$id'
+    | '/api/public/products/$id'
+    | '/api/public/stores/$id'
   id:
     | '__root__'
     | '/'
@@ -361,6 +438,13 @@ export interface FileRouteTypes {
     | '/tag/$tag'
     | '/user/$username'
     | '/legal/'
+    | '/api/public/places'
+    | '/api/public/products'
+    | '/api/public/stores'
+    | '/api/public/version'
+    | '/api/public/places/$id'
+    | '/api/public/products/$id'
+    | '/api/public/stores/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -392,6 +476,10 @@ export interface RootRouteChildren {
   TagTagRoute: typeof TagTagRoute
   UserUsernameRoute: typeof UserUsernameRoute
   LegalIndexRoute: typeof LegalIndexRoute
+  ApiPublicPlacesRoute: typeof ApiPublicPlacesRouteWithChildren
+  ApiPublicProductsRoute: typeof ApiPublicProductsRouteWithChildren
+  ApiPublicStoresRoute: typeof ApiPublicStoresRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -592,8 +680,92 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/places': {
+      id: '/api/public/places'
+      path: '/api/public/places'
+      fullPath: '/api/public/places'
+      preLoaderRoute: typeof ApiPublicPlacesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/products': {
+      id: '/api/public/products'
+      path: '/api/public/products'
+      fullPath: '/api/public/products'
+      preLoaderRoute: typeof ApiPublicProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/stores': {
+      id: '/api/public/stores'
+      path: '/api/public/stores'
+      fullPath: '/api/public/stores'
+      preLoaderRoute: typeof ApiPublicStoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/places/$id': {
+      id: '/api/public/places/$id'
+      path: '/$id'
+      fullPath: '/api/public/places/$id'
+      preLoaderRoute: typeof ApiPublicPlacesIdRouteImport
+      parentRoute: typeof ApiPublicPlacesRoute
+    }
+    '/api/public/products/$id': {
+      id: '/api/public/products/$id'
+      path: '/$id'
+      fullPath: '/api/public/products/$id'
+      preLoaderRoute: typeof ApiPublicProductsIdRouteImport
+      parentRoute: typeof ApiPublicProductsRoute
+    }
+    '/api/public/stores/$id': {
+      id: '/api/public/stores/$id'
+      path: '/$id'
+      fullPath: '/api/public/stores/$id'
+      preLoaderRoute: typeof ApiPublicStoresIdRouteImport
+      parentRoute: typeof ApiPublicStoresRoute
+    }
   }
 }
+
+interface ApiPublicPlacesRouteChildren {
+  ApiPublicPlacesIdRoute: typeof ApiPublicPlacesIdRoute
+}
+
+const ApiPublicPlacesRouteChildren: ApiPublicPlacesRouteChildren = {
+  ApiPublicPlacesIdRoute: ApiPublicPlacesIdRoute,
+}
+
+const ApiPublicPlacesRouteWithChildren = ApiPublicPlacesRoute._addFileChildren(
+  ApiPublicPlacesRouteChildren,
+)
+
+interface ApiPublicProductsRouteChildren {
+  ApiPublicProductsIdRoute: typeof ApiPublicProductsIdRoute
+}
+
+const ApiPublicProductsRouteChildren: ApiPublicProductsRouteChildren = {
+  ApiPublicProductsIdRoute: ApiPublicProductsIdRoute,
+}
+
+const ApiPublicProductsRouteWithChildren =
+  ApiPublicProductsRoute._addFileChildren(ApiPublicProductsRouteChildren)
+
+interface ApiPublicStoresRouteChildren {
+  ApiPublicStoresIdRoute: typeof ApiPublicStoresIdRoute
+}
+
+const ApiPublicStoresRouteChildren: ApiPublicStoresRouteChildren = {
+  ApiPublicStoresIdRoute: ApiPublicStoresIdRoute,
+}
+
+const ApiPublicStoresRouteWithChildren = ApiPublicStoresRoute._addFileChildren(
+  ApiPublicStoresRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -624,6 +796,10 @@ const rootRouteChildren: RootRouteChildren = {
   TagTagRoute: TagTagRoute,
   UserUsernameRoute: UserUsernameRoute,
   LegalIndexRoute: LegalIndexRoute,
+  ApiPublicPlacesRoute: ApiPublicPlacesRouteWithChildren,
+  ApiPublicProductsRoute: ApiPublicProductsRouteWithChildren,
+  ApiPublicStoresRoute: ApiPublicStoresRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

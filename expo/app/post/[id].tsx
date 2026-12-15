@@ -1,8 +1,9 @@
-import { Stack, useLocalSearchParams } from "expo-router";
-import { Platform, ScrollView, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PostCard } from "@/components/PostCard";
+import { ScreenHeader } from "@/components/ScreenHeader";
 import { Text } from "@/components/ui/Text";
 import { getPost } from "@/lib/feed-data";
 import { readable } from "@/lib/layout";
@@ -13,21 +14,10 @@ export default function PostScreen() {
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const post = getPost(id);
-  const webHeader = Platform.OS === "web" ? { backgroundColor: colors.background } : undefined;
 
   return (
     <>
-      <Stack.Screen
-        options={{
-          headerShown: true,
-          title: "Photo",
-          headerBackButtonDisplayMode: "minimal",
-          headerShadowVisible: false,
-          headerStyle: webHeader,
-          headerTitleStyle: { fontFamily: "Nunito_700Bold" },
-          contentStyle: { backgroundColor: colors.background },
-        }}
-      />
+      <ScreenHeader title={"Photo"} />
       {post ? (
         <ScrollView
           contentInsetAdjustmentBehavior="automatic"

@@ -11,6 +11,8 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { readFileSync } from "fs";
 import path from "path";
 
+import { apiContractPlugin } from "./scripts/api-contract";
+
 // Read the app version from package.json at build time. Falls back to "0.0.0"
 // if the file can't be parsed for any reason — never block the build on this.
 function readAppVersion(): string {
@@ -36,6 +38,8 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    // Regenerates the phone app's typed client whenever a route under src/routes/api/public changes.
+    plugins: [apiContractPlugin()],
     build: {
       assetsInlineLimit: 4096,
       chunkSizeWarningLimit: 1000,

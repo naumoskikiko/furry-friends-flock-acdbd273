@@ -12,7 +12,11 @@
 ## Phone app (Expo, `expo/`)
 
 - The phone app lives in `expo/` (Expo Router + NativeWind); the web app stays in `src/`. Why: one project ships both, sharing the same Lovable Cloud backend.
-- Screens read people, pets and posts only through the helpers in `expo/lib/feed-data.ts`, never from inline arrays. Why: that module is the single seam to swap example data for the generated phone API client.
+- The phone reads and writes backend data only through operations under `src/routes/api/public/` (zod schemas in `src/lib/api-schemas/`) called via the generated `expo/lib/api.gen.ts`; run `bun run gen:api` after changing one. Why: installed phone builds depend on those schemas, and direct table calls from the phone are invisible to the compatibility check.
+- Feed, profile and photo screens still read example data, only through the helpers in `expo/lib/feed-data.ts`. Why: that module is the single seam to swap for real operations once sign-in exists.
+- Phone screens load with `useLoad` from `expo/lib/use-load.ts` and show `SkeletonRows`/`SkeletonGrid`/`LoadProblemView`. Why: every wait keeps the layout's shape and every failure offers a retry.
+- Cart rules (stock limit, subtotal, MKD format) live in `expo/lib/cart-math.ts` with tests in `cart-math.test.ts` (`bun test lib` from `expo/`); `expo/lib/cart.ts` only stores and publishes. Why: money rules stay pure and tested.
+- A SELECT policy that calls `has_role` is `TO authenticated`, with a separate `TO anon` policy holding only the public condition. Why: `has_role` is revoked from signed-out visitors, so one shared policy fails every signed-out read.
 - Likes and follows go through `expo/lib/social.ts` (optimistic, persisted on the phone). Why: every tap is answered at once; the server call is added behind the same functions.
 - Text weight is chosen with the font family classes (`font-body`, `font-strong`, `font-heavy`, `font-brand`), never `font-bold`/`font-semibold`. Why: Nunito loads one file per weight and a weight class falls back to the system face on Android.
 - Tabs are declared once in `expo/lib/tabs.ts` and mapped by both `(tabs)/_layout.tsx` (native) and `_layout.web.tsx` (Quick view). Why: the two layouts must not drift.

@@ -11,5 +11,7 @@ export type AppTab = {
 // The one list both tab layouts map over, so Quick view and the phones cannot drift apart.
 export const TABS: AppTab[] = [
   { name: "index", title: "Feed", sf: { default: "house", selected: "house.fill" }, md: "home", web: "home" },
+  { name: "explore", title: "Explore", sf: { default: "map", selected: "map.fill" }, md: "map", web: "map" },
+  { name: "market", title: "Market", sf: { default: "bag", selected: "bag.fill" }, md: "shopping_bag", web: "shopping_bag" },
   { name: "profile", title: "Profile", sf: { default: "person", selected: "person.fill" }, md: "person", web: "person" },
 ];
