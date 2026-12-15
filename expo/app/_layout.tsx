@@ -1,7 +1,9 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { Nunito_500Medium, Nunito_700Bold, Nunito_800ExtraBold, Nunito_900Black } from "@expo-google-fonts/nunito";
 import Constants from "expo-constants";
+import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -57,6 +59,7 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const [fontsReady, fontsFailed] = useFonts({ Nunito_500Medium, Nunito_700Bold, Nunito_800ExtraBold, Nunito_900Black });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -72,6 +75,8 @@ export default function RootLayout() {
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
   if (!entranceReady) return null;
+  // The app opens in the system face if the brand face cannot load, never on a blank screen.
+  if (!fontsReady && !fontsFailed) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.

@@ -2,41 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. iOS system colors, with the
-   accents from Apple's increased-contrast set and a darker light muted text so every pairing clears 4.5:1. */
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex.
+   PetKeep: every photo wears its pet's name tag. Pet Orange for hearts and actions, Keep olive for the pet tag. */
 @layer base {
   :root {
-    --background: 242 242 247;
-    --foreground: 0 0 0;
-    --card: 255 255 255;
-    --card-foreground: 0 0 0;
-    --primary: 0 64 221;
-    --primary-foreground: 255 255 255;
-    --secondary: 229 229 234;
-    --secondary-foreground: 0 0 0;
-    --muted: 229 229 234;
-    --muted-foreground: 92 92 97;
-    --destructive: 215 0 21;
+    --background: 255 255 255;
+    --foreground: 43 31 23;
+    --card: 250 247 245;
+    --card-foreground: 43 31 23;
+    --primary: 235 106 18;
+    --primary-foreground: 43 31 23;
+    --secondary: 244 240 237;
+    --secondary-foreground: 43 31 23;
+    --muted: 244 240 237;
+    --muted-foreground: 110 98 90;
+    --destructive: 200 30 30;
     --destructive-foreground: 255 255 255;
-    --border: 231 231 232;
-    --input: 229 229 234;
+    --border: 232 227 223;
+    --input: 244 240 237;
+    --keep: 79 122 42;
   }
 
   .dark:root {
-    --background: 0 0 0;
-    --foreground: 255 255 255;
-    --card: 28 28 30;
-    --card-foreground: 255 255 255;
-    --primary: 64 156 255;
-    --primary-foreground: 0 0 0;
-    --secondary: 44 44 46;
-    --secondary-foreground: 255 255 255;
-    --muted: 44 44 46;
-    --muted-foreground: 152 152 157;
-    --destructive: 255 69 58;
+    --background: 20 16 13;
+    --foreground: 250 245 240;
+    --card: 31 26 22;
+    --card-foreground: 250 245 240;
+    --primary: 245 138 58;
+    --primary-foreground: 33 20 10;
+    --secondary: 43 37 32;
+    --secondary-foreground: 250 245 240;
+    --muted: 43 37 32;
+    --muted-foreground: 176 165 156;
+    --destructive: 255 99 88;
     --destructive-foreground: 0 0 0;
-    --border: 56 56 58;
-    --input: 44 44 46;
+    --border: 56 49 43;
+    --input: 43 37 32;
+    --keep: 163 204 120;
   }
 }
 
