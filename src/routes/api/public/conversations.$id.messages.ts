@@ -113,6 +113,19 @@ export const Route = createFileRoute("/api/public/conversations/$id/messages")({
         }),
         output: Message,
         handler: async ({ input, supabase, userId }) => {
+          // A phone that never got the answer sends the same message again: it is saved once.
+          const earlier = await supabase
+            .from("messages")
+            .select(MESSAGE_COLUMNS)
+            .eq("conversation_id", input.id)
+            .eq("sender_id", userId)
+            .eq("metadata->>client_temp_id", input.clientTempId)
+            .order("created_at")
+            .limit(1);
+          if (earlier.error) throw earlier.error;
+          const saved = earlier.data[0];
+          if (saved) return toMessage(saved as MessageRow, userId, new Map());
+
           const { data, error } = await supabase
             .from("messages")
             .insert({

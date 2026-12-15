@@ -129,6 +129,7 @@ export default function ChatScreen() {
   const [sheet, setSheet] = useState<{ title: string; actions: SheetAction[] } | null>(null);
   const run = useRef(0);
   const wentBack = useRef(false);
+  const markedOnOpen = useRef(false);
 
   const refresh = useCallback(async () => {
     if (!userId) return;
@@ -142,7 +143,13 @@ export default function ChatScreen() {
       if (!wentBack.current) setOlder(page.older);
       setProblem(undefined);
       setReady(true);
-      if (page.messages.some((message) => !message.mine && !message.seen)) markConversationRead({ id }).catch(() => {});
+      // Once each time the chat is opened, whatever the newest page holds: unread messages can be further back.
+      if (!markedOnOpen.current || page.messages.some((message) => !message.mine && !message.seen)) {
+        markedOnOpen.current = true;
+        markConversationRead({ id }).catch(() => {
+          markedOnOpen.current = false;
+        });
+      }
     } catch (error) {
       if (run.current !== mine) return;
       if (error instanceof ApiError && error.status === 404) setMissing(true);
@@ -153,6 +160,7 @@ export default function ChatScreen() {
   useMessagesDoorbell(userId, () => void refresh());
   useFocusEffect(
     useCallback(() => {
+      markedOnOpen.current = false;
       void refresh();
     }, [refresh]),
   );
@@ -203,9 +211,16 @@ export default function ChatScreen() {
       toast.show({ message: `${name} couldn't be blocked. Try again.` });
       return;
     }
+    // Everything they wrote leaves the screen, older pages included.
+    setMessages((held) => held.filter((message) => message.senderId !== personId));
+    const showAgain = () => {
+      // Start from the newest page again, so their messages come back in order.
+      wentBack.current = false;
+      return refresh();
+    };
     toast.show({
       message: `${name} blocked`,
-      action: { label: "Undo", onPress: () => void unblockPerson({ userId: personId }).then(refresh, refresh) },
+      action: { label: "Undo", onPress: () => void unblockPerson({ userId: personId }).then(showAgain, showAgain) },
     });
     // A chat between two closes; in a group their messages drop out of view.
     if (info && !info.isGroup && router.canGoBack()) router.back();

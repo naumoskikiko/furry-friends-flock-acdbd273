@@ -3,9 +3,52 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { supabase } from "@/integrations/supabase/client";
 
 import { acceptTerms, getMe } from "./api.gen";
-import { signIn, signOut, useSession } from "./supabase-auth";
+import type { Session } from "@supabase/supabase-js";
+import { useEffect, useState } from "react";
 
-export { signOut, useSession };
+import { signIn, signOut, useSession as useStoredSession } from "./supabase-auth";
+
+export { signOut };
+
+// Accounts this run of the app has confirmed may be signed in on the phone. A session the phone merely kept from
+// last time is not trusted until it is checked again: two-step sign-in may have been turned on since.
+const allowed = new Set<string>();
+
+/** The signed-in person, once their account is confirmed as one the phone may sign in. Until then it is loading. */
+export function useSession(): { session: Session | null; loading: boolean } {
+  const { session, loading } = useStoredSession();
+  const userId = session?.user.id;
+  const [, setChecked] = useState(0);
+
+  useEffect(() => {
+    if (!userId || allowed.has(userId)) return;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = async () => {
+      try {
+        const me = await getMe();
+        if (stopped) return;
+        if (me.twoFactorEnabled) {
+          await signOut();
+          return;
+        }
+        allowed.add(userId);
+        setChecked((count) => count + 1);
+      } catch {
+        // No answer means no access yet; ask again shortly.
+        if (!stopped) timer = setTimeout(() => void check(), 5000);
+      }
+    };
+    void check();
+    return () => {
+      stopped = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [userId]);
+
+  if (userId && !allowed.has(userId)) return { session: null, loading: true };
+  return { session, loading };
+}
 
 // Someone who agreed to the terms while signing up, but has to confirm their email before the agreement can be saved.
 const PENDING_TERMS_KEY = "petkeep.terms.pending";
@@ -21,6 +64,7 @@ export async function signInWithEmail(email: string, password: string): Promise<
       await signOut();
       return "two-step";
     }
+    allowed.add(me.userId);
     const pending = await AsyncStorage.getItem(PENDING_TERMS_KEY);
     if (pending && sameEmail(pending, email)) {
       await acceptTerms();

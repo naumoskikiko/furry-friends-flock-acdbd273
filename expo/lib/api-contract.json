@@ -1616,7 +1616,7 @@
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/routes/api/public/blocks.$userId.ts": "sha256:a69f165b05994e7d8ea258ac6b507405f075e567d052001acd7b9ff984d26b73",
     "src/routes/api/public/blocks.ts": "sha256:08039ec082d2ae329fc55f2952ab5a25f5f5662f4dc81c9eac46d52f420d67c6",
-    "src/routes/api/public/conversations.$id.messages.ts": "sha256:8c7056ec2b216c3734dff3012e358d7508df14d8bdb14167dbb60c1ed18ee9ce",
+    "src/routes/api/public/conversations.$id.messages.ts": "sha256:ded5e3f63bdec5927d79872bad9326f2cdbbc8e1f67c3db6ecaba9457b5dd5e4",
     "src/routes/api/public/conversations.$id.read.ts": "sha256:2b87f5ed7f5b9beec84b772d982f9641b2d4ee613b9d3398d11b82b090f85740",
     "src/routes/api/public/conversations.ts": "sha256:86693d33b36dcf00d8edf8933848cc4f0430e7444b4a05bff0d8a9e46aafaec6",
     "src/routes/api/public/legal.$slug.ts": "sha256:00478cce7c7873a6a94f2212e209674fda067e2fba622790b778b3ce75ee9418",
