@@ -25,3 +25,19 @@ export const PLACE_FILTERS: { label: string; value: string | undefined }[] = [
   { label: "Parks", value: "park" },
   { label: "Cafes", value: "cafe" },
 ];
+
+// The kinds Explore lists under their own heading, in the order people look for them.
+export const PLACE_SECTIONS: { category: string; title: string }[] = [
+  { category: "pet-shop", title: "Pet stores" },
+  { category: "vet", title: "Vets" },
+  { category: "park", title: "Parks" },
+  { category: "grooming", title: "Grooming" },
+  { category: "cafe", title: "Pet-friendly cafes" },
+];
+
+/** True when the typed text is in the place's name, its kind or its address. */
+export function placeMatches(place: { name: string; category: string; address: string | null }, text: string): boolean {
+  const q = text.trim().toLowerCase();
+  if (!q) return true;
+  return [place.name, placeKind(place.category).label, place.address ?? ""].some((field) => field.toLowerCase().includes(q));
+}

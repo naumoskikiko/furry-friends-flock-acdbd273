@@ -4,7 +4,9 @@
 - [x] Phone app for iPhone and Android: feed, profiles, photo page, likes and follows, with example posts
 - [x] Phone app: Explore (places) and Market (products, stores, cart on the phone) on real PetKeep data
 - [ ] Phone app: ordering and payment from the cart — comes after sign-in
-- [ ] Phone app: a map in Explore — needs a new phone build, not yet started
+- [x] Phone app: Explore like the web — map with your position, full-screen map, nearby sections with distances, search for places and people (shows on phones after the next phone build; only tried in Quick view)
+- [ ] Phone app: Find My Pet (trackers and their paid plans) — not built; paid plans in a store app must go through the stores' own purchases
+- [ ] Phone app: searching posts from Explore — waits for real posts on the phone
 - [x] Phone app: Chat (list, conversation, new chat, live updates, report and block) with email sign-in, sign-up, account deletion and the legal texts
 - [ ] Phone app: real PetKeep posts and profiles in place of the example ones (sign-in now exists)
 - [ ] Phone app: chat extras the web has (photos, voice, replies, editing, groups management, typing, opening shared posts)
