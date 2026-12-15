@@ -13,10 +13,9 @@ export function useStoreFollowers(storeId: string | null) {
   const refresh = useCallback(async () => {
     if (!storeId) { setFollowerCount(0); setIsFollowing(false); setLoading(false); return; }
 
-    const { count } = await fromTable("store_followers")
-      .select("*", { count: "exact", head: true })
-      .eq("store_id", storeId);
-    setFollowerCount(count || 0);
+    // People can only read their own follows, so the total comes from a count function.
+    const { data: count } = await supabase.rpc("store_follower_count", { _store_id: storeId });
+    setFollowerCount(count ?? 0);
 
     if (user) {
       const { data } = await fromTable("store_followers")

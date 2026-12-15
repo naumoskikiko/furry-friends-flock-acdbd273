@@ -620,7 +620,25 @@ export function generateTimeSlots(startTime: string, endTime: string, durationMi
   return slots;
 }
 
-// --- Blocked slots management ---
+// --- Blocked times as a customer sees them: dates and times only, never the provider's reason ---
+export type BlockedTime = Pick<BlockedSlot, "blocked_date" | "blocked_time" | "block_type">;
+
+export function useProviderBlockedTimes(providerId: string | null) {
+  const [blockedSlots, setBlockedSlots] = useState<BlockedTime[]>([]);
+
+  useEffect(() => {
+    if (!providerId) { setBlockedSlots([]); return; }
+    let cancelled = false;
+    supabase.rpc("get_provider_blocked_times", { _provider_id: providerId }).then(({ data }) => {
+      if (!cancelled) setBlockedSlots(data ?? []);
+    });
+    return () => { cancelled = true; };
+  }, [providerId]);
+
+  return { blockedSlots };
+}
+
+// --- Blocked slots management (the provider's own dashboard) ---
 export function useProviderBlockedSlots(providerId: string | null) {
   const [blockedSlots, setBlockedSlots] = useState<BlockedSlot[]>([]);
 

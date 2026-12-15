@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Switch } from "@/components/ui/switch";
 import { useAuth } from "@/contexts/AuthContext";
 
-import { useBooking, useProviderAvailability, useProviderBookedSlots, useProviderBlockedSlots, useTrainingPackages, useUserTrainingPackages, generateTimeSlots, calculateNights, CATEGORIES, getBookingTypeForCategory, type CareProvider, type CareService, type BookingType, type TrainingPackage, type UserTrainingPackage } from "@/hooks/useCare";
+import { useBooking, useProviderAvailability, useProviderBookedSlots, useProviderBlockedTimes, useTrainingPackages, useUserTrainingPackages, generateTimeSlots, calculateNights, CATEGORIES, getBookingTypeForCategory, type CareProvider, type CareService, type BookingType, type TrainingPackage, type UserTrainingPackage } from "@/hooks/useCare";
 import { useProcessPayment, calculateFees } from "@/hooks/usePayments";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -79,7 +79,7 @@ const BookingModal = ({ provider, initialService, services, onClose, onSuccess }
   
   const availability = useProviderAvailability(provider.id);
   const { bookedDates, bookedTimeSlots } = useProviderBookedSlots(provider.id);
-  const { blockedSlots } = useProviderBlockedSlots(provider.id);
+  const { blockedSlots } = useProviderBlockedTimes(provider.id);
 
   const bookingType = getBookingTypeForCategory(provider.category);
   const isTrainer = provider.category === "trainer";

@@ -3900,6 +3900,14 @@ export type Database = {
         Args: { _user_id: string }
         Returns: boolean
       }
+      get_provider_blocked_times: {
+        Args: { _provider_id: string }
+        Returns: {
+          block_type: string
+          blocked_date: string
+          blocked_time: string
+        }[]
+      }
       get_store_owner_orders: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -3992,6 +4000,7 @@ export type Database = {
         Args: { _product_id: string; _quantity: number }
         Returns: boolean
       }
+      store_follower_count: { Args: { _store_id: string }; Returns: number }
       tracker_has_active_sub: {
         Args: { _tracker_id: string }
         Returns: boolean
@@ -3999,6 +4008,10 @@ export type Database = {
       user_owns_order_items: {
         Args: { _order_id: string; _user_id: string }
         Returns: boolean
+      }
+      users_who_blocked_me: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
       }
     }
     Enums: {
