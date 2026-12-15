@@ -42,6 +42,7 @@ import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicPeopleRouteImport } from './routes/api/public/people'
 import { Route as ApiPublicPlacesRouteImport } from './routes/api/public/places'
+import { Route as ApiPublicPostsRouteImport } from './routes/api/public/posts'
 import { Route as ApiPublicProductsRouteImport } from './routes/api/public/products'
 import { Route as ApiPublicStoresRouteImport } from './routes/api/public/stores'
 import { Route as ApiPublicTermsRouteImport } from './routes/api/public/terms'
@@ -226,6 +227,11 @@ const ApiPublicPlacesRoute = ApiPublicPlacesRouteImport.update({
   path: '/api/public/places',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPostsRoute = ApiPublicPostsRouteImport.update({
+  id: '/api/public/posts',
+  path: '/api/public/posts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicProductsRoute = ApiPublicProductsRouteImport.update({
   id: '/api/public/products',
   path: '/api/public/products',
@@ -356,6 +362,7 @@ export interface FileRoutesByFullPath {
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/people': typeof ApiPublicPeopleRoute
   '/api/public/places': typeof ApiPublicPlacesRouteWithChildren
+  '/api/public/posts': typeof ApiPublicPostsRoute
   '/api/public/products': typeof ApiPublicProductsRouteWithChildren
   '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
   '/api/public/terms': typeof ApiPublicTermsRoute
@@ -409,6 +416,7 @@ export interface FileRoutesByTo {
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/people': typeof ApiPublicPeopleRoute
   '/api/public/places': typeof ApiPublicPlacesRouteWithChildren
+  '/api/public/posts': typeof ApiPublicPostsRoute
   '/api/public/products': typeof ApiPublicProductsRouteWithChildren
   '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
   '/api/public/terms': typeof ApiPublicTermsRoute
@@ -463,6 +471,7 @@ export interface FileRoutesById {
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/people': typeof ApiPublicPeopleRoute
   '/api/public/places': typeof ApiPublicPlacesRouteWithChildren
+  '/api/public/posts': typeof ApiPublicPostsRoute
   '/api/public/products': typeof ApiPublicProductsRouteWithChildren
   '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
   '/api/public/terms': typeof ApiPublicTermsRoute
@@ -518,6 +527,7 @@ export interface FileRouteTypes {
     | '/api/public/me'
     | '/api/public/people'
     | '/api/public/places'
+    | '/api/public/posts'
     | '/api/public/products'
     | '/api/public/stores'
     | '/api/public/terms'
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/api/public/me'
     | '/api/public/people'
     | '/api/public/places'
+    | '/api/public/posts'
     | '/api/public/products'
     | '/api/public/stores'
     | '/api/public/terms'
@@ -624,6 +635,7 @@ export interface FileRouteTypes {
     | '/api/public/me'
     | '/api/public/people'
     | '/api/public/places'
+    | '/api/public/posts'
     | '/api/public/products'
     | '/api/public/stores'
     | '/api/public/terms'
@@ -678,6 +690,7 @@ export interface RootRouteChildren {
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicPeopleRoute: typeof ApiPublicPeopleRoute
   ApiPublicPlacesRoute: typeof ApiPublicPlacesRouteWithChildren
+  ApiPublicPostsRoute: typeof ApiPublicPostsRoute
   ApiPublicProductsRoute: typeof ApiPublicProductsRouteWithChildren
   ApiPublicStoresRoute: typeof ApiPublicStoresRouteWithChildren
   ApiPublicTermsRoute: typeof ApiPublicTermsRoute
@@ -920,6 +933,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/places'
       fullPath: '/api/public/places'
       preLoaderRoute: typeof ApiPublicPlacesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/posts': {
+      id: '/api/public/posts'
+      path: '/api/public/posts'
+      fullPath: '/api/public/posts'
+      preLoaderRoute: typeof ApiPublicPostsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/products': {
@@ -1173,6 +1193,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicPeopleRoute: ApiPublicPeopleRoute,
   ApiPublicPlacesRoute: ApiPublicPlacesRouteWithChildren,
+  ApiPublicPostsRoute: ApiPublicPostsRoute,
   ApiPublicProductsRoute: ApiPublicProductsRouteWithChildren,
   ApiPublicStoresRoute: ApiPublicStoresRouteWithChildren,
   ApiPublicTermsRoute: ApiPublicTermsRoute,

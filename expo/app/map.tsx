@@ -15,9 +15,9 @@ import { Thumb } from "@/components/Thumb";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { listPlaces } from "@/lib/api.gen";
-import { formatDistance, orderByDistance } from "@/lib/geo";
+import { formatDistance } from "@/lib/geo";
 import { tick } from "@/lib/haptics";
-import { placeKind, placeMatches } from "@/lib/places";
+import { orderPlaces, placeKind, placeMatches } from "@/lib/places";
 import type { PlacesMapHandle } from "@/lib/places-map";
 import { symbolProps } from "@/lib/symbols";
 import { hairline, radius, space, useThemeColors } from "@/lib/theme";
@@ -39,24 +39,23 @@ function MapButton({ label, sf, android, busy, onPress }: { label: string; sf: S
 }
 
 export default function MapScreen() {
-  const { category } = useLocalSearchParams<{ category?: string }>();
+  const { category, q } = useLocalSearchParams<{ category?: string; q?: string }>();
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { height } = useWindowDimensions();
   const { location, ask, primer } = useLocationAsk();
   const map = useRef<PlacesMapHandle>(null);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(q ?? "");
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
   const [following, setFollowing] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const { data, problem, reload } = useLoad("map", () => listPlaces({}));
 
-  const shown = useMemo(
-    () => (data?.places ?? []).filter((place) => (!category || place.category === category) && placeMatches(place, search)),
-    [data, category, search],
-  );
-  const near = useMemo(() => orderByDistance(shown, location.coords), [shown, location.coords]);
+  // The filter chosen in Explore narrows the pins only; the list under the map covers every kind, as on the website.
+  const found = useMemo(() => (data?.places ?? []).filter((place) => placeMatches(place, search)), [data, search]);
+  const shown = useMemo(() => found.filter((place) => !category || place.category === category), [found, category]);
+  const near = useMemo(() => orderPlaces(found, location.coords), [found, location.coords]);
   const selected = near.find((entry) => entry.item.id === selectedId);
   const selectedKind = selected ? placeKind(selected.item.category) : undefined;
 
@@ -107,6 +106,7 @@ export default function MapScreen() {
               places={shown}
               selectedId={selected ? selectedId : undefined}
               me={location.coords}
+              fit={false}
               interactive
               onPick={(id) => {
                 tick();
@@ -162,7 +162,7 @@ export default function MapScreen() {
               className="min-h-[48px] flex-row items-center px-margin active:opacity-70"
             >
               <Text variant="subtitle" className="flex-1">
-                {location.coords ? "Nearby places" : "Places"}
+                Nearby Places
               </Text>
               <SymbolView {...symbolProps(expanded ? "chevron.down" : "chevron.up")} size={18} tintColor={colors.mutedForeground} />
             </Pressable>
@@ -175,7 +175,7 @@ export default function MapScreen() {
               ListEmptyComponent={
                 data ? (
                   <Text variant="caption" className="px-margin py-item text-center text-[15px] leading-[20px]">
-                    {search.trim() ? `No places found for "${search.trim()}"` : "No places are listed here yet."}
+                    No nearby places found
                   </Text>
                 ) : undefined
               }
@@ -195,6 +195,7 @@ export default function MapScreen() {
                       </Text>
                       <Text variant="caption">{kind.label}</Text>
                     </View>
+                    {item.item.rating != null ? <Rating value={item.item.rating} /> : null}
                     {item.km !== undefined ? (
                       <Text variant="caption" style={{ fontVariant: ["tabular-nums"] }}>
                         {formatDistance(item.km)}

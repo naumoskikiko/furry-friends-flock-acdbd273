@@ -81,8 +81,16 @@ export default function PlaceScreen() {
               <Text variant="title" accessibilityRole="header">
                 {place.name}
               </Text>
+              <Text variant="caption" className="text-[15px] leading-[20px]">
+                {kind.label}
+              </Text>
               {place.rating != null ? <Rating value={place.rating} /> : null}
-              {place.description ? <Text className="pt-inline text-[15px] leading-[21px]">{place.description}</Text> : null}
+              {place.description ? (
+                <View className="gap-inline pt-stack">
+                  <Text className="font-strong text-[15px] leading-[21px]">About</Text>
+                  <Text className="text-[15px] leading-[21px]">{place.description}</Text>
+                </View>
+              ) : null}
             </View>
             <View className="pt-inset">
               {place.address ? <Fact sf="mappin.and.ellipse" android="location_on" text={place.address} /> : null}

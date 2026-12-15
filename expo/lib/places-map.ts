@@ -25,6 +25,8 @@ export type PlacesMapProps = {
   zones?: readonly MapZone[] | undefined;
   /** Where the pet has been, oldest first. Keep the same array while it is the same; a new one reframes the map. */
   trail?: readonly Coords[] | undefined;
+  /** False leaves the map where it is when the places change; by default it reframes to show them all. */
+  fit?: boolean | undefined;
   /** False draws a still picture of the map that passes touches to what is behind it. */
   interactive: boolean;
   onPick?: (id: string) => void;
@@ -47,29 +49,38 @@ export function useMapChannel(props: PlacesMapProps, post: (command: MapCommand)
   const send = useRef(post);
   send.current = post;
   const { places, selectedId, me, interactive, pet, zones, trail } = props;
+  const fit = props.fit ?? true;
 
   useEffect(() => {
     if (!loads) return;
     send.current({
       type: "places",
       places: places.map(({ id, latitude, longitude, category }) => ({ id, latitude, longitude, category })),
-      fit: true,
+      fit,
     });
-  }, [loads, places]);
+  }, [loads, places, fit]);
 
   useEffect(() => {
     if (loads) send.current({ type: "select", id: selectedId ?? null });
   }, [loads, selectedId, places]);
 
+  // The page load the map was last opened on the person for.
+  const centred = useRef(0);
   const lat = me?.latitude;
   const lng = me?.longitude;
   useEffect(() => {
     if (!loads) return;
     const at = lat != null && lng != null ? { latitude: lat, longitude: lng } : null;
     send.current({ type: "me", at });
-    // The still picture has no way to be moved by hand, so it keeps the person in the middle.
-    if (at && !interactive) send.current({ type: "view", at, zoom: 14, animate: false });
-  }, [loads, lat, lng, interactive, places]);
+    if (!at) return;
+    // The still picture has no way to be moved by hand, so it keeps the person in the middle. A map that does not
+    // reframe to its places opens on the person once, then stays where it is moved to.
+    if (!interactive) send.current({ type: "view", at, zoom: 14, animate: false });
+    else if (!fit && centred.current !== loads) {
+      centred.current = loads;
+      send.current({ type: "view", at, zoom: 14, animate: false });
+    }
+  }, [loads, lat, lng, interactive, places, fit]);
 
   const petLat = pet?.latitude;
   const petLng = pet?.longitude;

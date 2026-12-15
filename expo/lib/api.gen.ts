@@ -485,6 +485,21 @@ export function searchPeople(input: SearchPeopleInput): Promise<SearchPeopleOutp
   return api.get<SearchPeopleOutput>(`/api/public/people` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface SearchPostsInput {
+  q: string;
+}
+export interface SearchPostsOutput {
+  posts: {
+    id: string;
+    imageUrl: string | null;
+    caption: string | null;
+  }[];
+}
+/** Posts the caller may see whose caption holds the typed text, newest first, for Explore's search. */
+export function searchPosts(input: SearchPostsInput): Promise<SearchPostsOutput> {
+  return api.get<SearchPostsOutput>(`/api/public/posts` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface SendMessageInput {
   id: string;
   text: string;

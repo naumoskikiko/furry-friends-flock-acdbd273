@@ -25,12 +25,33 @@ const PAGE_SCRIPT = `
   var interactive = __INTERACTIVE__;
   var glyphs = __GLYPHS__;
   var map = L.map("map", {
-    center: [__LAT__, __LNG__], zoom: 13, zoomControl: false, attributionControl: true,
+    center: [__LAT__, __LNG__], zoom: 14, zoomControl: false, attributionControl: true,
     dragging: interactive, touchZoom: interactive, doubleClickZoom: interactive, scrollWheelZoom: interactive,
     boxZoom: false, keyboard: false, markerZoomAnimation: false
   });
   map.attributionControl.setPrefix(false);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "\\u00a9 OpenStreetMap" }).addTo(map);
+  // The same map pictures as the website. Their server refuses a page that does not say where it comes from, so
+  // each picture is asked for with the page's address, and as a shared resource so a locked-down page may draw it.
+  var MAIN = "https://tile.openstreetmap.org/{z}/{x}/{y}.png", SPARE = "https://tile.openstreetmap.de/{z}/{x}/{y}.png";
+  var tiles = L.tileLayer(MAIN, { maxZoom: 19, attribution: "\\u00a9 OpenStreetMap", crossOrigin: true, referrerPolicy: "origin" }).addTo(map);
+  var spare = false, failed = 0;
+  function useSpare() { if (!spare) { spare = true; tiles.setUrl(SPARE); } }
+  tiles.on("tileerror", function () { failed += 1; if (failed >= 3) useSpare(); });
+  // A refused request is answered with one fixed "blocked" picture: two different squares of the same small size.
+  if (window.fetch) {
+    var sizes = [];
+    ["13/4583/3041", "12/2291/1520"].forEach(function (square) {
+      fetch("https://tile.openstreetmap.org/" + square + ".png", { referrerPolicy: "origin" })
+        .then(function (answer) { return answer.ok ? answer.blob() : null; })
+        .then(function (picture) {
+          sizes.push(picture ? picture.size : 0);
+          if (sizes.length === 2 && sizes[0] === sizes[1] && sizes[0] < 9000) useSpare();
+        })
+        .catch(function () { sizes.push(-sizes.length - 1); });
+    });
+  }
+  // The page can be laid out before it has its size, or be hidden and shown again: keep the map's measure current.
+  if (window.ResizeObserver) new ResizeObserver(function () { map.invalidateSize({ pan: false }); }).observe(document.getElementById("map"));
   var layer = L.layerGroup().addTo(map);
   var markers = {}, kinds = {}, selected = null, me = null, pet = null, trail = null;
   var zoneLayer = L.layerGroup().addTo(map);
@@ -137,6 +158,7 @@ export function mapDocument(options: { interactive: boolean; center?: Coords }):
     .replace("__SAFE__", keep)
     .replace("__TRAIL__", primary);
   return `<!doctype html><html><head><meta charset="utf-8">
+<meta name="referrer" content="origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <style>${LEAFLET_CSS}
 html,body,#map{height:100%;margin:0;padding:0}

@@ -9,7 +9,10 @@
 - [ ] Phone app: Bluetooth connection to trackers (find nearby, live positions, ring) — written, never run on a phone or with a real tracker; needs the next phone build
 - [ ] Phone app: buying a tracker plan through the App Store and Google Play — waits on store accounts with the two plans set up there; the plan screen has no buy button until then
 - [ ] Website: choosing a tracker plan turns tracking on without payment — left as is at the owner's choice
-- [ ] Phone app: searching posts from Explore — waits for real posts on the phone
+- [x] Phone app: Explore follows the website — Find My Pet above the map, chips filter the map only, "Nearby …" sections, by name until the position is known, search list with See More Users / Places / Posts and a results screen (tried in Quick view)
+- [ ] Phone app: the empty Explore map the owner reported could not be reproduced here; the map now asks for its pictures with the page's address and has a spare source — waits on the owner confirming it shows
+- [ ] Phone app: tapping a person in search opens a chat, not their profile as on the website — waits for real profiles on the phone; found posts are shown but don't open (same on the website)
+- [ ] Website: the Find My Pet tracker map's picture source (CARTO) now stamps "API key required" over the map — not changed
 - [x] Phone app: Chat (list, conversation, new chat, live updates, report and block) with email sign-in, sign-up, account deletion and the legal texts
 - [ ] Phone app: real PetKeep posts and profiles in place of the example ones (sign-in now exists)
 - [ ] Phone app: chat extras the web has (photos, voice, replies, editing, groups management, typing, opening shared posts)

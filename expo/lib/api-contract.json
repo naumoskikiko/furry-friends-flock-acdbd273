@@ -2158,6 +2158,77 @@
       }
     },
     {
+      "name": "searchPosts",
+      "method": "GET",
+      "path": "/api/public/posts",
+      "file": "src/routes/api/public/posts.ts",
+      "summary": "Posts the caller may see whose caption holds the typed text, newest first, for Explore's search.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "posts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "imageUrl": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "caption": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "imageUrl",
+                "caption"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "posts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "sendMessage",
       "method": "POST",
       "path": "/api/public/conversations/$id/messages",
@@ -2417,6 +2488,7 @@
     "src/lib/api-schemas/chat.ts": "sha256:c6c6c05b9df13e7e927facb9dfbc02236026f2bf2170633572f32835792de619",
     "src/lib/api-schemas/market.ts": "sha256:26fb302594642412523faff7fcdce84d97e0a49b0da1eccf629320a9dad12676",
     "src/lib/api-schemas/place.ts": "sha256:6e0b6d98040bfbeaca7f1ffc0cfb8181b0eb5636c138a246b3349a6e24976487",
+    "src/lib/api-schemas/post.ts": "sha256:3b9b1f49dfdf2d27c39c70038dfc0a9b6725e1d1d62ec34d1eae3e0876c3cd70",
     "src/lib/api-schemas/tracker.ts": "sha256:bb32f00746bc4c259737bfba9e0901e8dcee8f584a21ee32a347a53b8a8d4035",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/tracker-access.ts": "sha256:c2aab0d1833aa3b692540f675564b8e13fc2d9e29b7b8dbb2245944023c92181",
@@ -2431,6 +2503,7 @@
     "src/routes/api/public/people.ts": "sha256:b125ef54ebced02e905656d25f7855d5bd657a4b3b536b5534f3a254186ff1b5",
     "src/routes/api/public/places.$id.ts": "sha256:999d194dfc1c709f7fe61a2d96c27fe7e0c07ac0001b1547683af48e58ad8ec0",
     "src/routes/api/public/places.ts": "sha256:ce9d9ad31ba69cf44371c9a12d06b5d78d8bbd55af4a0f748f659190ab81346f",
+    "src/routes/api/public/posts.ts": "sha256:efcb1cdde82b32b3e46948dd743bf8b716a77077193e985acb0a8059974c6d6f",
     "src/routes/api/public/products.$id.ts": "sha256:064013642717e79925e09342d0d189b240cd593e61dd196455d3370d04ae4494",
     "src/routes/api/public/products.ts": "sha256:d80b39dd6715f07abc42ba8534038c66b1d39fd3b7619cbc122a74bc3764a77d",
     "src/routes/api/public/stores.$id.ts": "sha256:bb9d366d29c7d4b029c0246ba0cad1353c4e232c1be35323393549f7ef8f4771",
