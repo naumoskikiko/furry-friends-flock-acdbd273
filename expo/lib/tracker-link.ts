@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { NativeModules, PermissionsAndroid, Platform } from "react-native";
 import type { BleManager, Subscription } from "react-native-ble-plx";
 
+import { bluetoothPermission } from "./bluetooth-permission";
 import type { Coords } from "./geo";
 import {
   batteryOf,
@@ -49,21 +50,29 @@ const idKey = (code: string) => `petkeep.tracker-bluetooth-id:${code.trim().toLo
 
 let manager: BleManager | undefined;
 
-async function allowed(): Promise<boolean> {
+async function allowed(afterTap: boolean): Promise<boolean> {
   if (Platform.OS !== "android") return true;
   const { PERMISSIONS, RESULTS } = PermissionsAndroid;
   // Before Android 12, finding Bluetooth devices is granted through the location permission.
   const wanted =
     Number(Platform.Version) >= 31 ? [PERMISSIONS.BLUETOOTH_SCAN, PERMISSIONS.BLUETOOTH_CONNECT] : [PERMISSIONS.ACCESS_FINE_LOCATION];
-  const answer = await PermissionsAndroid.requestMultiple(wanted);
-  return wanted.every((permission) => answer[permission] === RESULTS.GRANTED);
+  return bluetoothPermission(
+    async () => (await Promise.all(wanted.map((permission) => PermissionsAndroid.check(permission)))).every(Boolean),
+    async () => {
+      const answer = await PermissionsAndroid.requestMultiple(wanted);
+      return wanted.every((permission) => answer[permission] === RESULTS.GRANTED);
+    },
+    afterTap,
+  );
 }
 
 /** Asks for Bluetooth where the phone needs asking and waits until it says whether it can be used. */
-async function prepare(): Promise<BleManager | LinkProblem> {
+async function prepare(afterTap: boolean): Promise<BleManager | LinkProblem | "idle"> {
   if (!Ble) return "unavailable";
+  // Creating the iOS manager can itself prompt. After a fresh launch, wait for Connect before creating it.
+  if (Platform.OS === "ios" && !afterTap && !manager) return "idle";
   try {
-    if (!(await allowed())) return "denied";
+    if (!(await allowed(afterTap))) return "denied";
     manager ??= new Ble.BleManager();
     const ready = manager;
     const state = await new Promise<string>((resolve) => {
@@ -112,7 +121,8 @@ function scan(ready: BleManager, onFound: (found: NearbyTracker) => void, ms: nu
 
 /** Lists the PetKeep trackers switched on near the phone for a few seconds. Answers why when it could not look. */
 export async function findNearby(onFound: (found: NearbyTracker) => void, ms = 8000): Promise<LinkProblem | undefined> {
-  const ready = await prepare();
+  const ready = await prepare(true);
+  if (ready === "idle") return "denied";
   if (typeof ready === "string") return ready;
   await AsyncStorage.setItem(USED_KEY, "1").catch(() => {});
   await scan(ready, onFound, ms);
@@ -167,13 +177,13 @@ export function useTrackerLink(code: string | undefined, onPosition: (position: 
   }, []);
 
   const start = useCallback(
-    async (fresh: boolean) => {
+    async (fresh: boolean, afterTap = false) => {
       stop();
       if (!code || !Ble) return;
       const run: Run = { over: false, watches: [], bleId: undefined, timer: undefined };
       current.current = run;
       setStatus("searching");
-      const ready = await prepare();
+      const ready = await prepare(afterTap);
       if (run.over) return;
       if (typeof ready === "string") return setStatus(ready);
       await AsyncStorage.setItem(USED_KEY, "1").catch(() => {});
@@ -262,7 +272,7 @@ export function useTrackerLink(code: string | undefined, onPosition: (position: 
   }, []);
 
   /** Connects after a tap; from `not-found` it looks for the tracker afresh. */
-  const connect = useCallback(() => void start(status === "not-found"), [start, status]);
+  const connect = useCallback(() => void start(status === "not-found", true), [start, status]);
 
   return { status, connect, ring };
 }

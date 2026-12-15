@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { z } from "zod/v4";
 
 import { apiError } from "@/lib/api-route";
-import { freeAccess, planOf, type PlanRow, toTracker, TRACKER_COLUMNS, type TrackerPlan } from "@/lib/api-schemas/tracker";
+import { freeAccess, planOf, type PlanRow, toTracker, toZone, TRACKER_COLUMNS, type TrackerPlan, ZONE_COLUMNS } from "@/lib/api-schemas/tracker";
 import type { Database } from "@/integrations/supabase/types";
 
 type Client = SupabaseClient<Database>;
@@ -50,4 +50,16 @@ export async function loadTrackedTracker(supabase: Client, userId: string, track
   const tracker = await loadTracker(supabase, userId, trackerId);
   if (!tracker.plan.active) throw apiError(403, "Tracking is not on for this tracker");
   return tracker;
+}
+
+/** Zone updates reveal coordinates, so ownership alone is not enough: recheck the tracker plan first. */
+export async function updateTrackedZone(supabase: Client, userId: string, zoneId: string, active: boolean) {
+  const zone = await supabase.from("safe_zones").select("tracker_id").eq("id", zoneId).maybeSingle();
+  if (zone.error) throw zone.error;
+  if (!zone.data) throw apiError(404, "Safe zone not found");
+  await loadTrackedTracker(supabase, userId, zone.data.tracker_id);
+  const updated = await supabase.from("safe_zones").update({ is_active: active }).eq("id", zoneId).select(ZONE_COLUMNS).maybeSingle();
+  if (updated.error) throw updated.error;
+  if (!updated.data) throw apiError(404, "Safe zone not found");
+  return toZone(updated.data);
 }

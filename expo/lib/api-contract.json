@@ -2419,7 +2419,7 @@
     "src/lib/api-schemas/place.ts": "sha256:6e0b6d98040bfbeaca7f1ffc0cfb8181b0eb5636c138a246b3349a6e24976487",
     "src/lib/api-schemas/tracker.ts": "sha256:bb32f00746bc4c259737bfba9e0901e8dcee8f584a21ee32a347a53b8a8d4035",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
-    "src/lib/tracker-access.ts": "sha256:efb4943b971229ab2a0a60f49b28270a3cf57a069efd7847af20a087b23947a6",
+    "src/lib/tracker-access.ts": "sha256:c2aab0d1833aa3b692540f675564b8e13fc2d9e29b7b8dbb2245944023c92181",
     "src/routes/api/public/blocks.$userId.ts": "sha256:a69f165b05994e7d8ea258ac6b507405f075e567d052001acd7b9ff984d26b73",
     "src/routes/api/public/blocks.ts": "sha256:08039ec082d2ae329fc55f2952ab5a25f5f5662f4dc81c9eac46d52f420d67c6",
     "src/routes/api/public/conversations.$id.messages.ts": "sha256:ded5e3f63bdec5927d79872bad9326f2cdbbc8e1f67c3db6ecaba9457b5dd5e4",
@@ -2442,6 +2442,6 @@
     "src/routes/api/public/trackers.$id.zones.ts": "sha256:9222c6933924d96fa86ec4641f922aa107c2419a74842635970336817c5c14a7",
     "src/routes/api/public/trackers.ts": "sha256:5320b43e0f71a0b79835b6037c89d99c6ebd9c0c48a853c5a81e3d094bb27626",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
-    "src/routes/api/public/zones.$id.ts": "sha256:bd2f349ad869ea79ad305180188e2c3c447434ede1b4c75464d36d947be5b68a"
+    "src/routes/api/public/zones.$id.ts": "sha256:dbd6bf2e19fb2a2eba1d306d29225cbbc9b98eb7430b9d66fbec14f39aa34f6a"
   }
 }

@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
-import { apiDelete, apiError, apiHandlers, apiPatch } from "@/lib/api-route";
-import { SafeZone, toZone, ZONE_COLUMNS } from "@/lib/api-schemas/tracker";
+import { apiDelete, apiHandlers, apiPatch } from "@/lib/api-route";
+import { SafeZone } from "@/lib/api-schemas/tracker";
+import { updateTrackedZone } from "@/lib/tracker-access";
 
 export const Route = createFileRoute("/api/public/zones/$id")({
   server: {
@@ -12,18 +13,7 @@ export const Route = createFileRoute("/api/public/zones/$id")({
         summary: "Turns one of the signed-in person's safe zones on or off.",
         input: z.object({ id: z.uuid(), active: z.boolean() }),
         output: SafeZone,
-        handler: async ({ input, supabase }) => {
-          // Row-level security lets a person reach only the zones of their own trackers.
-          const { data, error } = await supabase
-            .from("safe_zones")
-            .update({ is_active: input.active })
-            .eq("id", input.id)
-            .select(ZONE_COLUMNS)
-            .maybeSingle();
-          if (error) throw error;
-          if (!data) throw apiError(404, "Safe zone not found");
-          return toZone(data);
-        },
+        handler: async ({ input, supabase, userId }) => updateTrackedZone(supabase, userId, input.id, input.active),
       }),
       apiDelete({
         name: "removeSafeZone",
