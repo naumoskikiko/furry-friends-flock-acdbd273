@@ -12,7 +12,7 @@ const css = readFileSync(join(leaflet, "leaflet.css"), "utf8").replace(/url\([^)
 if (js.includes("</script")) throw new Error("leaflet.js would close its own script tag");
 
 // Place kind (as stored) -> lucide icon file.
-const icons = { vet: "stethoscope", "pet-shop": "store", park: "trees", cafe: "coffee", grooming: "scissors", other: "map-pin" };
+const icons = { paw: "paw-print", vet: "stethoscope", "pet-shop": "store", park: "trees", cafe: "coffee", grooming: "scissors", other: "map-pin" };
 const attr = (attrs) =>
   Object.entries(attrs)
     .filter(([name]) => name !== "key")

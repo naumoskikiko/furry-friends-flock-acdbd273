@@ -14,6 +14,50 @@ export function acceptTerms(): Promise<AcceptTermsOutput> {
   return api.post<AcceptTermsOutput>(`/api/public/terms`);
 }
 
+export interface AddSafeZoneInput {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  radius: number;
+}
+export interface AddSafeZoneOutput {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  radius: number;
+  active: boolean;
+}
+/** Adds a round safe zone to a tracker. Answers 403 while tracking is not on for it. */
+export function addSafeZone(input: AddSafeZoneInput): Promise<AddSafeZoneOutput> {
+  const { id, ...rest } = input;
+  return api.post<AddSafeZoneOutput>(`/api/public/trackers/${encodeURIComponent(String(id))}/zones`, rest);
+}
+
+export interface AddTrackerInput {
+  petName: string;
+  deviceId: string;
+  breed?: string;
+}
+export interface AddTrackerOutput {
+  id: string;
+  petName: string;
+  breed: string | null;
+  deviceId: string;
+  photoUrl: string | null;
+  plan: {
+    active: boolean;
+    free: boolean;
+    endsAt: string | null;
+    ended: boolean;
+  };
+}
+/** Registers a tracker by the code printed on it. A code already registered answers 409. */
+export function addTracker(input: AddTrackerInput): Promise<AddTrackerOutput> {
+  return api.post<AddTrackerOutput>(`/api/public/trackers`, input);
+}
+
 export interface BlockPersonInput {
   userId: string;
 }
@@ -127,6 +171,44 @@ export interface GetStoreOutput {
 export function getStore(input: GetStoreInput): Promise<GetStoreOutput> {
   const { id, ...rest } = input;
   return api.get<GetStoreOutput>(`/api/public/stores/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetTrackerInput {
+  id: string;
+}
+export interface GetTrackerOutput {
+  tracker: {
+    id: string;
+    petName: string;
+    breed: string | null;
+    deviceId: string;
+    photoUrl: string | null;
+    plan: {
+      active: boolean;
+      free: boolean;
+      endsAt: string | null;
+      ended: boolean;
+    };
+  };
+  position: {
+    latitude: number;
+    longitude: number;
+    battery: number | null;
+    at: string;
+  } | null;
+  zones: {
+    id: string;
+    name: string;
+    latitude: number;
+    longitude: number;
+    radius: number;
+    active: boolean;
+  }[];
+}
+/** One tracker of the signed-in person. Its latest position and safe zones come only while tracking is on for it; otherwise position is null and zones is empty. */
+export function getTracker(input: GetTrackerInput): Promise<GetTrackerOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetTrackerOutput>(`/api/public/trackers/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface ListBlockedPeopleOutput {
@@ -268,6 +350,57 @@ export function listStores(): Promise<ListStoresOutput> {
   return api.get<ListStoresOutput>(`/api/public/stores`);
 }
 
+export interface ListTrackerPlansOutput {
+  plans: {
+    id: string;
+    name: string;
+    days: number;
+    priceEur: number;
+  }[];
+}
+/** The plans that turn tracking on for one tracker, cheapest first. */
+export function listTrackerPlans(): Promise<ListTrackerPlansOutput> {
+  return api.get<ListTrackerPlansOutput>(`/api/public/tracker-plans`);
+}
+
+export interface ListTrackerPositionsInput {
+  id: string;
+  hours: number;
+}
+export interface ListTrackerPositionsOutput {
+  positions: {
+    latitude: number;
+    longitude: number;
+    battery: number | null;
+    at: string;
+  }[];
+}
+/** Where a tracker has been over the last `hours`, oldest first: at most the 1000 most recent positions. Answers 403 while tracking is not on for it. */
+export function listTrackerPositions(input: ListTrackerPositionsInput): Promise<ListTrackerPositionsOutput> {
+  const { id, ...rest } = input;
+  return api.get<ListTrackerPositionsOutput>(`/api/public/trackers/${encodeURIComponent(String(id))}/positions` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface ListTrackersOutput {
+  trackers: {
+    id: string;
+    petName: string;
+    breed: string | null;
+    deviceId: string;
+    photoUrl: string | null;
+    plan: {
+      active: boolean;
+      free: boolean;
+      endsAt: string | null;
+      ended: boolean;
+    };
+  }[];
+}
+/** The signed-in person's pet trackers, newest first, each with whether tracking is on for it. */
+export function listTrackers(): Promise<ListTrackersOutput> {
+  return api.get<ListTrackersOutput>(`/api/public/trackers`);
+}
+
 export interface MarkConversationReadInput {
   id: string;
 }
@@ -278,6 +411,48 @@ export interface MarkConversationReadOutput {
 export function markConversationRead(input: MarkConversationReadInput): Promise<MarkConversationReadOutput> {
   const { id, ...rest } = input;
   return api.post<MarkConversationReadOutput>(`/api/public/conversations/${encodeURIComponent(String(id))}/read`, rest);
+}
+
+export interface RecordTrackerPositionInput {
+  id: string;
+  latitude: number;
+  longitude: number;
+  battery?: number;
+}
+export interface RecordTrackerPositionOutput {
+  latitude: number;
+  longitude: number;
+  battery: number | null;
+  at: string;
+}
+/** Saves a position the phone just received from the tracker over Bluetooth. Answers 403 while tracking is not on for it. */
+export function recordTrackerPosition(input: RecordTrackerPositionInput): Promise<RecordTrackerPositionOutput> {
+  const { id, ...rest } = input;
+  return api.post<RecordTrackerPositionOutput>(`/api/public/trackers/${encodeURIComponent(String(id))}/positions`, rest);
+}
+
+export interface RemoveSafeZoneInput {
+  id: string;
+}
+export interface RemoveSafeZoneOutput {
+  removed: boolean;
+}
+/** Removes one of the signed-in person's safe zones. */
+export function removeSafeZone(input: RemoveSafeZoneInput): Promise<RemoveSafeZoneOutput> {
+  const { id, ...rest } = input;
+  return api.delete<RemoveSafeZoneOutput>(`/api/public/zones/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface RemoveTrackerInput {
+  id: string;
+}
+export interface RemoveTrackerOutput {
+  removed: boolean;
+}
+/** Removes a tracker of the signed-in person, with its recorded positions and safe zones. */
+export function removeTracker(input: RemoveTrackerInput): Promise<RemoveTrackerOutput> {
+  const { id, ...rest } = input;
+  return api.delete<RemoveTrackerOutput>(`/api/public/trackers/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface ReportMessageInput {
@@ -356,4 +531,22 @@ export interface UnblockPersonOutput {
 export function unblockPerson(input: UnblockPersonInput): Promise<UnblockPersonOutput> {
   const { userId, ...rest } = input;
   return api.delete<UnblockPersonOutput>(`/api/public/blocks/${encodeURIComponent(String(userId))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface UpdateSafeZoneInput {
+  id: string;
+  active: boolean;
+}
+export interface UpdateSafeZoneOutput {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  radius: number;
+  active: boolean;
+}
+/** Turns one of the signed-in person's safe zones on or off. */
+export function updateSafeZone(input: UpdateSafeZoneInput): Promise<UpdateSafeZoneOutput> {
+  const { id, ...rest } = input;
+  return api.patch<UpdateSafeZoneOutput>(`/api/public/zones/${encodeURIComponent(String(id))}`, rest);
 }

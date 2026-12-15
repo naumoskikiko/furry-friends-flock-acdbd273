@@ -252,6 +252,16 @@ export default function ExploreScreen() {
               </Text>
             </Pressable>
           ) : null}
+          <Link href="/find-my-pet" asChild>
+            <Pressable accessibilityRole="link" accessibilityLabel="Find My Pet, tracking and safe zones" className="min-h-[56px] flex-row items-center gap-item active:opacity-70">
+              <Thumb uri={null} width={44} radius={radius.control} sf="pawprint.fill" android="pets" />
+              <View className="flex-1">
+                <Text className="font-strong">Find My Pet</Text>
+                <Text variant="caption">Tracking and safe zones</Text>
+              </View>
+              <SymbolView {...symbolProps("chevron.right")} size={16} tintColor={colors.mutedForeground} />
+            </Pressable>
+          </Link>
         </View>
       ) : null}
     </View>

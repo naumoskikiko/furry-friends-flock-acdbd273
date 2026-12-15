@@ -29,6 +29,13 @@
       "when": 1797371003543,
       "tag": "0003_tighten_profile_follower_slot_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797372519595,
+      "tag": "0004_tracker_read_indexes",
+      "breakpoints": true
     }
   ]
 }

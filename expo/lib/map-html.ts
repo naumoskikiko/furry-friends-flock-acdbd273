@@ -8,7 +8,10 @@ export type MapCommand =
   | { type: "select"; id: string | null }
   | { type: "me"; at: Coords | null }
   | { type: "view"; at: Coords; zoom?: number; animate: boolean }
-  | { type: "zoom"; by: number };
+  | { type: "zoom"; by: number }
+  | { type: "pet"; at: Coords | null }
+  | { type: "zones"; zones: { latitude: number; longitude: number; radius: number; alert: boolean }[] }
+  | { type: "trail"; points: [number, number][]; fit: boolean };
 
 /** What the map page tells the screen. */
 export type MapEvent = { type: "ready" } | { type: "pick"; id: string } | { type: "moved" } | { type: "clear" };
@@ -29,7 +32,8 @@ const PAGE_SCRIPT = `
   map.attributionControl.setPrefix(false);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "\\u00a9 OpenStreetMap" }).addTo(map);
   var layer = L.layerGroup().addTo(map);
-  var markers = {}, kinds = {}, selected = null, me = null;
+  var markers = {}, kinds = {}, selected = null, me = null, pet = null, trail = null;
+  var zoneLayer = L.layerGroup().addTo(map);
 
   function send(message) {
     var text = JSON.stringify(message);
@@ -83,6 +87,26 @@ const PAGE_SCRIPT = `
       else map.setView([m.at.latitude, m.at.longitude], zoom, { animate: false });
     } else if (m.type === "zoom") {
       map.setZoom(map.getZoom() + m.by);
+    } else if (m.type === "pet") {
+      if (!m.at) { if (pet) { pet.remove(); pet = null; } return; }
+      if (pet) pet.setLatLng([m.at.latitude, m.at.longitude]);
+      else pet = L.marker([m.at.latitude, m.at.longitude], {
+        icon: L.divIcon({ className: "", iconSize: [44, 44], iconAnchor: [22, 22],
+          html: '<div class="pet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + glyphs.paw + "</svg></div>" }),
+        interactive: false, keyboard: false, zIndexOffset: 900
+      }).addTo(map);
+    } else if (m.type === "zones") {
+      zoneLayer.clearLayers();
+      m.zones.forEach(function (z) {
+        var color = z.alert ? "__ALERT__" : "__SAFE__";
+        L.circle([z.latitude, z.longitude], { radius: z.radius, color: color, fillColor: color, fillOpacity: 0.12, weight: 2, dashArray: "6 6", interactive: false }).addTo(zoneLayer);
+      });
+    } else if (m.type === "trail") {
+      if (trail) { trail.remove(); trail = null; }
+      if (m.points.length > 1) {
+        trail = L.polyline(m.points, { color: "__TRAIL__", weight: 3, opacity: 0.85, dashArray: "6 5", interactive: false }).addTo(map);
+        if (m.fit) map.fitBounds(trail.getBounds(), { padding: [40, 40], maxZoom: 17, animate: false });
+      }
     }
   };
   window.addEventListener("message", function (event) {
@@ -104,11 +128,14 @@ const PAGE_SCRIPT = `
  */
 export function mapDocument(options: { interactive: boolean; center?: Coords }): string {
   const center = options.center ?? SKOPJE;
-  const { keep, primary, foreground } = palette.light;
+  const { keep, primary, foreground, destructive } = palette.light;
   const script = PAGE_SCRIPT.replace("__INTERACTIVE__", String(options.interactive))
     .replace("__GLYPHS__", JSON.stringify(MARKER_GLYPHS))
     .replace("__LAT__", String(center.latitude))
-    .replace("__LNG__", String(center.longitude));
+    .replace("__LNG__", String(center.longitude))
+    .replace("__ALERT__", destructive)
+    .replace("__SAFE__", keep)
+    .replace("__TRAIL__", primary);
   return `<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <style>${LEAFLET_CSS}
@@ -116,6 +143,7 @@ html,body,#map{height:100%;margin:0;padding:0}
 body{background:#ece8e4;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .pin{width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#fff;color:${keep};display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px ${foreground}55}
 .pin.on{color:${primary};border:3px solid ${primary};box-shadow:0 2px 10px ${foreground}66}
+.pet{width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:${primary};color:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px ${foreground}66}
 .me{width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:#2f7cf6;border:3px solid #fff;animation:me 2s ease-out infinite}
 @keyframes me{0%{box-shadow:0 0 0 0 rgba(47,124,246,.45)}100%{box-shadow:0 0 0 16px rgba(47,124,246,0)}}
 @media (prefers-reduced-motion: reduce){.me{animation:none;box-shadow:0 0 0 6px rgba(47,124,246,.2)}}

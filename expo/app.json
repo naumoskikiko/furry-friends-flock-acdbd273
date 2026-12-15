@@ -43,6 +43,15 @@
           "isAndroidForegroundServiceEnabled": false,
           "isAndroidMotionActivityEnabled": false
         }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "modes": [],
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "PetKeep connects to your pet's tracker over Bluetooth to show where your pet is on the map and to make the tracker ring."
+        }
       ]
     ],
     "android": {

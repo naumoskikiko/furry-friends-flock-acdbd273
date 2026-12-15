@@ -25,6 +25,197 @@
       }
     },
     {
+      "name": "addSafeZone",
+      "method": "POST",
+      "path": "/api/public/trackers/$id/zones",
+      "file": "src/routes/api/public/trackers.$id.zones.ts",
+      "summary": "Adds a round safe zone to a tracker. Answers 403 while tracking is not on for it.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "radius": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "latitude",
+          "longitude",
+          "radius"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "radius": {
+            "type": "number"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "latitude",
+          "longitude",
+          "radius",
+          "active"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "addTracker",
+      "method": "POST",
+      "path": "/api/public/trackers",
+      "file": "src/routes/api/public/trackers.ts",
+      "summary": "Registers a tracker by the code printed on it. A code already registered answers 409.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "petName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "deviceId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64
+          },
+          "breed": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "petName",
+          "deviceId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "petName": {
+            "type": "string"
+          },
+          "breed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deviceId": {
+            "type": "string"
+          },
+          "photoUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "plan": {
+            "type": "object",
+            "properties": {
+              "active": {
+                "type": "boolean"
+              },
+              "free": {
+                "type": "boolean"
+              },
+              "endsAt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ended": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "active",
+              "free",
+              "endsAt",
+              "ended"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "petName",
+          "breed",
+          "deviceId",
+          "photoUrl",
+          "plan"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "blockPerson",
       "method": "POST",
       "path": "/api/public/blocks",
@@ -532,6 +723,195 @@
           "deliveryAvailable",
           "deliveryFee",
           "pickupAvailable"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getTracker",
+      "method": "GET",
+      "path": "/api/public/trackers/$id",
+      "file": "src/routes/api/public/trackers.$id.ts",
+      "summary": "One tracker of the signed-in person. Its latest position and safe zones come only while tracking is on for it; otherwise position is null and zones is empty.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "tracker": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+              },
+              "petName": {
+                "type": "string"
+              },
+              "breed": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "deviceId": {
+                "type": "string"
+              },
+              "photoUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "plan": {
+                "type": "object",
+                "properties": {
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "free": {
+                    "type": "boolean"
+                  },
+                  "endsAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "ended": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "active",
+                  "free",
+                  "endsAt",
+                  "ended"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "petName",
+              "breed",
+              "deviceId",
+              "photoUrl",
+              "plan"
+            ],
+            "additionalProperties": false
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "latitude": {
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "type": "number"
+                  },
+                  "battery": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude",
+                  "battery",
+                  "at"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                },
+                "radius": {
+                  "type": "number"
+                },
+                "active": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "latitude",
+                "longitude",
+                "radius",
+                "active"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "tracker",
+          "position",
+          "zones"
         ],
         "additionalProperties": false
       }
@@ -1260,6 +1640,226 @@
       }
     },
     {
+      "name": "listTrackerPlans",
+      "method": "GET",
+      "path": "/api/public/tracker-plans",
+      "file": "src/routes/api/public/tracker-plans.ts",
+      "summary": "The plans that turn tracking on for one tracker, cheapest first.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "plans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "days": {
+                  "type": "number"
+                },
+                "priceEur": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "days",
+                "priceEur"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "plans"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listTrackerPositions",
+      "method": "GET",
+      "path": "/api/public/trackers/$id/positions",
+      "file": "src/routes/api/public/trackers.$id.positions.ts",
+      "summary": "Where a tracker has been over the last `hours`, oldest first: at most the 1000 most recent positions. Answers 403 while tracking is not on for it.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 720
+          }
+        },
+        "required": [
+          "id",
+          "hours"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                },
+                "battery": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                }
+              },
+              "required": [
+                "latitude",
+                "longitude",
+                "battery",
+                "at"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "positions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listTrackers",
+      "method": "GET",
+      "path": "/api/public/trackers",
+      "file": "src/routes/api/public/trackers.ts",
+      "summary": "The signed-in person's pet trackers, newest first, each with whether tracking is on for it.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "trackers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "petName": {
+                  "type": "string"
+                },
+                "breed": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "deviceId": {
+                  "type": "string"
+                },
+                "photoUrl": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "plan": {
+                  "type": "object",
+                  "properties": {
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "free": {
+                      "type": "boolean"
+                    },
+                    "endsAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "ended": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "active",
+                    "free",
+                    "endsAt",
+                    "ended"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "petName",
+                "breed",
+                "deviceId",
+                "photoUrl",
+                "plan"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "trackers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "markConversationRead",
       "method": "POST",
       "path": "/api/public/conversations/$id/read",
@@ -1290,6 +1890,149 @@
         },
         "required": [
           "marked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "recordTrackerPosition",
+      "method": "POST",
+      "path": "/api/public/trackers/$id/positions",
+      "file": "src/routes/api/public/trackers.$id.positions.ts",
+      "summary": "Saves a position the phone just received from the tracker over Bluetooth. Answers 403 while tracking is not on for it.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "battery": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "id",
+          "latitude",
+          "longitude"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "battery": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude",
+          "battery",
+          "at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeSafeZone",
+      "method": "DELETE",
+      "path": "/api/public/zones/$id",
+      "file": "src/routes/api/public/zones.$id.ts",
+      "summary": "Removes one of the signed-in person's safe zones.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "removed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeTracker",
+      "method": "DELETE",
+      "path": "/api/public/trackers/$id",
+      "file": "src/routes/api/public/trackers.$id.ts",
+      "summary": "Removes a tracker of the signed-in person, with its recorded positions and safe zones.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "removed"
         ],
         "additionalProperties": false
       }
@@ -1603,6 +2346,67 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "updateSafeZone",
+      "method": "PATCH",
+      "path": "/api/public/zones/$id",
+      "file": "src/routes/api/public/zones.$id.ts",
+      "summary": "Turns one of the signed-in person's safe zones on or off.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "active"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "radius": {
+            "type": "number"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "latitude",
+          "longitude",
+          "radius",
+          "active"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
@@ -1613,7 +2417,9 @@
     "src/lib/api-schemas/chat.ts": "sha256:c6c6c05b9df13e7e927facb9dfbc02236026f2bf2170633572f32835792de619",
     "src/lib/api-schemas/market.ts": "sha256:26fb302594642412523faff7fcdce84d97e0a49b0da1eccf629320a9dad12676",
     "src/lib/api-schemas/place.ts": "sha256:6e0b6d98040bfbeaca7f1ffc0cfb8181b0eb5636c138a246b3349a6e24976487",
+    "src/lib/api-schemas/tracker.ts": "sha256:bb32f00746bc4c259737bfba9e0901e8dcee8f584a21ee32a347a53b8a8d4035",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/tracker-access.ts": "sha256:efb4943b971229ab2a0a60f49b28270a3cf57a069efd7847af20a087b23947a6",
     "src/routes/api/public/blocks.$userId.ts": "sha256:a69f165b05994e7d8ea258ac6b507405f075e567d052001acd7b9ff984d26b73",
     "src/routes/api/public/blocks.ts": "sha256:08039ec082d2ae329fc55f2952ab5a25f5f5662f4dc81c9eac46d52f420d67c6",
     "src/routes/api/public/conversations.$id.messages.ts": "sha256:ded5e3f63bdec5927d79872bad9326f2cdbbc8e1f67c3db6ecaba9457b5dd5e4",
@@ -1630,6 +2436,12 @@
     "src/routes/api/public/stores.$id.ts": "sha256:bb9d366d29c7d4b029c0246ba0cad1353c4e232c1be35323393549f7ef8f4771",
     "src/routes/api/public/stores.ts": "sha256:83e370e563afeff5f484f9aefda74be4efa1cee470f1d6731fe4417c2b195d98",
     "src/routes/api/public/terms.ts": "sha256:0e3abd152431f8727c534161c5a7adc92dac587543788ba404d5cf1db31e134a",
-    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+    "src/routes/api/public/tracker-plans.ts": "sha256:0f7c6145fbb2d1e6c98da362e1e3af3efe7d3ec4047b69ba9e400cd2ab5b541a",
+    "src/routes/api/public/trackers.$id.positions.ts": "sha256:3aaca4f2bec41aac468c03180219491d0b0a73f599b0d81ef7ef263e13ae1245",
+    "src/routes/api/public/trackers.$id.ts": "sha256:c9db1b10803bde9438e265508d6477cc0e027962a6a19ae2bdb915116d72ddbe",
+    "src/routes/api/public/trackers.$id.zones.ts": "sha256:9222c6933924d96fa86ec4641f922aa107c2419a74842635970336817c5c14a7",
+    "src/routes/api/public/trackers.ts": "sha256:5320b43e0f71a0b79835b6037c89d99c6ebd9c0c48a853c5a81e3d094bb27626",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/routes/api/public/zones.$id.ts": "sha256:bd2f349ad869ea79ad305180188e2c3c447434ede1b4c75464d36d947be5b68a"
   }
 }

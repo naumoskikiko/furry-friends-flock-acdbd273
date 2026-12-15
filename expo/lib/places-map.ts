@@ -5,6 +5,9 @@ import type { MapCommand, MapEvent } from "./map-html";
 
 export type MapPlace = { id: string; latitude: number; longitude: number; category: string };
 
+/** A round safe zone; `alert` draws it in the warning colour. */
+export type MapZone = Coords & { radius: number; alert: boolean };
+
 export type PlacesMapHandle = {
   /** Glides the map to a point, closing in to `zoom` when given. */
   flyTo: (at: Coords, zoom?: number) => void;
@@ -16,6 +19,12 @@ export type PlacesMapProps = {
   places: readonly MapPlace[];
   selectedId?: string | undefined;
   me?: Coords | undefined;
+  /** Where a tracked pet is. The map opens on it the first time it is known. */
+  pet?: Coords | undefined;
+  /** Keep the same array while the zones are the same. */
+  zones?: readonly MapZone[] | undefined;
+  /** Where the pet has been, oldest first. Keep the same array while it is the same; a new one reframes the map. */
+  trail?: readonly Coords[] | undefined;
   /** False draws a still picture of the map that passes touches to what is behind it. */
   interactive: boolean;
   onPick?: (id: string) => void;
@@ -37,7 +46,7 @@ export function useMapChannel(props: PlacesMapProps, post: (command: MapCommand)
   latest.current = props;
   const send = useRef(post);
   send.current = post;
-  const { places, selectedId, me, interactive } = props;
+  const { places, selectedId, me, interactive, pet, zones, trail } = props;
 
   useEffect(() => {
     if (!loads) return;
@@ -61,6 +70,30 @@ export function useMapChannel(props: PlacesMapProps, post: (command: MapCommand)
     // The still picture has no way to be moved by hand, so it keeps the person in the middle.
     if (at && !interactive) send.current({ type: "view", at, zoom: 14, animate: false });
   }, [loads, lat, lng, interactive, places]);
+
+  const petLat = pet?.latitude;
+  const petLng = pet?.longitude;
+  // The page load the map was last opened on the pet for.
+  const opened = useRef(0);
+  useEffect(() => {
+    if (!loads) return;
+    const at = petLat != null && petLng != null ? { latitude: petLat, longitude: petLng } : null;
+    send.current({ type: "pet", at });
+    if (at && opened.current !== loads) {
+      opened.current = loads;
+      send.current({ type: "view", at, zoom: 16, animate: false });
+    }
+  }, [loads, petLat, petLng]);
+
+  useEffect(() => {
+    if (!loads || !zones) return;
+    send.current({ type: "zones", zones: zones.map(({ latitude, longitude, radius, alert }) => ({ latitude, longitude, radius, alert })) });
+  }, [loads, zones]);
+
+  useEffect(() => {
+    if (!loads || !trail) return;
+    send.current({ type: "trail", points: trail.map((point) => [point.latitude, point.longitude]), fit: true });
+  }, [loads, trail]);
 
   useImperativeHandle(
     props.ref,

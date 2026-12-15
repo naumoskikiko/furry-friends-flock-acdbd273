@@ -45,15 +45,21 @@ import { Route as ApiPublicPlacesRouteImport } from './routes/api/public/places'
 import { Route as ApiPublicProductsRouteImport } from './routes/api/public/products'
 import { Route as ApiPublicStoresRouteImport } from './routes/api/public/stores'
 import { Route as ApiPublicTermsRouteImport } from './routes/api/public/terms'
+import { Route as ApiPublicTrackerPlansRouteImport } from './routes/api/public/tracker-plans'
+import { Route as ApiPublicTrackersRouteImport } from './routes/api/public/trackers'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicBlocksUserIdRouteImport } from './routes/api/public/blocks.$userId'
 import { Route as ApiPublicLegalSlugRouteImport } from './routes/api/public/legal.$slug'
 import { Route as ApiPublicPlacesIdRouteImport } from './routes/api/public/places.$id'
 import { Route as ApiPublicProductsIdRouteImport } from './routes/api/public/products.$id'
 import { Route as ApiPublicStoresIdRouteImport } from './routes/api/public/stores.$id'
+import { Route as ApiPublicTrackersIdRouteImport } from './routes/api/public/trackers.$id'
+import { Route as ApiPublicZonesIdRouteImport } from './routes/api/public/zones.$id'
 import { Route as ApiPublicConversationsIdMessagesRouteImport } from './routes/api/public/conversations.$id.messages'
 import { Route as ApiPublicConversationsIdReadRouteImport } from './routes/api/public/conversations.$id.read'
 import { Route as ApiPublicMessagesIdReportRouteImport } from './routes/api/public/messages.$id.report'
+import { Route as ApiPublicTrackersIdPositionsRouteImport } from './routes/api/public/trackers.$id.positions'
+import { Route as ApiPublicTrackersIdZonesRouteImport } from './routes/api/public/trackers.$id.zones'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -235,6 +241,16 @@ const ApiPublicTermsRoute = ApiPublicTermsRouteImport.update({
   path: '/api/public/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTrackerPlansRoute = ApiPublicTrackerPlansRouteImport.update({
+  id: '/api/public/tracker-plans',
+  path: '/api/public/tracker-plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTrackersRoute = ApiPublicTrackersRouteImport.update({
+  id: '/api/public/trackers',
+  path: '/api/public/trackers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -265,6 +281,16 @@ const ApiPublicStoresIdRoute = ApiPublicStoresIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicStoresRoute,
 } as any)
+const ApiPublicTrackersIdRoute = ApiPublicTrackersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicTrackersRoute,
+} as any)
+const ApiPublicZonesIdRoute = ApiPublicZonesIdRouteImport.update({
+  id: '/api/public/zones/$id',
+  path: '/api/public/zones/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicConversationsIdMessagesRoute =
   ApiPublicConversationsIdMessagesRouteImport.update({
     id: '/$id/messages',
@@ -282,6 +308,18 @@ const ApiPublicMessagesIdReportRoute =
     id: '/api/public/messages/$id/report',
     path: '/api/public/messages/$id/report',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicTrackersIdPositionsRoute =
+  ApiPublicTrackersIdPositionsRouteImport.update({
+    id: '/positions',
+    path: '/positions',
+    getParentRoute: () => ApiPublicTrackersIdRoute,
+  } as any)
+const ApiPublicTrackersIdZonesRoute =
+  ApiPublicTrackersIdZonesRouteImport.update({
+    id: '/zones',
+    path: '/zones',
+    getParentRoute: () => ApiPublicTrackersIdRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -321,15 +359,21 @@ export interface FileRoutesByFullPath {
   '/api/public/products': typeof ApiPublicProductsRouteWithChildren
   '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
   '/api/public/terms': typeof ApiPublicTermsRoute
+  '/api/public/tracker-plans': typeof ApiPublicTrackerPlansRoute
+  '/api/public/trackers': typeof ApiPublicTrackersRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
   '/api/public/legal/$slug': typeof ApiPublicLegalSlugRoute
   '/api/public/places/$id': typeof ApiPublicPlacesIdRoute
   '/api/public/products/$id': typeof ApiPublicProductsIdRoute
   '/api/public/stores/$id': typeof ApiPublicStoresIdRoute
+  '/api/public/trackers/$id': typeof ApiPublicTrackersIdRouteWithChildren
+  '/api/public/zones/$id': typeof ApiPublicZonesIdRoute
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
   '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
   '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
+  '/api/public/trackers/$id/positions': typeof ApiPublicTrackersIdPositionsRoute
+  '/api/public/trackers/$id/zones': typeof ApiPublicTrackersIdZonesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -368,15 +412,21 @@ export interface FileRoutesByTo {
   '/api/public/products': typeof ApiPublicProductsRouteWithChildren
   '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
   '/api/public/terms': typeof ApiPublicTermsRoute
+  '/api/public/tracker-plans': typeof ApiPublicTrackerPlansRoute
+  '/api/public/trackers': typeof ApiPublicTrackersRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
   '/api/public/legal/$slug': typeof ApiPublicLegalSlugRoute
   '/api/public/places/$id': typeof ApiPublicPlacesIdRoute
   '/api/public/products/$id': typeof ApiPublicProductsIdRoute
   '/api/public/stores/$id': typeof ApiPublicStoresIdRoute
+  '/api/public/trackers/$id': typeof ApiPublicTrackersIdRouteWithChildren
+  '/api/public/zones/$id': typeof ApiPublicZonesIdRoute
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
   '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
   '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
+  '/api/public/trackers/$id/positions': typeof ApiPublicTrackersIdPositionsRoute
+  '/api/public/trackers/$id/zones': typeof ApiPublicTrackersIdZonesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -416,15 +466,21 @@ export interface FileRoutesById {
   '/api/public/products': typeof ApiPublicProductsRouteWithChildren
   '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
   '/api/public/terms': typeof ApiPublicTermsRoute
+  '/api/public/tracker-plans': typeof ApiPublicTrackerPlansRoute
+  '/api/public/trackers': typeof ApiPublicTrackersRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
   '/api/public/legal/$slug': typeof ApiPublicLegalSlugRoute
   '/api/public/places/$id': typeof ApiPublicPlacesIdRoute
   '/api/public/products/$id': typeof ApiPublicProductsIdRoute
   '/api/public/stores/$id': typeof ApiPublicStoresIdRoute
+  '/api/public/trackers/$id': typeof ApiPublicTrackersIdRouteWithChildren
+  '/api/public/zones/$id': typeof ApiPublicZonesIdRoute
   '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
   '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
   '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
+  '/api/public/trackers/$id/positions': typeof ApiPublicTrackersIdPositionsRoute
+  '/api/public/trackers/$id/zones': typeof ApiPublicTrackersIdZonesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -465,15 +521,21 @@ export interface FileRouteTypes {
     | '/api/public/products'
     | '/api/public/stores'
     | '/api/public/terms'
+    | '/api/public/tracker-plans'
+    | '/api/public/trackers'
     | '/api/public/version'
     | '/api/public/blocks/$userId'
     | '/api/public/legal/$slug'
     | '/api/public/places/$id'
     | '/api/public/products/$id'
     | '/api/public/stores/$id'
+    | '/api/public/trackers/$id'
+    | '/api/public/zones/$id'
     | '/api/public/conversations/$id/messages'
     | '/api/public/conversations/$id/read'
     | '/api/public/messages/$id/report'
+    | '/api/public/trackers/$id/positions'
+    | '/api/public/trackers/$id/zones'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -512,15 +574,21 @@ export interface FileRouteTypes {
     | '/api/public/products'
     | '/api/public/stores'
     | '/api/public/terms'
+    | '/api/public/tracker-plans'
+    | '/api/public/trackers'
     | '/api/public/version'
     | '/api/public/blocks/$userId'
     | '/api/public/legal/$slug'
     | '/api/public/places/$id'
     | '/api/public/products/$id'
     | '/api/public/stores/$id'
+    | '/api/public/trackers/$id'
+    | '/api/public/zones/$id'
     | '/api/public/conversations/$id/messages'
     | '/api/public/conversations/$id/read'
     | '/api/public/messages/$id/report'
+    | '/api/public/trackers/$id/positions'
+    | '/api/public/trackers/$id/zones'
   id:
     | '__root__'
     | '/'
@@ -559,15 +627,21 @@ export interface FileRouteTypes {
     | '/api/public/products'
     | '/api/public/stores'
     | '/api/public/terms'
+    | '/api/public/tracker-plans'
+    | '/api/public/trackers'
     | '/api/public/version'
     | '/api/public/blocks/$userId'
     | '/api/public/legal/$slug'
     | '/api/public/places/$id'
     | '/api/public/products/$id'
     | '/api/public/stores/$id'
+    | '/api/public/trackers/$id'
+    | '/api/public/zones/$id'
     | '/api/public/conversations/$id/messages'
     | '/api/public/conversations/$id/read'
     | '/api/public/messages/$id/report'
+    | '/api/public/trackers/$id/positions'
+    | '/api/public/trackers/$id/zones'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -607,8 +681,11 @@ export interface RootRouteChildren {
   ApiPublicProductsRoute: typeof ApiPublicProductsRouteWithChildren
   ApiPublicStoresRoute: typeof ApiPublicStoresRouteWithChildren
   ApiPublicTermsRoute: typeof ApiPublicTermsRoute
+  ApiPublicTrackerPlansRoute: typeof ApiPublicTrackerPlansRoute
+  ApiPublicTrackersRoute: typeof ApiPublicTrackersRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicLegalSlugRoute: typeof ApiPublicLegalSlugRoute
+  ApiPublicZonesIdRoute: typeof ApiPublicZonesIdRoute
   ApiPublicMessagesIdReportRoute: typeof ApiPublicMessagesIdReportRoute
 }
 
@@ -866,6 +943,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/tracker-plans': {
+      id: '/api/public/tracker-plans'
+      path: '/api/public/tracker-plans'
+      fullPath: '/api/public/tracker-plans'
+      preLoaderRoute: typeof ApiPublicTrackerPlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/trackers': {
+      id: '/api/public/trackers'
+      path: '/api/public/trackers'
+      fullPath: '/api/public/trackers'
+      preLoaderRoute: typeof ApiPublicTrackersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -908,6 +999,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicStoresIdRouteImport
       parentRoute: typeof ApiPublicStoresRoute
     }
+    '/api/public/trackers/$id': {
+      id: '/api/public/trackers/$id'
+      path: '/$id'
+      fullPath: '/api/public/trackers/$id'
+      preLoaderRoute: typeof ApiPublicTrackersIdRouteImport
+      parentRoute: typeof ApiPublicTrackersRoute
+    }
+    '/api/public/zones/$id': {
+      id: '/api/public/zones/$id'
+      path: '/api/public/zones/$id'
+      fullPath: '/api/public/zones/$id'
+      preLoaderRoute: typeof ApiPublicZonesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/conversations/$id/messages': {
       id: '/api/public/conversations/$id/messages'
       path: '/$id/messages'
@@ -928,6 +1033,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/messages/$id/report'
       preLoaderRoute: typeof ApiPublicMessagesIdReportRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/public/trackers/$id/positions': {
+      id: '/api/public/trackers/$id/positions'
+      path: '/positions'
+      fullPath: '/api/public/trackers/$id/positions'
+      preLoaderRoute: typeof ApiPublicTrackersIdPositionsRouteImport
+      parentRoute: typeof ApiPublicTrackersIdRoute
+    }
+    '/api/public/trackers/$id/zones': {
+      id: '/api/public/trackers/$id/zones'
+      path: '/zones'
+      fullPath: '/api/public/trackers/$id/zones'
+      preLoaderRoute: typeof ApiPublicTrackersIdZonesRouteImport
+      parentRoute: typeof ApiPublicTrackersIdRoute
     }
   }
 }
@@ -996,6 +1115,30 @@ const ApiPublicStoresRouteWithChildren = ApiPublicStoresRoute._addFileChildren(
   ApiPublicStoresRouteChildren,
 )
 
+interface ApiPublicTrackersIdRouteChildren {
+  ApiPublicTrackersIdPositionsRoute: typeof ApiPublicTrackersIdPositionsRoute
+  ApiPublicTrackersIdZonesRoute: typeof ApiPublicTrackersIdZonesRoute
+}
+
+const ApiPublicTrackersIdRouteChildren: ApiPublicTrackersIdRouteChildren = {
+  ApiPublicTrackersIdPositionsRoute: ApiPublicTrackersIdPositionsRoute,
+  ApiPublicTrackersIdZonesRoute: ApiPublicTrackersIdZonesRoute,
+}
+
+const ApiPublicTrackersIdRouteWithChildren =
+  ApiPublicTrackersIdRoute._addFileChildren(ApiPublicTrackersIdRouteChildren)
+
+interface ApiPublicTrackersRouteChildren {
+  ApiPublicTrackersIdRoute: typeof ApiPublicTrackersIdRouteWithChildren
+}
+
+const ApiPublicTrackersRouteChildren: ApiPublicTrackersRouteChildren = {
+  ApiPublicTrackersIdRoute: ApiPublicTrackersIdRouteWithChildren,
+}
+
+const ApiPublicTrackersRouteWithChildren =
+  ApiPublicTrackersRoute._addFileChildren(ApiPublicTrackersRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
@@ -1033,8 +1176,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicProductsRoute: ApiPublicProductsRouteWithChildren,
   ApiPublicStoresRoute: ApiPublicStoresRouteWithChildren,
   ApiPublicTermsRoute: ApiPublicTermsRoute,
+  ApiPublicTrackerPlansRoute: ApiPublicTrackerPlansRoute,
+  ApiPublicTrackersRoute: ApiPublicTrackersRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicLegalSlugRoute: ApiPublicLegalSlugRoute,
+  ApiPublicZonesIdRoute: ApiPublicZonesIdRoute,
   ApiPublicMessagesIdReportRoute: ApiPublicMessagesIdReportRoute,
 }
 export const routeTree = rootRouteImport
