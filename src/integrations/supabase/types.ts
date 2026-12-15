@@ -3953,6 +3953,28 @@ export type Database = {
       }
       join_meetup_chat: { Args: { _blog_post_id: string }; Returns: undefined }
       leave_meetup_chat: { Args: { _blog_post_id: string }; Returns: undefined }
+      list_my_conversations: {
+        Args: { _limit?: number }
+        Returns: {
+          group_image_url: string
+          group_name: string
+          id: string
+          is_group: boolean
+          is_muted: boolean
+          is_pinned: boolean
+          last_message_at: string
+          last_message_id: string
+          last_message_sender_id: string
+          last_message_text: string
+          last_message_type: string
+          unread_count: number
+          updated_at: string
+        }[]
+      }
+      mark_conversation_read: {
+        Args: { _conversation_id: string }
+        Returns: number
+      }
       process_care_payment: {
         Args: {
           _booking_id: string

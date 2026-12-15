@@ -56,7 +56,8 @@ export function useCart(): readonly CartLine[] {
 /** Adds one of a product; false when the cart already holds all the store has left. */
 export function addToCart(product: CartProduct): boolean {
   const result = addProduct(lines, product);
-  if (result.added) commit(result.lines);
+  // Kept even when nothing was added: a refused add can still lower a quantity to what the store has left.
+  commit(result.lines);
   return result.added;
 }
 

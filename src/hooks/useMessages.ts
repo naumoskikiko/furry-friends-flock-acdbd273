@@ -687,11 +687,8 @@ export function useChatMessages(conversationId: string | null) {
       setLoading(false);
 
       if (user && !before) {
-        await fromTable("messages")
-          .update({ is_read: true })
-          .eq("conversation_id", conversationId)
-          .eq("is_read", false)
-          .neq("sender_id", user.id);
+        // Readers cannot update other people's messages directly, so this goes through the backend's own check.
+        await supabase.rpc("mark_conversation_read", { _conversation_id: conversationId });
       }
     },
     [conversationId, user]
@@ -741,7 +738,7 @@ export function useChatMessages(conversationId: string | null) {
         const newMsg = row as Message;
         setMessages((prev) => upsertMessage(prev, newMsg));
         if (userId && newMsg.sender_id !== userId) {
-          fromTable("messages").update({ is_read: true }).eq("id", newMsg.id).then();
+          supabase.rpc("mark_conversation_read", { _conversation_id: conversationId }).then();
         }
       } else if (kind === "UPDATE") {
         setMessages((prev) => upsertMessage(prev, row as Message));

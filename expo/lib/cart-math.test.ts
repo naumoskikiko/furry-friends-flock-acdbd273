@@ -38,3 +38,14 @@ test("amounts are written with thousands grouped and MKD after", () => {
   expect(formatMKD(1200)).toBe("1,200 MKD");
   expect(formatMKD(1234567.5)).toBe("1,234,567.50 MKD");
 });
+
+test("a cart drops to what the store has left once the store's stock goes down", () => {
+  let lines: CartLine[] = [];
+  for (let i = 0; i < 5; i++) lines = addProduct(lines, { ...collar, stock: 10 }).lines;
+  expect(itemCount(lines)).toBe(5);
+  const afterRestock = addProduct(lines, { ...collar, stock: 2 });
+  expect(afterRestock.added).toBe(false);
+  expect(afterRestock.lines[0]?.quantity).toBe(2);
+  expect(afterRestock.lines[0]?.stock).toBe(2);
+  expect(addProduct(lines, { ...collar, stock: 0 }).lines).toEqual([]);
+});

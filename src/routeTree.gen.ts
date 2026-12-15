@@ -37,13 +37,23 @@ import { Route as ProviderIdRouteImport } from './routes/provider/$id'
 import { Route as StoreIdRouteImport } from './routes/store/$id'
 import { Route as TagTagRouteImport } from './routes/tag/$tag'
 import { Route as UserUsernameRouteImport } from './routes/user/$username'
+import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
+import { Route as ApiPublicConversationsRouteImport } from './routes/api/public/conversations'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicPeopleRouteImport } from './routes/api/public/people'
 import { Route as ApiPublicPlacesRouteImport } from './routes/api/public/places'
 import { Route as ApiPublicProductsRouteImport } from './routes/api/public/products'
 import { Route as ApiPublicStoresRouteImport } from './routes/api/public/stores'
+import { Route as ApiPublicTermsRouteImport } from './routes/api/public/terms'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicBlocksUserIdRouteImport } from './routes/api/public/blocks.$userId'
+import { Route as ApiPublicLegalSlugRouteImport } from './routes/api/public/legal.$slug'
 import { Route as ApiPublicPlacesIdRouteImport } from './routes/api/public/places.$id'
 import { Route as ApiPublicProductsIdRouteImport } from './routes/api/public/products.$id'
 import { Route as ApiPublicStoresIdRouteImport } from './routes/api/public/stores.$id'
+import { Route as ApiPublicConversationsIdMessagesRouteImport } from './routes/api/public/conversations.$id.messages'
+import { Route as ApiPublicConversationsIdReadRouteImport } from './routes/api/public/conversations.$id.read'
+import { Route as ApiPublicMessagesIdReportRouteImport } from './routes/api/public/messages.$id.report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -185,6 +195,26 @@ const UserUsernameRoute = UserUsernameRouteImport.update({
   path: '/user/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBlocksRoute = ApiPublicBlocksRouteImport.update({
+  id: '/api/public/blocks',
+  path: '/api/public/blocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicConversationsRoute = ApiPublicConversationsRouteImport.update({
+  id: '/api/public/conversations',
+  path: '/api/public/conversations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPeopleRoute = ApiPublicPeopleRouteImport.update({
+  id: '/api/public/people',
+  path: '/api/public/people',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPlacesRoute = ApiPublicPlacesRouteImport.update({
   id: '/api/public/places',
   path: '/api/public/places',
@@ -200,9 +230,24 @@ const ApiPublicStoresRoute = ApiPublicStoresRouteImport.update({
   path: '/api/public/stores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTermsRoute = ApiPublicTermsRouteImport.update({
+  id: '/api/public/terms',
+  path: '/api/public/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBlocksUserIdRoute = ApiPublicBlocksUserIdRouteImport.update({
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => ApiPublicBlocksRoute,
+} as any)
+const ApiPublicLegalSlugRoute = ApiPublicLegalSlugRouteImport.update({
+  id: '/api/public/legal/$slug',
+  path: '/api/public/legal/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPlacesIdRoute = ApiPublicPlacesIdRouteImport.update({
@@ -220,6 +265,24 @@ const ApiPublicStoresIdRoute = ApiPublicStoresIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicStoresRoute,
 } as any)
+const ApiPublicConversationsIdMessagesRoute =
+  ApiPublicConversationsIdMessagesRouteImport.update({
+    id: '/$id/messages',
+    path: '/$id/messages',
+    getParentRoute: () => ApiPublicConversationsRoute,
+  } as any)
+const ApiPublicConversationsIdReadRoute =
+  ApiPublicConversationsIdReadRouteImport.update({
+    id: '/$id/read',
+    path: '/$id/read',
+    getParentRoute: () => ApiPublicConversationsRoute,
+  } as any)
+const ApiPublicMessagesIdReportRoute =
+  ApiPublicMessagesIdReportRouteImport.update({
+    id: '/api/public/messages/$id/report',
+    path: '/api/public/messages/$id/report',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -250,13 +313,23 @@ export interface FileRoutesByFullPath {
   '/tag/$tag': typeof TagTagRoute
   '/user/$username': typeof UserUsernameRoute
   '/legal/': typeof LegalIndexRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/people': typeof ApiPublicPeopleRoute
   '/api/public/places': typeof ApiPublicPlacesRouteWithChildren
   '/api/public/products': typeof ApiPublicProductsRouteWithChildren
   '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
+  '/api/public/terms': typeof ApiPublicTermsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
+  '/api/public/legal/$slug': typeof ApiPublicLegalSlugRoute
   '/api/public/places/$id': typeof ApiPublicPlacesIdRoute
   '/api/public/products/$id': typeof ApiPublicProductsIdRoute
   '/api/public/stores/$id': typeof ApiPublicStoresIdRoute
+  '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
+  '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
+  '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -287,13 +360,23 @@ export interface FileRoutesByTo {
   '/tag/$tag': typeof TagTagRoute
   '/user/$username': typeof UserUsernameRoute
   '/legal': typeof LegalIndexRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/people': typeof ApiPublicPeopleRoute
   '/api/public/places': typeof ApiPublicPlacesRouteWithChildren
   '/api/public/products': typeof ApiPublicProductsRouteWithChildren
   '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
+  '/api/public/terms': typeof ApiPublicTermsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
+  '/api/public/legal/$slug': typeof ApiPublicLegalSlugRoute
   '/api/public/places/$id': typeof ApiPublicPlacesIdRoute
   '/api/public/products/$id': typeof ApiPublicProductsIdRoute
   '/api/public/stores/$id': typeof ApiPublicStoresIdRoute
+  '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
+  '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
+  '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -325,13 +408,23 @@ export interface FileRoutesById {
   '/tag/$tag': typeof TagTagRoute
   '/user/$username': typeof UserUsernameRoute
   '/legal/': typeof LegalIndexRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
+  '/api/public/conversations': typeof ApiPublicConversationsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/people': typeof ApiPublicPeopleRoute
   '/api/public/places': typeof ApiPublicPlacesRouteWithChildren
   '/api/public/products': typeof ApiPublicProductsRouteWithChildren
   '/api/public/stores': typeof ApiPublicStoresRouteWithChildren
+  '/api/public/terms': typeof ApiPublicTermsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/blocks/$userId': typeof ApiPublicBlocksUserIdRoute
+  '/api/public/legal/$slug': typeof ApiPublicLegalSlugRoute
   '/api/public/places/$id': typeof ApiPublicPlacesIdRoute
   '/api/public/products/$id': typeof ApiPublicProductsIdRoute
   '/api/public/stores/$id': typeof ApiPublicStoresIdRoute
+  '/api/public/conversations/$id/messages': typeof ApiPublicConversationsIdMessagesRoute
+  '/api/public/conversations/$id/read': typeof ApiPublicConversationsIdReadRoute
+  '/api/public/messages/$id/report': typeof ApiPublicMessagesIdReportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -364,13 +457,23 @@ export interface FileRouteTypes {
     | '/tag/$tag'
     | '/user/$username'
     | '/legal/'
+    | '/api/public/blocks'
+    | '/api/public/conversations'
+    | '/api/public/me'
+    | '/api/public/people'
     | '/api/public/places'
     | '/api/public/products'
     | '/api/public/stores'
+    | '/api/public/terms'
     | '/api/public/version'
+    | '/api/public/blocks/$userId'
+    | '/api/public/legal/$slug'
     | '/api/public/places/$id'
     | '/api/public/products/$id'
     | '/api/public/stores/$id'
+    | '/api/public/conversations/$id/messages'
+    | '/api/public/conversations/$id/read'
+    | '/api/public/messages/$id/report'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -401,13 +504,23 @@ export interface FileRouteTypes {
     | '/tag/$tag'
     | '/user/$username'
     | '/legal'
+    | '/api/public/blocks'
+    | '/api/public/conversations'
+    | '/api/public/me'
+    | '/api/public/people'
     | '/api/public/places'
     | '/api/public/products'
     | '/api/public/stores'
+    | '/api/public/terms'
     | '/api/public/version'
+    | '/api/public/blocks/$userId'
+    | '/api/public/legal/$slug'
     | '/api/public/places/$id'
     | '/api/public/products/$id'
     | '/api/public/stores/$id'
+    | '/api/public/conversations/$id/messages'
+    | '/api/public/conversations/$id/read'
+    | '/api/public/messages/$id/report'
   id:
     | '__root__'
     | '/'
@@ -438,13 +551,23 @@ export interface FileRouteTypes {
     | '/tag/$tag'
     | '/user/$username'
     | '/legal/'
+    | '/api/public/blocks'
+    | '/api/public/conversations'
+    | '/api/public/me'
+    | '/api/public/people'
     | '/api/public/places'
     | '/api/public/products'
     | '/api/public/stores'
+    | '/api/public/terms'
     | '/api/public/version'
+    | '/api/public/blocks/$userId'
+    | '/api/public/legal/$slug'
     | '/api/public/places/$id'
     | '/api/public/products/$id'
     | '/api/public/stores/$id'
+    | '/api/public/conversations/$id/messages'
+    | '/api/public/conversations/$id/read'
+    | '/api/public/messages/$id/report'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -476,10 +599,17 @@ export interface RootRouteChildren {
   TagTagRoute: typeof TagTagRoute
   UserUsernameRoute: typeof UserUsernameRoute
   LegalIndexRoute: typeof LegalIndexRoute
+  ApiPublicBlocksRoute: typeof ApiPublicBlocksRouteWithChildren
+  ApiPublicConversationsRoute: typeof ApiPublicConversationsRouteWithChildren
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicPeopleRoute: typeof ApiPublicPeopleRoute
   ApiPublicPlacesRoute: typeof ApiPublicPlacesRouteWithChildren
   ApiPublicProductsRoute: typeof ApiPublicProductsRouteWithChildren
   ApiPublicStoresRoute: typeof ApiPublicStoresRouteWithChildren
+  ApiPublicTermsRoute: typeof ApiPublicTermsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicLegalSlugRoute: typeof ApiPublicLegalSlugRoute
+  ApiPublicMessagesIdReportRoute: typeof ApiPublicMessagesIdReportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -680,6 +810,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UserUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/blocks': {
+      id: '/api/public/blocks'
+      path: '/api/public/blocks'
+      fullPath: '/api/public/blocks'
+      preLoaderRoute: typeof ApiPublicBlocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/conversations': {
+      id: '/api/public/conversations'
+      path: '/api/public/conversations'
+      fullPath: '/api/public/conversations'
+      preLoaderRoute: typeof ApiPublicConversationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/people': {
+      id: '/api/public/people'
+      path: '/api/public/people'
+      fullPath: '/api/public/people'
+      preLoaderRoute: typeof ApiPublicPeopleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/places': {
       id: '/api/public/places'
       path: '/api/public/places'
@@ -701,11 +859,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicStoresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/terms': {
+      id: '/api/public/terms'
+      path: '/api/public/terms'
+      fullPath: '/api/public/terms'
+      preLoaderRoute: typeof ApiPublicTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
       fullPath: '/api/public/version'
       preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/blocks/$userId': {
+      id: '/api/public/blocks/$userId'
+      path: '/$userId'
+      fullPath: '/api/public/blocks/$userId'
+      preLoaderRoute: typeof ApiPublicBlocksUserIdRouteImport
+      parentRoute: typeof ApiPublicBlocksRoute
+    }
+    '/api/public/legal/$slug': {
+      id: '/api/public/legal/$slug'
+      path: '/api/public/legal/$slug'
+      fullPath: '/api/public/legal/$slug'
+      preLoaderRoute: typeof ApiPublicLegalSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/places/$id': {
@@ -729,8 +908,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicStoresIdRouteImport
       parentRoute: typeof ApiPublicStoresRoute
     }
+    '/api/public/conversations/$id/messages': {
+      id: '/api/public/conversations/$id/messages'
+      path: '/$id/messages'
+      fullPath: '/api/public/conversations/$id/messages'
+      preLoaderRoute: typeof ApiPublicConversationsIdMessagesRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
+    }
+    '/api/public/conversations/$id/read': {
+      id: '/api/public/conversations/$id/read'
+      path: '/$id/read'
+      fullPath: '/api/public/conversations/$id/read'
+      preLoaderRoute: typeof ApiPublicConversationsIdReadRouteImport
+      parentRoute: typeof ApiPublicConversationsRoute
+    }
+    '/api/public/messages/$id/report': {
+      id: '/api/public/messages/$id/report'
+      path: '/api/public/messages/$id/report'
+      fullPath: '/api/public/messages/$id/report'
+      preLoaderRoute: typeof ApiPublicMessagesIdReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface ApiPublicBlocksRouteChildren {
+  ApiPublicBlocksUserIdRoute: typeof ApiPublicBlocksUserIdRoute
+}
+
+const ApiPublicBlocksRouteChildren: ApiPublicBlocksRouteChildren = {
+  ApiPublicBlocksUserIdRoute: ApiPublicBlocksUserIdRoute,
+}
+
+const ApiPublicBlocksRouteWithChildren = ApiPublicBlocksRoute._addFileChildren(
+  ApiPublicBlocksRouteChildren,
+)
+
+interface ApiPublicConversationsRouteChildren {
+  ApiPublicConversationsIdMessagesRoute: typeof ApiPublicConversationsIdMessagesRoute
+  ApiPublicConversationsIdReadRoute: typeof ApiPublicConversationsIdReadRoute
+}
+
+const ApiPublicConversationsRouteChildren: ApiPublicConversationsRouteChildren =
+  {
+    ApiPublicConversationsIdMessagesRoute:
+      ApiPublicConversationsIdMessagesRoute,
+    ApiPublicConversationsIdReadRoute: ApiPublicConversationsIdReadRoute,
+  }
+
+const ApiPublicConversationsRouteWithChildren =
+  ApiPublicConversationsRoute._addFileChildren(
+    ApiPublicConversationsRouteChildren,
+  )
 
 interface ApiPublicPlacesRouteChildren {
   ApiPublicPlacesIdRoute: typeof ApiPublicPlacesIdRoute
@@ -796,10 +1025,17 @@ const rootRouteChildren: RootRouteChildren = {
   TagTagRoute: TagTagRoute,
   UserUsernameRoute: UserUsernameRoute,
   LegalIndexRoute: LegalIndexRoute,
+  ApiPublicBlocksRoute: ApiPublicBlocksRouteWithChildren,
+  ApiPublicConversationsRoute: ApiPublicConversationsRouteWithChildren,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicPeopleRoute: ApiPublicPeopleRoute,
   ApiPublicPlacesRoute: ApiPublicPlacesRouteWithChildren,
   ApiPublicProductsRoute: ApiPublicProductsRouteWithChildren,
   ApiPublicStoresRoute: ApiPublicStoresRouteWithChildren,
+  ApiPublicTermsRoute: ApiPublicTermsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicLegalSlugRoute: ApiPublicLegalSlugRoute,
+  ApiPublicMessagesIdReportRoute: ApiPublicMessagesIdReportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

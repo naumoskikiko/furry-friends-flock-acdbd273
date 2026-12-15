@@ -15,6 +15,13 @@
       "when": 1797361352358,
       "tag": "0001_signed_out_market_read",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797361659832,
+      "tag": "0002_phone_chat_support",
+      "breakpoints": true
     }
   ]
 }

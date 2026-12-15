@@ -28,7 +28,14 @@ export function addProduct(lines: readonly CartLine[], product: CartProduct): { 
   const limit = maxQuantity(product.stock);
   const existing = lines.find((line) => line.productId === product.productId);
   const current = existing?.quantity ?? 0;
-  if (current >= limit) return { lines: [...lines], added: false };
+  if (current >= limit) {
+    // Nothing can be added, but the store's latest price and stock still replace what the cart remembered.
+    const refreshed = lines.flatMap((line) => {
+      if (line !== existing) return [line];
+      return limit <= 0 ? [] : [{ ...product, quantity: Math.min(current, limit) }];
+    });
+    return { lines: refreshed, added: false };
+  }
   if (existing) {
     return {
       lines: lines.map((line) => (line === existing ? { ...product, quantity: current + 1 } : line)),

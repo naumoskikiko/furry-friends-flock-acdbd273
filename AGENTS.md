@@ -20,3 +20,7 @@
 - Likes and follows go through `expo/lib/social.ts` (optimistic, persisted on the phone). Why: every tap is answered at once; the server call is added behind the same functions.
 - Text weight is chosen with the font family classes (`font-body`, `font-strong`, `font-heavy`, `font-brand`), never `font-bold`/`font-semibold`. Why: Nunito loads one file per weight and a weight class falls back to the system face on Android.
 - Tabs are declared once in `expo/lib/tabs.ts` and mapped by both `(tabs)/_layout.tsx` (native) and `_layout.web.tsx` (Quick view). Why: the two layouts must not drift.
+- Phone sign-in, sign-up and sign-out go through `expo/lib/account.ts`, which wraps the skill-owned `supabase-auth.ts` with the two-step check and the terms acceptance. Why: the skill file is replaced on updates, so app rules cannot live in it.
+- Chat screens refetch on a ring from `expo/lib/doorbell.ts`: one shared private channel `user:<id>`, event `messages_changed`, sent by the `ring_message_participants` trigger with no payload. Why: installed builds hard-code the topic and event, so those names are append-only and never carry data.
+- Messages are marked read with the `mark_conversation_read` database function, on web and phone. Why: row-level security lets only the sender update a message, so a reader's direct update changes nothing.
+- A screen that needs an account renders `SignInPrompt`; Feed, Explore and Market stay open signed out. Why: the stores require a guest path.
