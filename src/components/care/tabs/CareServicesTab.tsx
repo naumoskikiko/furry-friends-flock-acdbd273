@@ -74,14 +74,14 @@ const CareServicesTab = ({ services, addService, deleteService, isTrainer, train
               <button onClick={() => setShowForm(false)} className="rounded-full p-1 hover:bg-secondary"><X className="h-4 w-4" /></button>
             </div>
             <input value={svcName} onChange={(e) => setSvcName(e.target.value)} placeholder={isTrainer ? "e.g. Basic Obedience Session *" : "Service name *"}
-              className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+              className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
             <input value={svcDesc} onChange={(e) => setSvcDesc(e.target.value)} placeholder="Description"
-              className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+              className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
             <div className="flex gap-2">
               <input value={svcPrice} onChange={(e) => setSvcPrice(e.target.value)} placeholder="Price (MKD)" type="number"
-                className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+                className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
               <select value={svcDuration} onChange={(e) => setSvcDuration(e.target.value)}
-                className="w-28 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none">
+                className="w-28 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden">
                 <option value="30">30 min</option>
                 <option value="60">60 min</option>
                 <option value="90">90 min</option>
@@ -144,14 +144,14 @@ const CareServicesTab = ({ services, addService, deleteService, isTrainer, train
                 <button onClick={() => setShowPkgForm(false)} className="rounded-full p-1 hover:bg-secondary"><X className="h-4 w-4" /></button>
               </div>
               <input value={pkgName} onChange={(e) => setPkgName(e.target.value)} placeholder="e.g. Basic Obedience - 5 Sessions *"
-                className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+                className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
               <input value={pkgDesc} onChange={(e) => setPkgDesc(e.target.value)} placeholder="Description"
-                className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+                className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
               <div className="flex gap-2">
                 <div className="flex-1">
                   <label className="text-[10px] text-muted-foreground font-semibold">Sessions</label>
                   <select value={pkgSessions} onChange={(e) => setPkgSessions(e.target.value)}
-                    className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none mt-1">
+                    className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden mt-1">
                     <option value="3">3 sessions</option>
                     <option value="5">5 sessions</option>
                     <option value="8">8 sessions</option>
@@ -163,7 +163,7 @@ const CareServicesTab = ({ services, addService, deleteService, isTrainer, train
                 <div className="flex-1">
                   <label className="text-[10px] text-muted-foreground font-semibold">Duration each</label>
                   <select value={pkgDuration} onChange={(e) => setPkgDuration(e.target.value)}
-                    className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none mt-1">
+                    className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden mt-1">
                     <option value="30">30 min</option>
                     <option value="60">60 min</option>
                     <option value="90">90 min</option>
@@ -174,7 +174,7 @@ const CareServicesTab = ({ services, addService, deleteService, isTrainer, train
               <div>
                 <label className="text-[10px] text-muted-foreground font-semibold">Total Package Price (MKD)</label>
                 <input value={pkgPrice} onChange={(e) => setPkgPrice(e.target.value)} placeholder="e.g. 3000" type="number"
-                  className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none mt-1" />
+                  className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden mt-1" />
               </div>
               <div className="flex gap-2">
                 <button onClick={() => setShowPkgForm(false)} className="flex-1 rounded-xl border border-border py-2.5 text-xs font-bold">Cancel</button>

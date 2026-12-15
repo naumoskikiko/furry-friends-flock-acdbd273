@@ -24,13 +24,13 @@ interface State {
  * white-screen on errors — this prevents that.
  */
 class ErrorBoundary extends Component<Props, State> {
-  state: State = { error: null };
+  override state: State = { error: null };
 
   static getDerivedStateFromError(error: Error): State {
     return { error };
   }
 
-  componentDidCatch(error: Error, info: ErrorInfo) {
+  override componentDidCatch(error: Error, info: ErrorInfo) {
     // Funnel through the central reporter so route/user/version context is
     // attached and (in production) the report can be shipped to a sink.
     reportCrash("react-error-boundary", error, {
@@ -41,7 +41,7 @@ class ErrorBoundary extends Component<Props, State> {
 
   reset = () => this.setState({ error: null });
 
-  render() {
+  override render() {
     const { error } = this.state;
     const { children, fallback, area } = this.props;
 

@@ -1,5 +1,5 @@
 import { ReactNode, forwardRef, useRef, useEffect, useState, useCallback } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "@/lib/router-compat";
 import BottomNav from "./BottomNav";
 
 const TAB_PATHS = ["/", "/explore", "/marketplace", "/care", "/messages", "/profile"];
@@ -32,7 +32,7 @@ const AppLayout = forwardRef<HTMLDivElement, { children: ReactNode }>(({ childre
 
   // Determine slide direction & restore scroll on tab change
   useEffect(() => {
-    if (!isTabPage) return;
+    if (!isTabPage) return undefined;
     const prevIndex = TAB_PATHS.indexOf(prevPathRef.current);
     if (prevIndex !== -1 && prevIndex !== currentIndex) {
       const dir = currentIndex > prevIndex ? "swipe-slide-from-right" : "swipe-slide-from-left";
@@ -44,6 +44,7 @@ const AppLayout = forwardRef<HTMLDivElement, { children: ReactNode }>(({ childre
       return () => clearTimeout(t);
     }
     prevPathRef.current = location.pathname;
+    return undefined;
   }, [location.pathname, currentIndex, isTabPage]);
 
   const saveScroll = useCallback(() => {
@@ -54,14 +55,14 @@ const AppLayout = forwardRef<HTMLDivElement, { children: ReactNode }>(({ childre
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     const blocked = isInsideHorizontalScroller(e.target);
-    touchRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, time: Date.now(), blocked };
+    touchRef.current = { x: e.touches[0]!.clientX, y: e.touches[0]!.clientY, time: Date.now(), blocked };
   }, []);
 
   const handleTouchEnd = useCallback((e: React.TouchEvent) => {
     if (!isTabPage || touchRef.current.blocked) return;
     const startX = touchRef.current.x;
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - touchRef.current.y;
+    const dx = e.changedTouches[0]!.clientX - startX;
+    const dy = e.changedTouches[0]!.clientY - touchRef.current.y;
     const dt = Date.now() - touchRef.current.time;
     const screenWidth = window.innerWidth;
     const EDGE_ZONE = 30;
@@ -70,10 +71,10 @@ const AppLayout = forwardRef<HTMLDivElement, { children: ReactNode }>(({ childre
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8 && dt < 400) {
       if (dx < 0 && startedFromRightEdge && currentIndex < TAB_PATHS.length - 1) {
         saveScroll();
-        navigate(TAB_PATHS[currentIndex + 1]);
+        navigate(TAB_PATHS[currentIndex + 1]!);
       } else if (dx > 0 && startedFromLeftEdge && currentIndex > 0) {
         saveScroll();
-        navigate(TAB_PATHS[currentIndex - 1]);
+        navigate(TAB_PATHS[currentIndex - 1]!);
       }
     }
   }, [isTabPage, currentIndex, navigate, saveScroll]);

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft, Mail, LifeBuoy, Trash2, MessageSquare, ShieldCheck } from "lucide-react";
 
 /**
@@ -11,7 +11,7 @@ import { ArrowLeft, Mail, LifeBuoy, Trash2, MessageSquare, ShieldCheck } from "l
  */
 const SupportPage = () => (
   <div className="min-h-screen bg-background">
-    <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
         <Link
           to="/"

@@ -39,14 +39,14 @@ export const usePullToRefresh = ({
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     if (isAtTop() && !refreshing) {
-      pullStartY.current = e.touches[0].clientY;
+      pullStartY.current = e.touches[0]!.clientY;
       isPulling.current = true;
     }
   }, [refreshing, isAtTop]);
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
     if (!isPulling.current || refreshing) return;
-    const dy = e.touches[0].clientY - pullStartY.current;
+    const dy = e.touches[0]!.clientY - pullStartY.current;
     if (dy > 0 && isAtTop()) {
       // Dampen the pull (feels more natural)
       setPullDistance(Math.min(dy * 0.4, threshold * 1.4));

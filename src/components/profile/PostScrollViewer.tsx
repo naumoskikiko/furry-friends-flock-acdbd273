@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import {
   Heart, MessageCircle, Send, Trash2, MoreHorizontal, Bookmark, ChevronLeft, MoreVertical,
   Volume2, VolumeX, Flag, UserMinus, Shield,
@@ -54,11 +54,11 @@ interface PostScrollViewerProps {
   onClose: () => void;
   onRefresh: () => void;
   ownerProfile?: {
-    avatar_url?: string | null;
-    full_name?: string;
-    username?: string;
-    user_id?: string;
-  } | null;
+    avatar_url?: string | null | undefined;
+    full_name?: string | undefined;
+    username?: string | undefined;
+    user_id?: string | undefined;
+  } | null | undefined;
 }
 
 const PostScrollViewer = ({ posts, startIndex, onClose, onRefresh, ownerProfile }: PostScrollViewerProps) => {
@@ -211,7 +211,7 @@ const PostScrollViewer = ({ posts, startIndex, onClose, onRefresh, ownerProfile 
       if (newLiked) {
         const { error } = await supabase.from("post_likes").insert({ post_id: post.id, user_id: user.id });
         if (error && error.code !== "23505") {
-          setLikes((prev) => ({ ...prev, [post.id]: wasLiked }));
+          setLikes((prev) => ({ ...prev, [post.id]: !!wasLiked }));
           setLikeCounts((prev) => ({ ...prev, [post.id]: Math.max(0, (prev[post.id] || 0) - 1) }));
         } else if (!error) {
           createNotification(user.id, post.user_id, "like", "post", post.id, "liked your post");
@@ -578,7 +578,7 @@ const PostScrollViewer = ({ posts, startIndex, onClose, onRefresh, ownerProfile 
                     <img src={c.avatar_url} alt="" className="h-7 w-7 rounded-full object-cover" loading="lazy" decoding="async" />
                   ) : (
                     <div className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-[9px] font-bold">
-                      {(c.username || "U")[0].toUpperCase()}
+                      {(c.username || "U")[0]!.toUpperCase()}
                     </div>
                   )}
                 </button>

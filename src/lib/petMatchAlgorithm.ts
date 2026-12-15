@@ -45,7 +45,7 @@ function getBreedGroup(breed: string): string | null {
 function parseAge(age: string | null): number | null {
   if (!age) return null;
   const match = age.match(/(\d+)/);
-  return match ? parseInt(match[1]) : null;
+  return match ? parseInt(match[1]!) : null;
 }
 
 export function calculateCompatibility(myPet: PetForMatch, otherPet: PetForMatch): MatchResult {

@@ -138,7 +138,7 @@ const CareVerificationPanel = () => {
     const match = r.document_url.match(/\/object\/sign\/verification-docs\/([^?]+)/);
     let url = r.document_url;
     if (match) {
-      const path = decodeURIComponent(match[1]);
+      const path = decodeURIComponent(match[1]!);
       const { data } = await supabase.storage
         .from("verification-docs")
         .createSignedUrl(path, 60 * 60);

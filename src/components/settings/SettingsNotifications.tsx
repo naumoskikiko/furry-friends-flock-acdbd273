@@ -62,7 +62,7 @@ const SettingsNotifications = () => {
   const toggle = async (key: NotifKey, val: boolean) => {
     if (!user) return;
     setPrefs(prev => ({ ...prev, [key]: val }));
-    await supabase.from("notification_preferences").update({ [key]: val }).eq("user_id", user.id);
+    await supabase.from("notification_preferences").update({ [key]: val } as never).eq("user_id", user.id);
     toast({ title: "Preference saved" });
   };
 

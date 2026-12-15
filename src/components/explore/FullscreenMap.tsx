@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
@@ -289,11 +289,11 @@ const FullscreenMap = ({
   const touchStartY = useRef(0);
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartY.current = e.touches[0].clientY;
+    touchStartY.current = e.touches[0]!.clientY;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    const diff = touchStartY.current - e.changedTouches[0].clientY;
+    const diff = touchStartY.current - e.changedTouches[0]!.clientY;
     if (diff > 50) setPanelExpanded(true);
     if (diff < -50) setPanelExpanded(false);
   };
@@ -313,7 +313,7 @@ const FullscreenMap = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search on map..."
-            className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground font-body"
+            className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground font-body"
           />
           {searchQuery && (
             <button onClick={() => setSearchQuery("")}>

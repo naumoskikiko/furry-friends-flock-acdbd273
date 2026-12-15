@@ -16,7 +16,7 @@ import {
 } from "@/hooks/useCare";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { getOrCreateConversation } from "@/hooks/useMessages";
 import BookingModal from "@/components/care/BookingModal";
 
@@ -81,7 +81,7 @@ const ProviderDetail = ({ provider, onClose }: ProviderDetailProps) => {
     <div className="fixed inset-0 z-50 bg-background overflow-y-auto">
       <div className="mx-auto max-w-lg min-h-screen">
         {/* Header */}
-        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
+        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-xs border-b border-border px-4 py-3 flex items-center gap-3">
           <button onClick={onClose} className="rounded-full p-1.5 hover:bg-secondary">
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -257,7 +257,7 @@ const ProviderDetail = ({ provider, onClose }: ProviderDetailProps) => {
                     value={reviewComment}
                     onChange={(e) => setReviewComment(e.target.value)}
                     placeholder="Share your experience..."
-                    className="w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-none placeholder:text-muted-foreground"
+                    className="w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-hidden placeholder:text-muted-foreground"
                   />
                   <div className="flex gap-2">
                     <button onClick={() => setShowReviewForm(false)} className="flex-1 rounded-xl border border-border py-2 text-xs font-bold">Cancel</button>

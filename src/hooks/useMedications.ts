@@ -163,7 +163,7 @@ export const useMedications = (petId?: string) => {
     if (new Date(med.start_date) > today) return [];
 
     return med.times.map(time => {
-      const [h, m] = time.split(":").map(Number);
+      const [h = 0, m = 0] = time.split(":").map(Number);
       const scheduled = new Date(today);
       scheduled.setHours(h, m, 0, 0);
       const scheduledIso = scheduled.toISOString();

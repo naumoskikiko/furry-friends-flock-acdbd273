@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { ArrowLeft } from "lucide-react";
 import CreditsPanel from "@/components/credits/CreditsPanel";
 import { useLanguage } from "@/i18n/LanguageContext";

@@ -96,7 +96,7 @@ const StoriesBar = () => {
                     setCreateOpen(true);
                   }
                 }}
-                className="absolute bottom-0 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground border-2 border-card shadow-sm z-10"
+                className="absolute bottom-0 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground border-2 border-card shadow-xs z-10"
               >
                 <Plus aria-hidden="true" className="h-3 w-3" />
               </span>

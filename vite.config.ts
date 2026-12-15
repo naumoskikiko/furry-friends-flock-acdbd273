@@ -1,92 +1,50 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
+// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// or the app will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
+// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
+// hosting already compresses at the edge.
+// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { readFileSync } from "fs";
-import { componentTagger } from "lovable-tagger";
+import path from "path";
 
 // Read the app version from package.json at build time. Falls back to "0.0.0"
 // if the file can't be parsed for any reason — never block the build on this.
 function readAppVersion(): string {
   try {
-    const pkg = JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf-8"));
+    const pkg = JSON.parse(readFileSync(path.resolve(process.cwd(), "package.json"), "utf-8"));
     return typeof pkg.version === "string" && pkg.version.length > 0 ? pkg.version : "0.0.0";
   } catch {
     return "0.0.0";
   }
 }
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
-  const appVersion = readAppVersion();
-  // Short build identifier — useful for distinguishing two builds with the
-  // same semver. Prefer a commit SHA when available (CI / native build),
-  // otherwise an ISO timestamp so Xcode/Logcat lines remain unique.
-  const buildId =
-    process.env.LOVABLE_BUILD_SHA ||
-    process.env.VERCEL_GIT_COMMIT_SHA ||
-    process.env.GITHUB_SHA ||
-    new Date().toISOString();
+// Short build identifier — prefer a commit SHA when available, otherwise an ISO timestamp.
+const buildId =
+  process.env["LOVABLE_BUILD_SHA"] ||
+  process.env["VERCEL_GIT_COMMIT_SHA"] ||
+  process.env["GITHUB_SHA"] ||
+  new Date().toISOString();
 
-  return {
-    server: {
-      host: "::",
-      port: 8080,
-      hmr: {
-        overlay: false,
-      },
-    },
-    plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
-    resolve: {
-      alias: {
-        "@": path.resolve(__dirname, "./src"),
-      },
-      dedupe: ["react", "react-dom"],
-    },
-    optimizeDeps: {
-      include: ["react", "react-dom", "@tanstack/react-query"],
-    },
+export default defineConfig({
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
+  },
+  vite: {
     build: {
-      // Mobile cold-starts are network-bound — splitting heavy, route-specific
-      // libraries into their own chunks lets the browser cache them between
-      // releases and keeps the initial JS small.
-      //
-      // Each entry below was chosen because it is:
-      //   - Large (>40 KB minified) AND
-      //   - Used by a small number of routes (so it doesn't bloat the main bundle)
-      //
-      // Keep this list short — over-splitting hurts HTTP/2 multiplexing on slow
-      // connections. Only add a chunk when bundle analysis shows real savings.
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            // Map stack — only loaded on Explore, Tracking, Stories map, business address picker
-            leaflet: ["leaflet", "leaflet-rotate"],
-            // Push notifications — only loaded after the user opts in
-            firebase: ["firebase/app", "firebase/messaging"],
-            // Charts — only loaded in admin/professional dashboards
-            charts: ["recharts"],
-            // QR codes — only loaded in 2FA setup screen
-            qrcode: ["qrcode.react"],
-            // Carousel — only loaded in product gallery and stories
-            carousel: ["embla-carousel-react"],
-            // Date utilities — wide footprint, dedupe into one chunk
-            "date-fns": ["date-fns"],
-          },
-        },
-      },
-      // Bump the inline-asset limit a bit so tiny SVG icons don't generate
-      // extra HTTP requests but bigger images still get hashed filenames.
       assetsInlineLimit: 4096,
-      // Hard-fail the build if a single chunk exceeds 1 MB — that almost
-      // always means a heavy lib leaked into the main bundle.
       chunkSizeWarningLimit: 1000,
     },
     define: {
       // Exposed to client code as `import.meta.env.VITE_APP_VERSION` etc.
-      // Stringified so they're inlined as JS literals.
-      "import.meta.env.VITE_APP_VERSION": JSON.stringify(appVersion),
+      "import.meta.env.VITE_APP_VERSION": JSON.stringify(readAppVersion()),
       "import.meta.env.VITE_APP_BUILD_ID": JSON.stringify(buildId.slice(0, 12)),
-      "import.meta.env.VITE_APP_BUILD_MODE": JSON.stringify(mode),
+      "import.meta.env.VITE_APP_BUILD_MODE": JSON.stringify(process.env["NODE_ENV"] ?? "production"),
     },
-  };
+  },
 });

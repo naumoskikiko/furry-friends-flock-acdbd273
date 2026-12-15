@@ -2,7 +2,7 @@ import { Suspense, lazy, useState, useEffect, useRef, useCallback } from "react"
 import { useTabRefresh } from "@/hooks/useTabRefresh";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import PullToRefreshIndicator from "@/components/PullToRefreshIndicator";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { Search, MapPin, Locate, Maximize2, ChevronRight } from "lucide-react";
 import NearbySection from "@/components/explore/NearbySection";
@@ -101,7 +101,7 @@ const ExplorePage = () => {
                 }
               }}
               placeholder="Search places, users, @username..."
-              className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground font-body"
+              className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground font-body"
             />
           </div>
 
@@ -201,7 +201,7 @@ const ExplorePage = () => {
             <>
               <button
                 onClick={() => setFullscreenOpen(true)}
-                className="absolute top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-xl bg-card/90 shadow-lg border border-border backdrop-blur-sm"
+                className="absolute top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-xl bg-card/90 shadow-lg border border-border backdrop-blur-xs"
                 aria-label="Open fullscreen map"
               >
                 <Maximize2 className="h-4 w-4" />

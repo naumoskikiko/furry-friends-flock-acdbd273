@@ -63,7 +63,7 @@ const ShareStoryModal = ({ storyId, mediaUrl, onClose }: ShareStoryModalProps) =
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search..."
-              className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
             />
           </div>
         </div>

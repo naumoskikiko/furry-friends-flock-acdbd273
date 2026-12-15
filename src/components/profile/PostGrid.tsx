@@ -19,11 +19,11 @@ interface PostGridProps {
   posts: Post[];
   onRefresh: () => void;
   ownerProfile?: {
-    avatar_url?: string | null;
-    full_name?: string;
-    username?: string;
-    user_id?: string;
-  } | null;
+    avatar_url?: string | null | undefined;
+    full_name?: string | undefined;
+    username?: string | undefined;
+    user_id?: string | undefined;
+  } | null | undefined;
 }
 
 const PostGrid = ({ posts, onRefresh, ownerProfile }: PostGridProps) => {

@@ -17,7 +17,7 @@ import { format, isBefore, startOfDay, isToday, addDays } from "date-fns";
 
 interface BookingModalProps {
   provider: CareProvider;
-  initialService?: CareService;
+  initialService?: CareService | undefined;
   services: CareService[];
   onClose: () => void;
   onSuccess?: () => void;
@@ -272,7 +272,7 @@ const BookingModal = ({ provider, initialService, services, onClose, onSuccess }
   };
 
   return (
-    <div className="fixed inset-0 z-[60] bg-background sm:bg-background/80 sm:backdrop-blur-sm flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-[60] bg-background sm:bg-background/80 sm:backdrop-blur-xs flex items-end sm:items-center justify-center">
       <div className="w-full max-w-lg bg-card sm:rounded-3xl border-t sm:border border-border shadow-2xl h-full sm:h-auto sm:max-h-[92vh] flex flex-col sm:animate-in sm:slide-in-from-bottom-4 sm:duration-300">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
@@ -485,8 +485,8 @@ const BookingModal = ({ provider, initialService, services, onClose, onSuccess }
                   disabled={isDateDisabled}
                   className="p-3 pointer-events-auto rounded-2xl border border-border"
                   classNames={{
-                    day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground rounded-xl",
-                    day_today: "bg-accent/20 text-accent-foreground font-bold rounded-xl",
+                    selected: "[&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground [&>button]:focus:bg-primary [&>button]:focus:text-primary-foreground [&>button]:rounded-xl",
+                    today: "[&>button]:bg-accent/20 [&>button]:text-accent-foreground [&>button]:font-bold [&>button]:rounded-xl",
                     day: "h-10 w-10 p-0 font-medium rounded-xl hover:bg-secondary transition-colors aria-selected:opacity-100",
                     head_cell: "text-muted-foreground rounded-md w-10 font-semibold text-[0.75rem]",
                     cell: "h-10 w-10 text-center text-sm p-0 relative",
@@ -529,8 +529,8 @@ const BookingModal = ({ provider, initialService, services, onClose, onSuccess }
                     disabled={isDateDisabled}
                     className="p-3 pointer-events-auto rounded-2xl border border-border"
                     classNames={{
-                      day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground rounded-xl",
-                      day_today: "bg-accent/20 text-accent-foreground font-bold rounded-xl",
+                      selected: "[&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground [&>button]:focus:bg-primary [&>button]:focus:text-primary-foreground [&>button]:rounded-xl",
+                      today: "[&>button]:bg-accent/20 [&>button]:text-accent-foreground [&>button]:font-bold [&>button]:rounded-xl",
                       day: "h-10 w-10 p-0 font-medium rounded-xl hover:bg-secondary transition-colors aria-selected:opacity-100",
                       head_cell: "text-muted-foreground rounded-md w-10 font-semibold text-[0.75rem]",
                       cell: "h-10 w-10 text-center text-sm p-0 relative",
@@ -555,8 +555,8 @@ const BookingModal = ({ provider, initialService, services, onClose, onSuccess }
                       disabled={isEndDateDisabled}
                       className="p-3 pointer-events-auto rounded-2xl border border-border"
                       classNames={{
-                        day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground rounded-xl",
-                        day_today: "bg-accent/20 text-accent-foreground font-bold rounded-xl",
+                        selected: "[&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground [&>button]:focus:bg-primary [&>button]:focus:text-primary-foreground [&>button]:rounded-xl",
+                        today: "[&>button]:bg-accent/20 [&>button]:text-accent-foreground [&>button]:font-bold [&>button]:rounded-xl",
                         day: "h-10 w-10 p-0 font-medium rounded-xl hover:bg-secondary transition-colors aria-selected:opacity-100",
                         head_cell: "text-muted-foreground rounded-md w-10 font-semibold text-[0.75rem]",
                         cell: "h-10 w-10 text-center text-sm p-0 relative",
@@ -673,7 +673,7 @@ const BookingModal = ({ provider, initialService, services, onClose, onSuccess }
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Pet behavior, special needs, medical info..."
                   rows={4}
-                  className="w-full rounded-xl bg-secondary px-4 py-3 text-sm outline-none resize-none placeholder:text-muted-foreground border border-transparent focus:border-primary/30 transition-colors"
+                  className="w-full rounded-xl bg-secondary px-4 py-3 text-sm outline-hidden resize-none placeholder:text-muted-foreground border border-transparent focus:border-primary/30 transition-colors"
                 />
               </div>
             </div>

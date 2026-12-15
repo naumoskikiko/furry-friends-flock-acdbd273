@@ -1,5 +1,5 @@
 import { useCallback, useState, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { useNotifications, NotificationData } from "@/hooks/useNotifications";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
@@ -263,7 +263,7 @@ const NotificationsPage = () => {
           similar.forEach(s => seen.add(s.id));
           const actors = [...new Set(similar.map(s => s.actor_name))];
           grouped.push({
-            ...similar[0],
+            ...similar[0]!,
             groupCount: similar.length,
             groupActors: actors,
             message: actors.length <= 2
@@ -320,7 +320,7 @@ const NotificationsPage = () => {
               {initials}
             </div>
           )}
-          <div className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-card shadow-sm">
+          <div className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-card shadow-xs">
             {notificationIcon(n.type)}
           </div>
         </button>
@@ -375,7 +375,7 @@ const NotificationsPage = () => {
                   onClick={() => setActiveFilter(pill.key)}
                   className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                     isActive
-                      ? "petkeep-gradient text-primary-foreground shadow-sm"
+                      ? "petkeep-gradient text-primary-foreground shadow-xs"
                       : "bg-secondary text-muted-foreground hover:bg-secondary/80"
                   }`}
                 >

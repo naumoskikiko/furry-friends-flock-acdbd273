@@ -43,8 +43,8 @@ const DraggableOverlay = ({
     if (readOnly) return;
     e.stopPropagation();
     if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dx = e.touches[0]!.clientX - e.touches[1]!.clientX;
+      const dy = e.touches[0]!.clientY - e.touches[1]!.clientY;
       initialDistance.current = Math.sqrt(dx * dx + dy * dy);
       initialScaleRef.current = scale;
     } else if (e.touches.length === 1) {
@@ -52,8 +52,8 @@ const DraggableOverlay = ({
       const rect = containerRef.current?.parentElement?.getBoundingClientRect();
       if (!rect) return;
       offset.current = {
-        x: e.touches[0].clientX - (rect.left + (pos.x / 100) * rect.width),
-        y: e.touches[0].clientY - (rect.top + (pos.y / 100) * rect.height),
+        x: e.touches[0]!.clientX - (rect.left + (pos.x / 100) * rect.width),
+        y: e.touches[0]!.clientY - (rect.top + (pos.y / 100) * rect.height),
       };
     }
   }, [pos, scale, readOnly]);
@@ -62,16 +62,16 @@ const DraggableOverlay = ({
     if (readOnly) return;
     e.stopPropagation();
     if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dx = e.touches[0]!.clientX - e.touches[1]!.clientX;
+      const dy = e.touches[0]!.clientY - e.touches[1]!.clientY;
       const dist = Math.sqrt(dx * dx + dy * dy);
       const newScale = Math.max(0.3, Math.min(4, initialScaleRef.current * (dist / initialDistance.current)));
       setScale(newScale);
     } else if (dragging.current && e.touches.length === 1) {
       const rect = containerRef.current?.parentElement?.getBoundingClientRect();
       if (!rect) return;
-      const newX = ((e.touches[0].clientX - offset.current.x - rect.left) / rect.width) * 100;
-      const newY = ((e.touches[0].clientY - offset.current.y - rect.top) / rect.height) * 100;
+      const newX = ((e.touches[0]!.clientX - offset.current.x - rect.left) / rect.width) * 100;
+      const newY = ((e.touches[0]!.clientY - offset.current.y - rect.top) / rect.height) * 100;
       setPos({ x: Math.max(0, Math.min(100, newX)), y: Math.max(0, Math.min(100, newY)) });
     }
   }, [readOnly]);

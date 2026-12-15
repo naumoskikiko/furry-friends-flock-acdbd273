@@ -12,9 +12,9 @@ const FeedPostSkeleton = () => (
     <Skeleton className="aspect-square w-full rounded-none" />
     <div className="px-4 py-3 space-y-2">
       <div className="flex gap-4">
-        <Skeleton className="h-6 w-6 rounded" />
-        <Skeleton className="h-6 w-6 rounded" />
-        <Skeleton className="h-6 w-6 rounded" />
+        <Skeleton className="h-6 w-6 rounded-sm" />
+        <Skeleton className="h-6 w-6 rounded-sm" />
+        <Skeleton className="h-6 w-6 rounded-sm" />
       </div>
       <Skeleton className="h-3 w-20" />
       <Skeleton className="h-3 w-48" />

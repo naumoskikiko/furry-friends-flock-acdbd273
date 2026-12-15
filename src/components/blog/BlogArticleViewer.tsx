@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import {
   ArrowLeft, Heart, MessageCircle, Share2, Bookmark, BookmarkCheck,
   MoreVertical, Send, MapPin, Calendar, Clock, Users, PawPrint, Trash2,
@@ -280,7 +280,7 @@ const BlogArticleViewer = ({ post, open, onOpenChange, onRefresh }: BlogArticleV
     const url = `${window.location.origin}/?article=${post?.id}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: post?.title, url });
+        await navigator.share({ ...(post?.title ? { title: post.title } : {}), url });
       } catch {
         // User cancelled or share failed, fallback to copy
         await copyToClipboard(url);

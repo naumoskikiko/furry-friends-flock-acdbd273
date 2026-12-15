@@ -46,7 +46,7 @@ const UserManagementPanel = () => {
     const roleMap: Record<string, string[]> = {};
     (rolesData || []).forEach((r: any) => {
       if (!roleMap[r.user_id]) roleMap[r.user_id] = [];
-      roleMap[r.user_id].push(r.role);
+      roleMap[r.user_id]!.push(r.role);
     });
 
     const userList: UserProfile[] = (profiles || []).map((p: any) => ({
@@ -149,7 +149,7 @@ const UserManagementPanel = () => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search users by name or username..."
-          className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
         />
       </div>
 

@@ -18,6 +18,7 @@ const HeartAnimation = ({ show, onComplete }: HeartAnimationProps) => {
       }, 900);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [show, onComplete]);
 
   if (!visible) return null;

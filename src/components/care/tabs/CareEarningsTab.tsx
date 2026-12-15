@@ -133,7 +133,7 @@ const CareEarningsTab = ({ balance, payments, payouts, requestPayout }: Props) =
             type="number"
             placeholder="Amount (MKD)"
             max={balance?.available_balance || 0}
-            className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none"
+            className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden"
           />
           <button
             onClick={handleRequestPayout}

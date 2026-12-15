@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { RefreshCw, UserPlus, Users } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -55,7 +55,7 @@ const PeopleYouMayKnow = () => {
                 >
                   <AvatarImage src={u.avatar_url || undefined} />
                   <AvatarFallback className="bg-primary/10 text-xs font-bold text-primary">
-                    {(u.full_name || "U")[0].toUpperCase()}
+                    {(u.full_name || "U")[0]!.toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div

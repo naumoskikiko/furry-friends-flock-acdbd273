@@ -1,6 +1,6 @@
 import { useState } from "react";
 import SharePostModal from "@/components/messages/SharePostModal";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Heart, MessageCircle, Send, Bookmark, Clock, MapPin, Calendar, Users } from "lucide-react";
 import ClickableTag from "@/components/ui/ClickableTag";
 import { formatDistanceToNow, format } from "date-fns";
@@ -240,7 +240,7 @@ const BlogCard = ({ post, onOpen }: BlogCardProps) => {
                 className={`rounded-full px-4 py-1.5 text-xs font-bold transition-all active:scale-95 ${
                   joined
                     ? "bg-primary/10 text-primary border border-primary"
-                    : "bg-primary text-primary-foreground shadow-sm"
+                    : "bg-primary text-primary-foreground shadow-xs"
                 }`}
               >
                 {joined ? "✓ Joined" : "Join"}

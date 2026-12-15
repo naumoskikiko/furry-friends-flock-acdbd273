@@ -26,7 +26,7 @@ const PetMedicationsSection = ({ petId, petName }: Props) => {
     medication_name: "",
     dosage: "",
     times: ["08:00"],
-    start_date: new Date().toISOString().split("T")[0],
+    start_date: new Date().toISOString().split("T")[0]!,
     end_date: null,
     repeat_type: "daily",
     repeat_days: [],
@@ -36,7 +36,7 @@ const PetMedicationsSection = ({ petId, petName }: Props) => {
   const resetForm = () => {
     setForm({
       pet_id: petId, medication_name: "", dosage: "", times: ["08:00"],
-      start_date: new Date().toISOString().split("T")[0], end_date: null,
+      start_date: new Date().toISOString().split("T")[0]!, end_date: null,
       repeat_type: "daily", repeat_days: [], notes: "",
     });
     setShowAdd(false);

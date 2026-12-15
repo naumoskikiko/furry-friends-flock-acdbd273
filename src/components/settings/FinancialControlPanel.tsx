@@ -181,7 +181,7 @@ const FinancialControlPanel = () => {
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`flex-1 rounded-lg py-2 text-[10px] font-bold transition-colors ${
-              tab === t.key ? "bg-card shadow-sm" : "text-muted-foreground"
+              tab === t.key ? "bg-card shadow-xs" : "text-muted-foreground"
             }`}
           >
             {t.label}

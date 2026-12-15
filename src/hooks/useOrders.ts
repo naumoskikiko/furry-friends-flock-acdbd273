@@ -76,7 +76,7 @@ export function useCreateOrder() {
     if (!user) throw new Error("Not authenticated");
 
     const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.quantity, 0);
-    // Authoritative single-source-of-truth values, rounded to 2 decimals
+    // Authoritative single-source-of-truth values, rounded-sm to 2 decimals
     const round2 = (n: number) => Math.round(n * 100) / 100;
     const finalSubtotal = round2(breakdown?.subtotal ?? subtotal);
     const finalDeliveryFee = round2(breakdown?.deliveryFee ?? 0);

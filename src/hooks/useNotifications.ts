@@ -99,7 +99,7 @@ export const useNotifications = () => {
         async (payload) => {
           const enriched = await enrichNotifications([payload.new]);
           if (enriched.length > 0) {
-            setNotifications((prev) => [enriched[0], ...prev]);
+            setNotifications((prev) => [enriched[0]!, ...prev]);
             setUnreadCount((c) => c + 1);
           }
         }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { ArrowLeft, Minus, Plus, ShoppingCart, Store, Star, Heart, Send, Flame, Share2 } from "lucide-react";
 import SharePostModal from "@/components/messages/SharePostModal";
@@ -111,7 +111,7 @@ const ProductDetailPage = () => {
   // Group variants by label
   const variantGroups = variants.reduce<Record<string, typeof variants>>((acc, v) => {
     if (!acc[v.variant_label]) acc[v.variant_label] = [];
-    acc[v.variant_label].push(v);
+    acc[v.variant_label]!.push(v);
     return acc;
   }, {});
 
@@ -145,14 +145,14 @@ const ProductDetailPage = () => {
         {/* Image Gallery */}
         <div className="relative">
           <ProductImageGallery productId={product.id} mainImageUrl={product.image_url} category={product.category} alt={product.name} />
-          <button onClick={() => navigate(-1)} className="absolute top-3 left-3 rounded-full bg-background/80 backdrop-blur-sm p-2 z-10">
+          <button onClick={() => navigate(-1)} className="absolute top-3 left-3 rounded-full bg-background/80 backdrop-blur-xs p-2 z-10">
             <ArrowLeft className="h-4 w-4" />
           </button>
           <div className="absolute top-3 right-3 flex gap-2 z-10">
-            <button onClick={() => setShowShareModal(true)} className="rounded-full bg-background/80 backdrop-blur-sm p-2">
+            <button onClick={() => setShowShareModal(true)} className="rounded-full bg-background/80 backdrop-blur-xs p-2">
               <Share2 className="h-4 w-4" />
             </button>
-            <button onClick={() => id && toggleWishlist(id)} className="rounded-full bg-background/80 backdrop-blur-sm p-2">
+            <button onClick={() => id && toggleWishlist(id)} className="rounded-full bg-background/80 backdrop-blur-xs p-2">
               <Heart className={`h-4 w-4 ${wishlisted ? "fill-red-500 text-red-500" : ""}`} />
             </button>
           </div>
@@ -343,7 +343,7 @@ const ProductDetailPage = () => {
 
         {/* Fixed bottom add to cart */}
         {inStock && (
-          <div className="fixed left-0 right-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-sm border-t border-border p-4 z-[60]">
+          <div className="fixed left-0 right-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-xs border-t border-border p-4 z-[60]">
             <div className="mx-auto max-w-lg">
               <button onClick={handleAddToCart} disabled={adding}
                 className="w-full flex items-center justify-center gap-2 rounded-2xl petkeep-gradient text-primary-foreground py-4 text-sm font-bold disabled:opacity-50">

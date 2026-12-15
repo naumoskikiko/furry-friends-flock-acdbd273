@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Calendar, Clock, CheckCircle2, XCircle, MessageSquare, Filter } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import type { CareBooking } from "@/hooks/useCare";
 
 interface Props {

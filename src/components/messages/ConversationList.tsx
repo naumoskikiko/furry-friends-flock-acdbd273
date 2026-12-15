@@ -116,7 +116,7 @@ const ConversationList = ({ onSelect }: ConversationListProps) => {
             value={search}
             onChange={(e) => handleSearch(e.target.value)}
             placeholder="Search @username or name..."
-            className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
           />
         </div>
       </div>

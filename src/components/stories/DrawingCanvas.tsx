@@ -84,8 +84,8 @@ const DrawingCanvas = ({ width, height, active, color, brushSize, erasing, canva
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect || !canvasRef.current) return { x: 0, y: 0 };
     return {
-      x: (e.touches[0].clientX - rect.left) * (canvasRef.current.width / rect.width),
-      y: (e.touches[0].clientY - rect.top) * (canvasRef.current.height / rect.height),
+      x: (e.touches[0]!.clientX - rect.left) * (canvasRef.current.width / rect.width),
+      y: (e.touches[0]!.clientY - rect.top) * (canvasRef.current.height / rect.height),
     };
   };
 
@@ -116,10 +116,10 @@ const DrawingCanvas = ({ width, height, active, color, brushSize, erasing, canva
       />
       {active && (
         <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3">
-          <button onClick={undo} className="rounded-full bg-black/60 p-2 text-white/80 hover:text-white backdrop-blur-sm" disabled={historyRef.current.length === 0}>
+          <button onClick={undo} className="rounded-full bg-black/60 p-2 text-white/80 hover:text-white backdrop-blur-xs" disabled={historyRef.current.length === 0}>
             <Undo2 className="h-5 w-5" />
           </button>
-          <button onClick={redo} className="rounded-full bg-black/60 p-2 text-white/80 hover:text-white backdrop-blur-sm" disabled={redoRef.current.length === 0}>
+          <button onClick={redo} className="rounded-full bg-black/60 p-2 text-white/80 hover:text-white backdrop-blur-xs" disabled={redoRef.current.length === 0}>
             <Redo2 className="h-5 w-5" />
           </button>
         </div>

@@ -254,6 +254,7 @@ const SettingsMapManagement = () => {
         mapInstanceRef.current = null;
         pickerMarkerRef.current = null;
       }
+      return undefined;
     }
   }, [showMapPicker, initMapPicker]);
 
@@ -296,7 +297,7 @@ const SettingsMapManagement = () => {
             categoryFilter === "all" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"
           }`}
         >
-          All ({categoryCounts.all})
+          All ({categoryCounts["all"]})
         </button>
         {PLACE_CATEGORIES.map((c) => (
           <button

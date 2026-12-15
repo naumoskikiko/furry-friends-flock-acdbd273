@@ -607,8 +607,8 @@ export function generateTimeSlots(startTime: string, endTime: string, durationMi
   const slots: string[] = [];
   const [sh, sm] = startTime.split(":").map(Number);
   const [eh, em] = endTime.split(":").map(Number);
-  let current = sh * 60 + sm;
-  const end = eh * 60 + em;
+  let current = sh! * 60 + sm!;
+  const end = eh! * 60 + em!;
 
   while (current + durationMinutes <= end) {
     const h = Math.floor(current / 60);
@@ -687,7 +687,7 @@ export function useProviderBookedSlots(providerId: string | null) {
           const checkIn = new Date(dateStr);
           let current = new Date(checkIn);
           while (current <= checkOut) {
-            dates.add(current.toISOString().split("T")[0]);
+            dates.add(current.toISOString().split("T")[0]!);
             current.setDate(current.getDate() + 1);
           }
         }

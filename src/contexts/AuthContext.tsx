@@ -13,9 +13,9 @@ const FONT_SIZE_SCALE: Record<string, string> = {
 };
 
 const applyFontSize = (fs: string) => {
-  const size = FONT_SIZE_SCALE[fs] || FONT_SIZE_SCALE.normal;
+  const size = FONT_SIZE_SCALE[fs] || FONT_SIZE_SCALE["normal"] || "";
   document.documentElement.style.fontSize = size;
-  document.documentElement.dataset.fontSize = fs;
+  document.documentElement.dataset["fontSize"] = fs;
 };
 
 interface AuthContextType {

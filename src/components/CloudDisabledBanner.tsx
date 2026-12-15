@@ -10,7 +10,7 @@ const CloudDisabledBanner = () => {
   return (
     <div
       role="status"
-      className="fixed bottom-2 left-1/2 z-[9999] -translate-x-1/2 rounded-full border border-border/60 bg-background/90 px-3 py-1 text-[10px] font-medium text-muted-foreground shadow-md backdrop-blur"
+      className="fixed bottom-2 left-1/2 z-[9999] -translate-x-1/2 rounded-full border border-border/60 bg-background/90 px-3 py-1 text-[10px] font-medium text-muted-foreground shadow-md backdrop-blur-sm"
     >
       Offline mode · Cloud disabled
     </div>

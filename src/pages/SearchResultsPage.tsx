@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, MapPin, Star, Heart, UserPlus } from "lucide-react";
@@ -58,7 +58,7 @@ const SearchResultsPage = () => {
   return (
     <AppLayout>
       <div className="mx-auto max-w-lg min-h-screen">
-        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm px-4 py-3 border-b border-border">
+        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-xs px-4 py-3 border-b border-border">
           <div className="flex items-center gap-3">
             <button onClick={() => navigate(-1)} className="rounded-full p-1.5 hover:bg-secondary">
               <ArrowLeft className="h-5 w-5" />

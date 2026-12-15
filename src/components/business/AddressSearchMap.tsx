@@ -29,7 +29,7 @@ const AddressSearchMap = ({ latitude, longitude, onLocationChange }: Props) => {
   const leafletMap = useRef<L.Map | null>(null);
   const markerRef = useRef<L.Marker | null>(null);
   const circleRef = useRef<L.Circle | null>(null);
-  const searchTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const searchTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const defaultCenter: [number, number] = [41.9981, 21.4254]; // Skopje
   const center: [number, number] = latitude && longitude ? [latitude, longitude] : defaultCenter;
@@ -198,7 +198,7 @@ const AddressSearchMap = ({ latitude, longitude, onLocationChange }: Props) => {
             onChange={(e) => handleInputChange(e.target.value)}
             onFocus={() => results.length > 0 && setShowResults(true)}
             placeholder="Search address..."
-            className="flex-1 bg-transparent text-xs outline-none placeholder:text-muted-foreground"
+            className="flex-1 bg-transparent text-xs outline-hidden placeholder:text-muted-foreground"
           />
           {query && (
             <button onClick={() => { setQuery(""); setResults([]); setShowResults(false); }}>

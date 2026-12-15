@@ -24,7 +24,7 @@ const ForwardModal = ({ message, onForward, onClose }: ForwardModalProps) => {
     : allConversations;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 backdrop-blur-xs">
       <div className="w-full max-w-lg bg-card rounded-t-2xl border-t border-border max-h-[70vh] flex flex-col animate-in slide-in-from-bottom">
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-border">
@@ -47,7 +47,7 @@ const ForwardModal = ({ message, onForward, onClose }: ForwardModalProps) => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search conversations..."
-              className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
               autoFocus
             />
           </div>

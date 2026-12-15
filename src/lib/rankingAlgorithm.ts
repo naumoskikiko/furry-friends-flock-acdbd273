@@ -187,13 +187,13 @@ function interleavePromoted<T>(
     // Insert 1-2 boosted items
     const boostSlot = Math.min(2, boosted.length - bi);
     for (let i = 0; i < boostSlot && bi < boosted.length; i++) {
-      result.push(boosted[bi++].product);
+      result.push(boosted[bi++]!.product);
     }
 
     // Insert 2-3 organic items
     const organicSlot = Math.min(3, organic.length - oi);
     for (let i = 0; i < organicSlot && oi < organic.length; i++) {
-      result.push(organic[oi++].product);
+      result.push(organic[oi++]!.product);
     }
   }
 
@@ -217,15 +217,15 @@ export function interleaveStores<T>(
   while (bi < boosted.length || fi < followed.length || oi < organic.length) {
     // 1-2 boosted
     for (let i = 0; i < 2 && bi < boosted.length; i++) {
-      result.push(boosted[bi++]);
+      result.push(boosted[bi++]!);
     }
     // 1-2 followed
     for (let i = 0; i < 2 && fi < followed.length; i++) {
-      result.push(followed[fi++]);
+      result.push(followed[fi++]!);
     }
     // 2-3 organic
     for (let i = 0; i < 3 && oi < organic.length; i++) {
-      result.push(organic[oi++]);
+      result.push(organic[oi++]!);
     }
   }
 

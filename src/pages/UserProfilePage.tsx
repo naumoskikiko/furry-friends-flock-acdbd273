@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -247,15 +247,15 @@ const UserProfilePage = () => {
 
   // Tab swipe handlers
   const handleTabTouchStart = (e: React.TouchEvent) => {
-    tabTouchRef.current = { x: e.touches[0].clientX, time: Date.now() };
+    tabTouchRef.current = { x: e.touches[0]!.clientX, time: Date.now() };
   };
   const handleTabTouchEnd = (e: React.TouchEvent) => {
-    const dx = e.changedTouches[0].clientX - tabTouchRef.current.x;
+    const dx = e.changedTouches[0]!.clientX - tabTouchRef.current.x;
     const dt = Date.now() - tabTouchRef.current.time;
     if (dt < 400 && Math.abs(dx) > 60) {
       const idx = tabs.indexOf(activeTab);
-      if (dx < 0 && idx < tabs.length - 1) setActiveTab(tabs[idx + 1]);
-      if (dx > 0 && idx > 0) setActiveTab(tabs[idx - 1]);
+      if (dx < 0 && idx < tabs.length - 1) setActiveTab(tabs[idx + 1]!);
+      if (dx > 0 && idx > 0) setActiveTab(tabs[idx - 1]!);
     }
   };
 

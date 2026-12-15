@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { calculateCompatibility, getBreederTrustScore, isSafeForBreeding } from "@/lib/petMatchAlgorithm";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
@@ -175,12 +175,12 @@ const PetProfileDetailModal = ({
           {/* Verification badges overlay */}
           <div className="absolute top-3 left-3 flex flex-col gap-1">
             {listing.breed_document_url && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-accent/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold text-accent-foreground">
+              <span className="inline-flex items-center gap-1 rounded-full bg-accent/90 backdrop-blur-xs px-2.5 py-1 text-[10px] font-bold text-accent-foreground">
                 <BadgeCheck className="h-3 w-3" /> Verified Breed
               </span>
             )}
             {badges.includes("Approved Listing") && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-green-500/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-green-500/90 backdrop-blur-xs px-2.5 py-1 text-[10px] font-bold text-white">
                 <Shield className="h-3 w-3" /> Approved
               </span>
             )}
@@ -357,12 +357,12 @@ const PetMatchCard = ({
         {/* Overlay badges */}
         <div className="absolute top-2 left-2 flex flex-col gap-1">
           {pet.is_verified && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-green-500/90 backdrop-blur-sm px-2 py-0.5 text-[10px] font-bold text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-green-500/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-bold text-white">
               <Shield className="h-3 w-3" /> Verified
             </span>
           )}
           {listing.breed_document_url && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent/90 backdrop-blur-sm px-2 py-0.5 text-[10px] font-bold text-accent-foreground">
+            <span className="inline-flex items-center gap-1 rounded-full bg-accent/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-bold text-accent-foreground">
               <BadgeCheck className="h-3 w-3" /> Verified Breed
             </span>
           )}
@@ -500,7 +500,7 @@ const PetMatchTab = () => {
     const myPets = (petsRes.data || []) as Pet[];
     setPets(myPets);
     setMyListings((myRes.data || []) as PetMatchListing[]);
-    if (!activePetFilter && myPets.length > 0) setActivePetFilter(myPets[0].id);
+    if (!activePetFilter && myPets.length > 0) setActivePetFilter(myPets[0]!.id);
 
     const listings = (allRes.data || []) as PetMatchListing[];
     if (listings.length > 0) {
@@ -517,14 +517,14 @@ const PetMatchTab = () => {
       const verMap: Record<string, { vaccination_verified: boolean; neutered_verified: boolean }> = {};
       (verificationsData.data || []).forEach((v: any) => {
         if (!verMap[v.pet_id]) verMap[v.pet_id] = { vaccination_verified: false, neutered_verified: false };
-        if (v.verification_type === "vaccination") verMap[v.pet_id].vaccination_verified = true;
-        if (v.verification_type === "neutered") verMap[v.pet_id].neutered_verified = true;
+        if (v.verification_type === "vaccination") verMap[v.pet_id]!.vaccination_verified = true;
+        if (v.verification_type === "neutered") verMap[v.pet_id]!.neutered_verified = true;
       });
       listings.forEach((l) => {
         const pet = petsMap[l.pet_id];
         if (pet && verMap[l.pet_id]) {
-          pet.vaccination_verified = verMap[l.pet_id].vaccination_verified;
-          pet.neutered_verified = verMap[l.pet_id].neutered_verified;
+          pet.vaccination_verified = verMap[l.pet_id]!.vaccination_verified;
+          pet.neutered_verified = verMap[l.pet_id]!.neutered_verified;
         }
         l.pet = pet;
         l.profile = profilesMap[l.user_id];
@@ -542,8 +542,8 @@ const PetMatchTab = () => {
       myPets.forEach(p => { verLookup[p.id] = { vaccination: "not_submitted", neutered: "not_submitted" }; });
       (myVerData || []).forEach((v: any) => {
         if (!verLookup[v.pet_id]) verLookup[v.pet_id] = { vaccination: "not_submitted", neutered: "not_submitted" };
-        if (v.verification_type === "vaccination") verLookup[v.pet_id].vaccination = v.status;
-        if (v.verification_type === "neutered") verLookup[v.pet_id].neutered = v.status;
+        if (v.verification_type === "vaccination") verLookup[v.pet_id]!.vaccination = v.status;
+        if (v.verification_type === "neutered") verLookup[v.pet_id]!.neutered = v.status;
       });
       setPetVerifications(verLookup);
     }
@@ -854,7 +854,7 @@ const PetMatchTab = () => {
             key={tab.key}
             onClick={() => setView(tab.key)}
             className={`flex flex-1 items-center justify-center gap-1 rounded-lg py-2 text-[11px] font-bold transition-all ${
-              view === tab.key ? "bg-card shadow-sm text-foreground" : "text-muted-foreground"
+              view === tab.key ? "bg-card shadow-xs text-foreground" : "text-muted-foreground"
             }`}
           >
             {tab.icon} {tab.label}
@@ -876,7 +876,7 @@ const PetMatchTab = () => {
                     onClick={() => setActivePetFilter(p.id)}
                     className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
                       activePetFilter === p.id
-                        ? "bg-gradient-to-r from-pink-500 to-primary text-white shadow-sm"
+                        ? "bg-gradient-to-r from-pink-500 to-primary text-white shadow-xs"
                         : "bg-secondary text-secondary-foreground"
                     }`}
                   >
@@ -911,7 +911,7 @@ const PetMatchTab = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="rounded-lg bg-secondary px-2 py-1 text-[10px] font-semibold outline-none"
+              className="rounded-lg bg-secondary px-2 py-1 text-[10px] font-semibold outline-hidden"
             >
               <option value="compatibility">Best Match</option>
               <option value="recent">Newest</option>
@@ -1021,11 +1021,11 @@ const PetMatchTab = () => {
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted-foreground">Looking For</label>
-                <input value={lookingFor} onChange={(e) => setLookingFor(e.target.value)} placeholder="e.g. Female Golden Retriever, 2-4 years" className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+                <input value={lookingFor} onChange={(e) => setLookingFor(e.target.value)} placeholder="e.g. Female Golden Retriever, 2-4 years" className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted-foreground">Description</label>
-                <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="Tell others about your pet..." className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none resize-none" />
+                <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="Tell others about your pet..." className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden resize-none" />
               </div>
               <div className="flex gap-2">
                 <button onClick={() => setShowCreate(false)} className="flex-1 rounded-xl bg-secondary py-2.5 text-sm font-bold">Cancel</button>

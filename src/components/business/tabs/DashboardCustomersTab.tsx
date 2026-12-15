@@ -60,10 +60,10 @@ const DashboardCustomersTab = ({ businessId }: Props) => {
             lastPurchase: order.created_at,
           };
         }
-        buyerMap[order.buyer_id].totalOrders++;
-        buyerMap[order.buyer_id].totalSpent += spent;
-        if (order.created_at > buyerMap[order.buyer_id].lastPurchase) {
-          buyerMap[order.buyer_id].lastPurchase = order.created_at;
+        buyerMap[order.buyer_id]!.totalOrders++;
+        buyerMap[order.buyer_id]!.totalSpent += spent;
+        if (order.created_at > buyerMap[order.buyer_id]!.lastPurchase) {
+          buyerMap[order.buyer_id]!.lastPurchase = order.created_at;
         }
       });
 

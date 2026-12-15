@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo, useEffect } from "react";
 import { useTabRefresh } from "@/hooks/useTabRefresh";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import PullToRefreshIndicator from "@/components/PullToRefreshIndicator";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { Search, ChevronRight, Star, MapPin, Store, Package, Plus, BadgeCheck, ShoppingCart, Heart, Navigation, Truck } from "lucide-react";
 import InfiniteScrollSentinel from "@/components/InfiniteScrollSentinel";
@@ -213,7 +213,7 @@ const MarketplacePage = () => {
               value={searchInput}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder="Search products, stores, brands..."
-              className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
             />
           </div>
         </div>
@@ -232,12 +232,12 @@ const MarketplacePage = () => {
               key={t.key}
               onClick={() => setActiveTab(t.key)}
               className={`flex-1 rounded-lg py-2 text-xs font-bold flex items-center justify-center gap-1 transition-colors ${
-                activeTab === t.key ? "bg-card shadow-sm" : "text-muted-foreground"
+                activeTab === t.key ? "bg-card shadow-xs" : "text-muted-foreground"
               }`}
             >
               {t.icon ? <span className="text-sm">{t.icon}</span> : t.Icon && <t.Icon className="h-3.5 w-3.5" />}
               {t.label}
-              {t.count > 0 && (
+              {t.count! > 0 && (
                 <span className="bg-primary text-primary-foreground text-[9px] rounded-full px-1.5 ml-0.5">{t.count}</span>
               )}
             </button>

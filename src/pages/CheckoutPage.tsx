@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { z } from "zod";
 import AppLayout from "@/components/AppLayout";
 import { ArrowLeft, CheckCircle2, Truck, Store, CreditCard, Tag, X, Coins, AlertTriangle } from "lucide-react";
@@ -112,7 +112,7 @@ const CheckoutPage = () => {
     const storeIds = Object.keys(storeGroups);
     for (const storeId of storeIds) {
       try {
-        const storeTotal = storeGroups[storeId].reduce((s, i) => s + (i.product?.price || 0) * i.quantity, 0);
+        const storeTotal = storeGroups[storeId]!.reduce((s, i) => s + (i.product?.price || 0) * i.quantity, 0);
         const result = await applyCoupon(couponCode, storeId, storeTotal);
         setAppliedCoupon(result);
         toast({ title: "Coupon applied!", description: `You saved ${result.discount} MKD` });
@@ -222,7 +222,7 @@ const CheckoutPage = () => {
   return (
     <AppLayout>
       <div className="mx-auto max-w-lg pb-56">
-        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
+        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-xs border-b border-border px-4 py-3 flex items-center gap-3">
           <button onClick={() => step === "confirmed" ? navigate("/marketplace") : navigate(-1)} className="rounded-full p-1.5 hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -455,7 +455,7 @@ const CheckoutPage = () => {
 
         {step === "checkout" && (
           <div className="fixed left-0 right-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[60] px-4">
-            <div className="mx-auto max-w-lg rounded-2xl bg-background/95 backdrop-blur-sm border border-border p-3 space-y-2">
+            <div className="mx-auto max-w-lg rounded-2xl bg-background/95 backdrop-blur-xs border border-border p-3 space-y-2">
               <SlideToPayButton amount={grandTotal} disabled={processingPayment || items.length === 0} onConfirm={handlePlaceOrder} />
               {!canPay && (
                 <p className="text-[11px] text-muted-foreground text-center">

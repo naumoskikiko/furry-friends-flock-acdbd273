@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { ArrowLeft, Package } from "lucide-react";
 import { useMyOrders } from "@/hooks/useOrders";
@@ -22,7 +22,7 @@ const OrdersPage = () => {
   return (
     <AppLayout>
       <div className="mx-auto max-w-lg pb-20">
-        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
+        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-xs border-b border-border px-4 py-3 flex items-center gap-3">
           <button onClick={() => navigate(-1)} className="rounded-full p-1.5 hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>

@@ -70,13 +70,13 @@ const ProductImageGallery = ({ productId, mainImageUrl, category, alt }: Product
         <>
           <button
             onClick={handlePrev}
-            className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-background/80 backdrop-blur-sm p-1.5 shadow-sm"
+            className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-background/80 backdrop-blur-xs p-1.5 shadow-xs"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             onClick={handleNext}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-background/80 backdrop-blur-sm p-1.5 shadow-sm"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-background/80 backdrop-blur-xs p-1.5 shadow-xs"
           >
             <ChevronRight className="h-4 w-4" />
           </button>

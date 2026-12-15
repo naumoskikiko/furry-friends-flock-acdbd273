@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import {
   ArrowLeft, Send, Check, CheckCheck, Search, X, MoreVertical,
   Pencil, Trash2, Flag, ChevronUp, Reply, Forward, Mic, Calendar,
@@ -65,9 +65,9 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const typingTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const typingTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const messageRefs = useRef<Map<string, HTMLDivElement>>(new Map());
-  const draftTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const draftTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const justSentRef = useRef(false);
   const isNearBottomRef = useRef(true);
   const lastMessageCountRef = useRef(0);
@@ -118,6 +118,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
       vv.addEventListener("resize", handleResize);
       return () => vv.removeEventListener("resize", handleResize);
     }
+    return undefined;
   }, []);
 
   // Auto-resize textarea
@@ -344,7 +345,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
             <Link2 className={`h-4 w-4 shrink-0 ${isMine ? "text-primary-foreground/50" : "text-muted-foreground"}`} />
             <div className="min-w-0 flex-1">
               <p className={`text-[11px] font-semibold truncate ${isMine ? "text-primary-foreground/80" : "text-foreground"}`}>
-                {new URL(links[0]).hostname}
+                {new URL(links[0]!).hostname}
               </p>
               <p className={`text-[10px] truncate ${isMine ? "text-primary-foreground/50" : "text-muted-foreground"}`}>
                 {links[0]}
@@ -423,7 +424,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
             placeholder="Search in conversation..."
-            className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
             autoFocus
           />
           <button onClick={handleSearch} className="text-xs font-semibold text-primary">Search</button>
@@ -477,7 +478,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
               if (msg.message_type === "appointment" && msg.metadata) {
                 return (
                   <div key={msg.id} ref={(el) => { if (el) messageRefs.current.set(msg.id, el); }} className="flex justify-center">
-                    <div className="w-[85%] rounded-2xl border border-border bg-card p-3.5 shadow-sm">
+                    <div className="w-[85%] rounded-2xl border border-border bg-card p-3.5 shadow-xs">
                       <div className="flex items-center gap-2 mb-2">
                         <Calendar className="h-4 w-4 text-primary" />
                         <span className="text-xs font-bold text-primary">Appointment Booked</span>
@@ -528,7 +529,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
 
                 return (
                   <div key={msg.id} ref={(el) => { if (el) messageRefs.current.set(msg.id, el); }} className="flex justify-center">
-                    <div className="w-[85%] rounded-2xl border border-border bg-card p-3.5 shadow-sm">
+                    <div className="w-[85%] rounded-2xl border border-border bg-card p-3.5 shadow-xs">
                       <div className="flex items-center gap-2 mb-2">
                         <Calendar className="h-4 w-4 text-primary" />
                         <span className="text-xs font-bold text-primary">Booking Request</span>
@@ -642,7 +643,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
                   >
                     <button
                       onClick={() => openStoryFromMessage(msg.metadata)}
-                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-sm ${
+                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-xs ${
                         isMine ? "bg-primary text-primary-foreground rounded-br-sm" : "bg-secondary text-secondary-foreground rounded-bl-sm"
                       }`}
                     >
@@ -676,7 +677,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
                   >
                     <button
                       onClick={() => navigate(`/post/${msg.metadata.post_id}`)}
-                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-sm ${
+                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-xs ${
                         isMine ? "bg-primary text-primary-foreground rounded-br-sm" : "bg-secondary text-secondary-foreground rounded-bl-sm"
                       }`}
                     >
@@ -735,7 +736,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
                           toast({ title: "Failed to open", variant: "destructive" });
                         }
                       }}
-                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-sm transition-transform active:scale-[0.98] ${
+                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-xs transition-transform active:scale-[0.98] ${
                         isMine ? "bg-primary text-primary-foreground rounded-br-sm" : "bg-secondary text-secondary-foreground rounded-bl-sm"
                       }`}
                     >
@@ -805,7 +806,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
                           toast({ title: "Failed to open product", variant: "destructive" });
                         }
                       }}
-                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-sm transition-transform active:scale-[0.98] ${
+                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-xs transition-transform active:scale-[0.98] ${
                         isMine ? "bg-primary text-primary-foreground rounded-br-sm" : "bg-secondary text-secondary-foreground rounded-bl-sm"
                       }`}
                     >
@@ -852,7 +853,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
                   >
                     <button
                       onClick={() => navigate(`/care?petmatch=1&listing=${meta.listing_id}`)}
-                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-sm transition-transform active:scale-[0.98] ${
+                      className={`max-w-[80%] rounded-2xl overflow-hidden text-left shadow-xs transition-transform active:scale-[0.98] ${
                         isMine ? "bg-primary text-primary-foreground rounded-br-sm" : "bg-secondary text-secondary-foreground rounded-bl-sm"
                       }`}
                     >
@@ -893,7 +894,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
                         value={editText}
                         onChange={(e) => setEditText(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleEdit()}
-                        className="w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-none ring-2 ring-primary"
+                        className="w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-hidden ring-2 ring-primary"
                         autoFocus
                       />
                       <div className="flex gap-2 justify-end">
@@ -1184,7 +1185,7 @@ const ChatView = ({ conversation, onBack, onForward, onMuteToggle, onDeleteChat,
               }}
               rows={1}
               placeholder={isOnline ? "Type a message..." : "Message will be queued..."}
-              className="flex-1 min-w-0 rounded-[1.25rem] bg-secondary px-4 py-2.5 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30 transition-shadow resize-none max-h-[120px] leading-5"
+              className="flex-1 min-w-0 rounded-[1.25rem] bg-secondary px-4 py-2.5 text-sm outline-hidden placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30 transition-shadow resize-none max-h-[120px] leading-5"
               style={{ height: "auto" }}
             />
             {text.trim() ? (

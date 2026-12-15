@@ -208,7 +208,7 @@ const CreateBlogModal = ({ open, onOpenChange, onBlogCreated }: CreateBlogModalP
                   onClick={() => setPostType(pt.value as any)}
                   className={`flex flex-col items-center gap-1 rounded-xl border-2 px-2 py-3 text-center transition-all ${
                     postType === pt.value
-                      ? "border-primary bg-primary/5 shadow-sm"
+                      ? "border-primary bg-primary/5 shadow-xs"
                       : "border-border hover:border-primary/40"
                   }`}
                 >

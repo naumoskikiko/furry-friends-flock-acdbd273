@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { X, MapPin, Heart, MessageCircle, Send, Eye, BarChart3, ChevronDown, Trash2, MoreVertical } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import DraggableOverlay from "./DraggableOverlay";
@@ -245,7 +245,7 @@ const StoryViewer = ({
   // --- Gesture handlers ---
   const handleTouchStart = (e: React.TouchEvent) => {
     if (showReply || insightsOpen || showMenu || confirmDeleteOpen) return;
-    const { clientX, clientY } = e.touches[0];
+    const { clientX, clientY } = e.touches[0]!;
     touchStartRef.current = { x: clientX, y: clientY, time: Date.now() };
     gestureActiveRef.current = "none";
     isHoldingRef.current = false;
@@ -259,7 +259,7 @@ const StoryViewer = ({
 
   const handleTouchMove = (e: React.TouchEvent) => {
     if (showReply || insightsOpen || showMenu || confirmDeleteOpen) return;
-    const { clientX, clientY } = e.touches[0];
+    const { clientX, clientY } = e.touches[0]!;
     const dx = clientX - touchStartRef.current.x;
     const dy = clientY - touchStartRef.current.y;
 
@@ -295,7 +295,7 @@ const StoryViewer = ({
       longPressTimerRef.current = null;
     }
 
-    const { clientX, clientY } = e.changedTouches[0];
+    const { clientX, clientY } = e.changedTouches[0]!;
     const dx = clientX - touchStartRef.current.x;
     const dy = clientY - touchStartRef.current.y;
     const dt = Date.now() - touchStartRef.current.time;
@@ -608,7 +608,7 @@ const StoryViewer = ({
                         onTouchEnd={(e) => e.stopPropagation()}
                         onMouseDown={(e) => e.stopPropagation()}
                         onMouseUp={(e) => e.stopPropagation()}
-                        className={`flex items-center gap-1.5 rounded-full bg-black/50 px-4 py-2.5 text-xs text-white backdrop-blur-sm pointer-events-auto ${story.location_lat ? "cursor-pointer active:scale-90 hover:bg-black/70" : ""}`}
+                        className={`flex items-center gap-1.5 rounded-full bg-black/50 px-4 py-2.5 text-xs text-white backdrop-blur-xs pointer-events-auto ${story.location_lat ? "cursor-pointer active:scale-90 hover:bg-black/70" : ""}`}
                       >
                         <MapPin className="h-3.5 w-3.5" />
                         <span>{story.location}</span>
@@ -648,7 +648,7 @@ const StoryViewer = ({
                   onTouchEnd={(e) => e.stopPropagation()}
                   onMouseDown={(e) => e.stopPropagation()}
                   onMouseUp={(e) => e.stopPropagation()}
-                  className={`absolute left-4 top-20 z-40 flex items-center gap-1.5 rounded-full bg-black/50 px-4 py-2.5 text-xs text-white backdrop-blur-sm transition-all ${story.location_lat ? "cursor-pointer active:scale-90 hover:bg-black/70" : "pointer-events-none"}`}
+                  className={`absolute left-4 top-20 z-40 flex items-center gap-1.5 rounded-full bg-black/50 px-4 py-2.5 text-xs text-white backdrop-blur-xs transition-all ${story.location_lat ? "cursor-pointer active:scale-90 hover:bg-black/70" : "pointer-events-none"}`}
                 >
                   <MapPin className="h-3.5 w-3.5" />
                   <span>{story.location}</span>
@@ -666,10 +666,10 @@ const StoryViewer = ({
           {/* Paused indicator */}
           {paused && !showReply && !insightsOpen && (
             <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
-              <div className="rounded-full bg-black/40 p-4 backdrop-blur-sm">
+              <div className="rounded-full bg-black/40 p-4 backdrop-blur-xs">
                 <div className="flex gap-1.5">
-                  <div className="h-6 w-2 rounded-sm bg-white" />
-                  <div className="h-6 w-2 rounded-sm bg-white" />
+                  <div className="h-6 w-2 rounded-xs bg-white" />
+                  <div className="h-6 w-2 rounded-xs bg-white" />
                 </div>
               </div>
             </div>
@@ -680,14 +680,14 @@ const StoryViewer = ({
         {!isMine && (
           <div className="absolute bottom-0 left-0 right-0 z-50">
             {showReply ? (
-              <div className="flex items-center gap-2 bg-black/80 px-4 py-3 backdrop-blur-sm">
+              <div className="flex items-center gap-2 bg-black/80 px-4 py-3 backdrop-blur-xs">
                 <input
                   ref={inputRef}
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleReplySend()}
                   placeholder={`Reply to ${group.username}...`}
-                  className="flex-1 rounded-full bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/40 outline-none"
+                  className="flex-1 rounded-full bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/40 outline-hidden"
                 />
                 <button
                   onClick={handleReplySend}
@@ -832,7 +832,7 @@ const StoryAnalyticsPanel = ({
     <div className="absolute bottom-0 left-0 right-0 z-50">
       <button
         onClick={(e) => { e.stopPropagation(); fetchAnalytics(); }}
-        className="mx-auto mb-2 flex items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-white backdrop-blur-sm"
+        className="mx-auto mb-2 flex items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-white backdrop-blur-xs"
       >
         <BarChart3 className="h-4 w-4" />
         <span className="text-xs font-semibold">Story Insights</span>

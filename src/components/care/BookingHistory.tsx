@@ -3,7 +3,7 @@ import { X, Calendar, Clock, MapPin, Star, MessageSquare, XCircle, RefreshCw } f
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useMyBookings, useProviderServices, CATEGORIES, type CareBooking } from "@/hooks/useCare";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import BookingModal from "@/components/care/BookingModal";
 import { format, differenceInHours, parseISO } from "date-fns";
 
@@ -61,7 +61,7 @@ const BookingHistory = ({ onClose }: BookingHistoryProps) => {
   return (
     <div className="fixed inset-0 z-50 bg-background overflow-y-auto">
       <div className="mx-auto max-w-lg min-h-screen">
-        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
+        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-xs border-b border-border px-4 py-3 flex items-center gap-3">
           <button onClick={onClose} className="rounded-full p-1.5 hover:bg-secondary">
             <X className="h-5 w-5" />
           </button>
@@ -97,7 +97,7 @@ const BookingHistory = ({ onClose }: BookingHistoryProps) => {
             const showReschedule = canReschedule(b);
 
             return (
-              <div key={b.id} className="rounded-2xl bg-card border border-border p-4 transition-all hover:shadow-sm">
+              <div key={b.id} className="rounded-2xl bg-card border border-border p-4 transition-all hover:shadow-xs">
                 {/* Status badge top right */}
                 <div className="flex items-start gap-3">
                   <Avatar className="h-12 w-12 shrink-0">

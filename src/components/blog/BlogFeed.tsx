@@ -17,7 +17,7 @@ const CATEGORIES = [
 ];
 
 interface BlogFeedProps {
-  openBlogId?: string;
+  openBlogId?: string | undefined;
 }
 
 const BlogFeed = ({ openBlogId }: BlogFeedProps) => {

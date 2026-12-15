@@ -111,21 +111,21 @@ export interface Conversation {
     user_id: string;
     full_name: string;
     avatar_url: string | null;
-  }>;
+  }> | undefined;
   last_message?: {
     message_text: string;
     created_at: string;
     sender_id: string;
     deleted_at: string | null;
     message_type: string;
-  };
+  } | undefined;
   unread_count: number;
   is_pinned: boolean;
   is_archived: boolean;
   is_muted: boolean;
-  draft?: string;
-  meetup_id?: string;
-  meetup_ended?: boolean;
+  draft?: string | undefined;
+  meetup_id?: string | undefined;
+  meetup_ended?: boolean | undefined;
 }
 
 export interface Message {
@@ -147,7 +147,7 @@ export interface Message {
 export interface PendingMessage {
   id: string;
   text: string;
-  replyToId?: string;
+  replyToId?: string | undefined;
   messageType: string;
   metadata?: any;
   status: "pending" | "sending" | "failed";
@@ -207,7 +207,7 @@ function getClientTempId(message: Pick<Message, "id" | "metadata">) {
     message.metadata &&
     typeof message.metadata === "object" &&
     !Array.isArray(message.metadata)
-      ? (message.metadata as Record<string, any>).client_temp_id
+      ? (message.metadata as Record<string, any>)["client_temp_id"]
       : undefined;
 
   return metadataTempId || (message.id.startsWith("optimistic_") ? message.id : undefined);
@@ -682,7 +682,7 @@ export function useChatMessages(conversationId: string | null) {
 
       setHasMore((data?.length || 0) >= MESSAGES_PAGE_SIZE);
       if (msgs.length > 0) {
-        oldestRef.current = msgs[0].created_at;
+        oldestRef.current = msgs[0]!.created_at;
       }
       setLoading(false);
 
@@ -1048,7 +1048,7 @@ export async function sendBookingMessage(conversationId: string, bookingData: {
   date: string;
   time: string;
   price: number;
-  pet_name?: string;
+  pet_name?: string | undefined;
   status: string;
 }) {
   const { data: { user } } = await supabase.auth.getUser();

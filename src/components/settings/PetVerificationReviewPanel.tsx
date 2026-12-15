@@ -23,7 +23,7 @@ interface PetVerification {
   owner?: { full_name: string; avatar_url: string | null };
 }
 
-const TYPE_META: Record<string, { label: string; icon: JSX.Element; className: string }> = {
+const TYPE_META: Record<string, { label: string; icon: React.JSX.Element; className: string }> = {
   vaccination: { label: "Vaccination", icon: <Syringe className="h-2.5 w-2.5 inline mr-0.5" />, className: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400" },
   neutered: { label: "Neutered/Spayed", icon: <Heart className="h-2.5 w-2.5 inline mr-0.5" />, className: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400" },
   health_certificate: { label: "Health Certificate", icon: <FileText className="h-2.5 w-2.5 inline mr-0.5" />, className: "bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-400" },
@@ -45,7 +45,7 @@ const PetVerificationReviewPanel = () => {
     const match = v.document_url.match(/\/object\/sign\/pet-verification-docs\/([^?]+)/);
     let url = v.document_url;
     if (match) {
-      const path = decodeURIComponent(match[1]);
+      const path = decodeURIComponent(match[1]!);
       const { data } = await supabase.storage
         .from("pet-verification-docs")
         .createSignedUrl(path, 60 * 60);

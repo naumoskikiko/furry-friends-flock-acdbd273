@@ -16,7 +16,7 @@ interface BizRow {
   avg_rating: number;
   total_reviews: number;
   created_at: string;
-  profile?: { full_name: string; username: string | null };
+  profile?: { full_name: string; username: string | null } | undefined;
 }
 
 const MarketplaceManagementPanel = () => {
@@ -93,7 +93,7 @@ const MarketplaceManagementPanel = () => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search stores..."
-          className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
         />
       </div>
 

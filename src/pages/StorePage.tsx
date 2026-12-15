@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { ArrowLeft, Star, MapPin, Globe, Phone, MessageCircle, BadgeCheck, Plus, ShoppingCart, Heart, Flame, Truck, Store as StoreIcon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -139,7 +139,7 @@ const StorePage = () => {
             <div className="w-full aspect-[3/1] bg-gradient-to-br from-primary/20 to-accent/20" />
           )}
           <button onClick={() => navigate("/marketplace")}
-            className="absolute top-3 left-3 rounded-full bg-background/80 backdrop-blur-sm p-2">
+            className="absolute top-3 left-3 rounded-full bg-background/80 backdrop-blur-xs p-2">
             <ArrowLeft className="h-4 w-4" />
           </button>
         </div>
@@ -147,7 +147,7 @@ const StorePage = () => {
         {/* Store info */}
         <div className="px-4 -mt-8 relative z-10">
           <div className="flex items-end gap-3">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-card border-4 border-background text-2xl shadow-sm overflow-hidden shrink-0">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-card border-4 border-background text-2xl shadow-xs overflow-hidden shrink-0">
               {business.logo_url ? (
                 <img src={business.logo_url} alt="" className="h-full w-full object-cover" />
               ) : (

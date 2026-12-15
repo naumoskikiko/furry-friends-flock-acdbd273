@@ -34,7 +34,7 @@ const BoostModal = ({ type, targetId, targetName, onClose }: BoostModalProps) =>
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-end justify-center sm:items-center bg-black/50 backdrop-blur-sm pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:pb-0" onClick={onClose}>
+    <div className="fixed inset-0 z-[120] flex items-end justify-center sm:items-center bg-black/50 backdrop-blur-xs pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:pb-0" onClick={onClose}>
       <div
         className="w-full max-w-md max-h-[min(85vh,calc(100dvh-6rem-env(safe-area-inset-bottom)))] flex min-h-0 flex-col rounded-t-3xl sm:rounded-3xl bg-card border border-border animate-in slide-in-from-bottom-4"
         onClick={(e) => e.stopPropagation()}

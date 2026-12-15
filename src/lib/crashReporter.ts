@@ -25,9 +25,9 @@ export type CrashSource =
 
 export interface CrashContext {
   /** Friendly area label from the boundary that caught it ("Messages", etc.). */
-  area?: string;
+  area?: string | undefined;
   /** Component stack from React when available. */
-  componentStack?: string;
+  componentStack?: string | undefined;
   /** Anything else useful — never put PII in here. */
   extra?: Record<string, unknown>;
 }
@@ -35,16 +35,16 @@ export interface CrashContext {
 interface CrashPayload {
   source: CrashSource;
   message: string;
-  stack?: string;
-  area?: string;
-  componentStack?: string;
+  stack?: string | undefined;
+  area?: string | undefined;
+  componentStack?: string | undefined;
   route: string;
   userId: string | null;
   userAgent: string;
   appVersion: string;
   buildId: string;
   timestamp: string;
-  extra?: Record<string, unknown>;
+  extra?: Record<string, unknown> | undefined;
   /** Recent user/system events leading up to the crash (no PII). */
   breadcrumbs?: Breadcrumb[];
 }
@@ -68,7 +68,7 @@ export interface Breadcrumb {
   /** ISO timestamp. */
   at: string;
   /** Optional small bag of context — keep PII out. */
-  data?: Record<string, string | number | boolean | null>;
+  data?: Record<string, string | number | boolean | null> | undefined;
 }
 
 // Ring buffer — bounded so a long session can't grow memory unbounded and

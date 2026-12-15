@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import {
   User, BellOff, Bell, Ban, Trash2, AlertTriangle, X, MessageSquareOff,
 } from "lucide-react";

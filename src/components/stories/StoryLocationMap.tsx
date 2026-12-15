@@ -31,10 +31,10 @@ function simplifyCoords(coords: [number, number][], maxPoints = 200): [number, n
   if (coords.length <= maxPoints) return coords;
   const step = Math.ceil(coords.length / maxPoints);
   const result: [number, number][] = [];
-  for (let i = 0; i < coords.length; i += step) result.push(coords[i]);
+  for (let i = 0; i < coords.length; i += step) result.push(coords[i]!);
   // Always include last point
   if (result[result.length - 1] !== coords[coords.length - 1]) {
-    result.push(coords[coords.length - 1]);
+    result.push(coords[coords.length - 1]!);
   }
   return result;
 }
@@ -324,17 +324,17 @@ const StoryLocationMap = ({ open, onClose, locationName, lat, lng }: StoryLocati
 
         {/* Map controls */}
         <div className="absolute top-3 right-3 z-[400] flex flex-col gap-2">
-          <button onClick={rotateLeft} className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/95 shadow-lg border border-border backdrop-blur-sm transition-all active:scale-90" aria-label="Rotate left">
+          <button onClick={rotateLeft} className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/95 shadow-lg border border-border backdrop-blur-xs transition-all active:scale-90" aria-label="Rotate left">
             <RotateCcw className="h-4 w-4 text-foreground" />
           </button>
-          <button onClick={resetNorth} className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/95 shadow-lg border border-border backdrop-blur-sm transition-all active:scale-90" aria-label="Reset north">
+          <button onClick={resetNorth} className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/95 shadow-lg border border-border backdrop-blur-xs transition-all active:scale-90" aria-label="Reset north">
             <Compass className="h-5 w-5 text-foreground transition-transform duration-300" style={{ transform: `rotate(${-mapBearing}deg)` }} />
           </button>
-          <button onClick={rotateRight} className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/95 shadow-lg border border-border backdrop-blur-sm transition-all active:scale-90" aria-label="Rotate right">
+          <button onClick={rotateRight} className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/95 shadow-lg border border-border backdrop-blur-xs transition-all active:scale-90" aria-label="Rotate right">
             <RotateCw className="h-4 w-4 text-foreground" />
           </button>
           {routeShown && (
-            <button onClick={recenterToUser} className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/95 shadow-lg border border-border backdrop-blur-sm transition-all active:scale-90" aria-label="Recenter">
+            <button onClick={recenterToUser} className="flex h-10 w-10 items-center justify-center rounded-xl bg-card/95 shadow-lg border border-border backdrop-blur-xs transition-all active:scale-90" aria-label="Recenter">
               <LocateFixed className="h-5 w-5 text-primary" />
             </button>
           )}

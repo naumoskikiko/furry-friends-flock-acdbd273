@@ -49,7 +49,7 @@ const SettingsPrivacy = () => {
   const updateSetting = async (key: string, value: any) => {
     if (!user) return;
     setSettings(prev => ({ ...prev, [key]: value }));
-    await supabase.from("user_settings").update({ [key]: value }).eq("user_id", user.id);
+    await supabase.from("user_settings").update({ [key]: value } as never).eq("user_id", user.id);
     toast({ title: "Setting saved" });
   };
 

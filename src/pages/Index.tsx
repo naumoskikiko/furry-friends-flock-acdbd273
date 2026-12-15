@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import { useTabRefresh } from "@/hooks/useTabRefresh";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import PullToRefreshIndicator from "@/components/PullToRefreshIndicator";
-import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
+import { useNavigate, useSearchParams, useLocation } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import FeedHeader from "@/components/FeedHeader";
 import StoriesBar from "@/components/StoriesBar";

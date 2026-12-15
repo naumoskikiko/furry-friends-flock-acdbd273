@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { ArrowLeft, Heart, ShoppingBag } from "lucide-react";
 import { useWishlist } from "@/hooks/useWishlist";

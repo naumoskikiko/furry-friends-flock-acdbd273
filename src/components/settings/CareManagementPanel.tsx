@@ -317,7 +317,7 @@ const CareManagementPanel = () => {
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
           placeholder="Search providers..."
-          className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
         />
       </div>
 
@@ -444,7 +444,7 @@ const CareManagementPanel = () => {
                                 value={ratingOverride[p.id] || ""}
                                 onChange={e => setRatingOverride(prev => ({ ...prev, [p.id]: e.target.value }))}
                                 placeholder={Number(p.avg_rating).toFixed(1)}
-                                className="flex-1 rounded-lg bg-secondary px-3 py-1.5 text-sm outline-none"
+                                className="flex-1 rounded-lg bg-secondary px-3 py-1.5 text-sm outline-hidden"
                               />
                               <button
                                 onClick={() => handleOverrideRating(p.id)}
@@ -463,7 +463,7 @@ const CareManagementPanel = () => {
                               onChange={e => setAdminNotes(prev => ({ ...prev, [p.id]: e.target.value }))}
                               rows={2}
                               placeholder="Internal notes about this provider..."
-                              className="mt-1 w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-none resize-none"
+                              className="mt-1 w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-hidden resize-none"
                             />
                           </div>
 

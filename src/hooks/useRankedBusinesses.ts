@@ -113,8 +113,8 @@ function useProductEngagement(productIds: string[]) {
       const reviewAgg: Record<string, { count: number; sum: number }> = {};
       for (const r of reviewData || []) {
         if (!reviewAgg[r.product_id]) reviewAgg[r.product_id] = { count: 0, sum: 0 };
-        reviewAgg[r.product_id].count++;
-        reviewAgg[r.product_id].sum += r.rating;
+        reviewAgg[r.product_id]!.count++;
+        reviewAgg[r.product_id]!.sum += r.rating;
       }
 
       for (const id of productIds) {

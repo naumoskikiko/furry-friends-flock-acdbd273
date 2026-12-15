@@ -1,0 +1,58 @@
+{
+ "functions": [
+  {
+   "name": "delete-account",
+   "classification": "external caller",
+   "signal": "called from src/components/settings/SettingsDangerZone.tsx and by native phone builds at the fixed function URL",
+   "outcome": "left"
+  },
+  {
+   "name": "process-video",
+   "classification": "external caller",
+   "signal": "multipart video upload fetched at the fixed /functions/v1 URL from CreatePostModal; native phone builds use the same URL",
+   "outcome": "left"
+  },
+  {
+   "name": "process-payment",
+   "classification": "external caller",
+   "signal": "called from src/lib/paymentGateway.ts and by native phone builds at the fixed function URL",
+   "outcome": "left"
+  },
+  {
+   "name": "totp",
+   "classification": "external caller",
+   "signal": "verify_jwt=false public sign-in endpoint called at the fixed function URL from AuthPage/SettingsSecurity and native builds",
+   "outcome": "left"
+  },
+  {
+   "name": "ingest-crash",
+   "classification": "external caller",
+   "signal": "verify_jwt=false anonymous crash sink called by any installed build",
+   "outcome": "left"
+  },
+  {
+   "name": "health",
+   "classification": "external caller",
+   "signal": "verify_jwt=false endpoint for uptime monitors and store reviewers",
+   "outcome": "left"
+  },
+  {
+   "name": "medication-reminder-cron",
+   "classification": "cron target",
+   "signal": "every-minute scheduled job; no src call sites",
+   "outcome": "left"
+  },
+  {
+   "name": "close-expired-meetups",
+   "classification": "cron target",
+   "signal": "scheduled cleanup; no src call sites",
+   "outcome": "left"
+  },
+  {
+   "name": "seed-demo-accounts",
+   "classification": "unknown",
+   "signal": "no internal call sites, no signature signal",
+   "outcome": "left"
+  }
+ ]
+}

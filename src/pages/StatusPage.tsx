@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft, CheckCircle2, AlertTriangle, XCircle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -84,7 +84,7 @@ export default function StatusPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
           <Link
             to="/"
@@ -134,7 +134,7 @@ export default function StatusPage() {
             the page never looks blank for store reviewers. */}
         <Card className="divide-y divide-border">
           {(data
-            ? Object.entries(data.components)
+            ? Object.entries(data.components ?? {})
             : ([
                 ["database", { status: "ok", latency_ms: 0 }],
                 ["functions", { status: "ok", latency_ms: 0 }],

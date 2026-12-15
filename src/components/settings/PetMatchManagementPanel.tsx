@@ -41,8 +41,8 @@ interface PetMatchReport {
   status: string;
   admin_notes: string | null;
   created_at: string;
-  listing?: PetMatchListingAdmin;
-  reporter?: { full_name: string; username: string | null };
+  listing?: PetMatchListingAdmin | undefined;
+  reporter?: { full_name: string; username: string | null } | undefined;
 }
 
 type AdminTab = "verification" | "listings" | "reports" | "analytics";
@@ -78,7 +78,7 @@ const VerificationDetail = ({
     const match = doc.document_url.match(/\/object\/sign\/pet-verification-docs\/([^?]+)/);
     let url = doc.document_url;
     if (match) {
-      const path = decodeURIComponent(match[1]);
+      const path = decodeURIComponent(match[1]!);
       const { data } = await supabase.storage
         .from("pet-verification-docs")
         .createSignedUrl(path, 60 * 60);
@@ -214,7 +214,7 @@ const VerificationDetail = ({
               onChange={(e) => setAdminNote(e.target.value)}
               rows={3}
               placeholder="Add internal notes..."
-              className="mt-1 w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-none resize-none"
+              className="mt-1 w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-hidden resize-none"
             />
           </div>
 
@@ -418,7 +418,7 @@ const PetMatchManagementPanel = () => {
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`flex flex-1 items-center justify-center gap-1 rounded-lg py-2 text-[10px] font-bold transition-all relative ${
-              tab === t.key ? "bg-card shadow-sm text-foreground" : "text-muted-foreground"
+              tab === t.key ? "bg-card shadow-xs text-foreground" : "text-muted-foreground"
             }`}
           >
             {t.icon} {t.label}
@@ -439,7 +439,7 @@ const PetMatchManagementPanel = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search pets, owners, breeds..."
-            className="flex-1 bg-transparent text-xs outline-none placeholder:text-muted-foreground"
+            className="flex-1 bg-transparent text-xs outline-hidden placeholder:text-muted-foreground"
           />
         </div>
       )}

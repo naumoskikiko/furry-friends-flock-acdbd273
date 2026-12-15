@@ -11,7 +11,7 @@ export interface ProductReview {
   rating: number;
   comment: string;
   created_at: string;
-  profile?: { full_name: string; avatar_url: string | null; username: string | null };
+  profile?: { full_name: string; avatar_url: string | null; username: string | null } | undefined;
 }
 
 export function useProductReviews(productId: string | null) {

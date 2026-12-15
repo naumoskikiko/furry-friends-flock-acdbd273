@@ -87,7 +87,7 @@ export function useMyPayoutRequests() {
 
 // Admin hooks
 export function useAllPayoutRequests() {
-  const [requests, setRequests] = useState<(PayoutRequest & { payout_detail?: PayoutDetail; profile?: any })[]>([]);
+  const [requests, setRequests] = useState<(PayoutRequest & { payout_detail?: PayoutDetail | undefined; profile?: any })[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetch = useCallback(async () => {

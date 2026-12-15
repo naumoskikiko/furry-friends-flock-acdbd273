@@ -289,7 +289,7 @@ const BusinessDashboard = ({ onClose }: BusinessDashboardProps) => {
     return (
       <div className="fixed inset-0 z-50 bg-background overflow-y-auto">
         <div className="mx-auto max-w-lg min-h-screen pb-20">
-          <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
+          <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-xs border-b border-border px-4 py-3 flex items-center gap-3">
             <button onClick={onClose} className="rounded-full p-1.5 hover:bg-secondary"><ChevronLeft className="h-5 w-5" /></button>
             <h1 className="font-display text-lg font-bold flex-1">Create Store</h1>
           </div>
@@ -383,7 +383,7 @@ const BusinessDashboard = ({ onClose }: BusinessDashboardProps) => {
                   <div className="space-y-2">
                     <Label className="text-xs">Category</Label>
                     <select value={prodCategory} onChange={(e) => setProdCategory(e.target.value)}
-                      className="w-full rounded-xl bg-secondary px-2 py-2 text-xs outline-none">
+                      className="w-full rounded-xl bg-secondary px-2 py-2 text-xs outline-hidden">
                       {PRODUCT_CATEGORIES.map((c) => (<option key={c.value} value={c.value}>{c.icon} {c.label}</option>))}
                     </select>
                   </div>
@@ -609,7 +609,7 @@ const BusinessDashboard = ({ onClose }: BusinessDashboardProps) => {
                 {(business as any).banner_url && (
                   <img src={(business as any).banner_url} alt="" className="h-full w-full object-cover" />
                 )}
-                <label className="absolute bottom-2 right-2 flex items-center gap-1 rounded-lg bg-background/80 backdrop-blur-sm px-2 py-1 text-[10px] font-bold cursor-pointer">
+                <label className="absolute bottom-2 right-2 flex items-center gap-1 rounded-lg bg-background/80 backdrop-blur-xs px-2 py-1 text-[10px] font-bold cursor-pointer">
                   <ImageIcon className="h-3 w-3" /> Banner
                   <input type="file" accept="image/*" onChange={handleBannerUpload} className="hidden" />
                 </label>

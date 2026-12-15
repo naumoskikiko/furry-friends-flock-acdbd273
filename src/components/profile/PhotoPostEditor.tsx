@@ -242,7 +242,7 @@ const PhotoPostEditor = ({ imageFile, onClose, onDone }: PhotoPostEditorProps) =
                 activeFilter === "brightness" ? brightness :
                 activeFilter === "contrast" ? contrast : saturation
               ]}
-              onValueChange={([v]) => {
+              onValueChange={([v = 0]) => {
                 if (activeFilter === "brightness") setBrightness(v);
                 else if (activeFilter === "contrast") setContrast(v);
                 else setSaturation(v);

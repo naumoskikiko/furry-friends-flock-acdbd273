@@ -153,7 +153,7 @@ const BookingManagementPanel = () => {
                 📅 {new Date(date + "T00:00:00").toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })}
               </p>
               <div className="space-y-2 ml-2 border-l-2 border-primary/20 pl-3">
-                {bookingsByDate[date].sort((a, b) => a.booking_time.localeCompare(b.booking_time)).map(b => (
+                {bookingsByDate[date]!.sort((a, b) => a.booking_time.localeCompare(b.booking_time)).map(b => (
                   <div key={b.id} className="rounded-xl bg-card border border-border p-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">

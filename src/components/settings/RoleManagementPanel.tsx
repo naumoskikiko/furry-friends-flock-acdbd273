@@ -52,7 +52,7 @@ const RoleManagementPanel = () => {
       const roleMap: Record<string, string[]> = {};
       rolesData?.forEach((r) => {
         if (!roleMap[r.user_id]) roleMap[r.user_id] = [];
-        roleMap[r.user_id].push(r.role);
+        roleMap[r.user_id]!.push(r.role);
       });
 
       setProfiles(
@@ -152,7 +152,7 @@ const RoleManagementPanel = () => {
                   )}
                   <div className="flex gap-1 mt-1 flex-wrap">
                     {user.roles.length === 0 && (
-                      <Badge variant="outline" className={`text-[10px] px-1.5 py-0 ${ROLE_COLORS.user}`}>
+                      <Badge variant="outline" className={`text-[10px] px-1.5 py-0 ${ROLE_COLORS["user"]}`}>
                         <User className="h-2.5 w-2.5 mr-0.5" /> User
                       </Badge>
                     )}
@@ -160,7 +160,7 @@ const RoleManagementPanel = () => {
                       <Badge
                         key={role}
                         variant="outline"
-                        className={`text-[10px] px-1.5 py-0 ${ROLE_COLORS[role] || ROLE_COLORS.user}`}
+                        className={`text-[10px] px-1.5 py-0 ${ROLE_COLORS[role] || ROLE_COLORS["user"]}`}
                       >
                         {ROLE_ICONS[role]} {role.charAt(0).toUpperCase() + role.slice(1)}
                       </Badge>

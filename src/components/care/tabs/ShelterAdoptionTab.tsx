@@ -81,16 +81,16 @@ const ShelterAdoptionTab = ({ providerId }: Props) => {
             <button onClick={resetForm} className="rounded-full p-1 hover:bg-secondary"><X className="h-4 w-4" /></button>
           </div>
           <input value={formName} onChange={(e) => setFormName(e.target.value)} placeholder="Pet name *"
-            className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+            className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
           <div className="flex gap-2">
             <select value={formType} onChange={(e) => setFormType(e.target.value)}
-              className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none">
+              className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden">
               {animalTypes.map(a => (
                 <option key={a.value} value={a.value}>{a.emoji} {a.label}</option>
               ))}
             </select>
             <select value={formGender} onChange={(e) => setFormGender(e.target.value)}
-              className="w-28 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none">
+              className="w-28 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden">
               <option value="">Gender</option>
               <option value="male">Male</option>
               <option value="female">Female</option>
@@ -98,18 +98,18 @@ const ShelterAdoptionTab = ({ providerId }: Props) => {
           </div>
           <div className="flex gap-2">
             <input value={formBreed} onChange={(e) => setFormBreed(e.target.value)} placeholder="Breed"
-              className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+              className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
             <input value={formAge} onChange={(e) => setFormAge(e.target.value)} placeholder="Age (e.g. 2 years)"
-              className="w-32 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+              className="w-32 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
           </div>
           <textarea value={formDesc} onChange={(e) => setFormDesc(e.target.value)} placeholder="Description (personality, history, needs...)" rows={3}
-            className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none resize-none" />
+            className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden resize-none" />
           <input value={formLocation} onChange={(e) => setFormLocation(e.target.value)} placeholder="Location"
-            className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+            className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
           <div>
             <label className="text-[10px] text-muted-foreground font-semibold">Image URLs (one per line)</label>
             <textarea value={formImages} onChange={(e) => setFormImages(e.target.value)} placeholder="https://example.com/photo.jpg" rows={2}
-              className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none resize-none mt-1" />
+              className="w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden resize-none mt-1" />
           </div>
           <div className="flex gap-2">
             <button onClick={resetForm} className="flex-1 rounded-xl border border-border py-2.5 text-xs font-bold">Cancel</button>
@@ -137,7 +137,7 @@ const ShelterAdoptionTab = ({ providerId }: Props) => {
           <div key={listing.id} className={`rounded-2xl bg-card border border-border overflow-hidden ${isAdopted ? "opacity-70" : ""}`}>
             {listing.images && listing.images.length > 0 && (
               <div className="h-32 overflow-hidden">
-                <img src={listing.images[0].image_url} alt={listing.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
+                <img src={listing.images[0]!.image_url} alt={listing.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
               </div>
             )}
             <div className="p-4">

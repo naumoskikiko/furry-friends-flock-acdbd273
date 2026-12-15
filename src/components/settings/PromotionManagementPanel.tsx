@@ -85,7 +85,7 @@ const PromotionManagementPanel = () => {
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`flex-1 flex items-center justify-center gap-1 rounded-lg py-2 text-xs font-bold transition-colors ${
-              tab === t.key ? "bg-card shadow-sm" : "text-muted-foreground"
+              tab === t.key ? "bg-card shadow-xs" : "text-muted-foreground"
             }`}
           >
             <t.icon className="h-3.5 w-3.5" /> {t.label}

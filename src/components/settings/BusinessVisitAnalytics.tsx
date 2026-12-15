@@ -70,7 +70,7 @@ const BusinessVisitAnalytics = () => {
     const orderCountMap: Record<string, Set<string>> = {};
     for (const oi of orderItems) {
       if (!orderCountMap[oi.store_id]) orderCountMap[oi.store_id] = new Set();
-      orderCountMap[oi.store_id].add(oi.order_id);
+      orderCountMap[oi.store_id]!.add(oi.order_id);
     }
 
     const summaries: BusinessConversionSummary[] = bizList.map((b: any) => {
@@ -141,7 +141,7 @@ const BusinessVisitAnalytics = () => {
         <button
           key={k}
           onClick={() => { setRange(k); if (selectedBiz) setSelectedBiz(null); }}
-          className={`flex-1 rounded-md py-1.5 text-[10px] font-bold transition-colors ${range === k ? "bg-card shadow-sm" : "text-muted-foreground"}`}
+          className={`flex-1 rounded-md py-1.5 text-[10px] font-bold transition-colors ${range === k ? "bg-card shadow-xs" : "text-muted-foreground"}`}
         >
           {l}
         </button>
@@ -210,8 +210,8 @@ const BusinessVisitAnalytics = () => {
               </div>
               {dailyData.length > 1 && (
                 <div className="flex justify-between mt-1">
-                  <span className="text-[8px] text-muted-foreground">{new Date(dailyData[0]?.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
-                  <span className="text-[8px] text-muted-foreground">{new Date(dailyData[dailyData.length - 1]?.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
+                  <span className="text-[8px] text-muted-foreground">{new Date(dailyData[0]?.date ?? "").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
+                  <span className="text-[8px] text-muted-foreground">{new Date(dailyData[dailyData.length - 1]?.date ?? "").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
                 </div>
               )}
             </div>
@@ -265,11 +265,11 @@ const BusinessVisitAnalytics = () => {
       ) : (
         <>
           {/* Top converting highlight */}
-          {topConverting.length > 0 && topConverting[0].conversion_rate > 0 && (
+          {topConverting.length > 0 && topConverting[0]!.conversion_rate > 0 && (
             <div className="rounded-xl bg-card border border-primary/30 p-3">
               <p className="text-[10px] text-primary font-bold mb-1">🏆 Top Converting</p>
-              <p className="text-xs font-bold">{topConverting[0].business_name}</p>
-              <p className="text-[10px] text-muted-foreground">{topConverting[0].conversion_rate}% conversion · {topConverting[0].total_orders} orders</p>
+              <p className="text-xs font-bold">{topConverting[0]!.business_name}</p>
+              <p className="text-[10px] text-muted-foreground">{topConverting[0]!.conversion_rate}% conversion · {topConverting[0]!.total_orders} orders</p>
             </div>
           )}
 

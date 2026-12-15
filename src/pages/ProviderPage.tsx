@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import ProviderDetail from "@/components/care/ProviderDetail";
 import { supabase } from "@/integrations/supabase/client";

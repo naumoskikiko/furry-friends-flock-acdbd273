@@ -19,8 +19,8 @@ interface SharePostModalProps {
   /** e.g. "meetup", "article", "question", "product" — stored in metadata */
   postType?: string;
   /** Extra metadata for blog shares (event info) */
-  eventDate?: string | null;
-  eventLocation?: string | null;
+  eventDate?: string | null | undefined;
+  eventLocation?: string | null | undefined;
   /** Product price for product shares */
   productPrice?: number | null;
 }
@@ -87,7 +87,7 @@ const SharePostModal = ({ postId, imageUrl, caption, username, onClose, shareTyp
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search..."
-              className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
             />
           </div>
         </div>

@@ -9,7 +9,7 @@ import { useMyProvider, useProviderServices, useProviderAvailability, useProvide
 import { useProviderBalance, useProviderPayments, useProviderPayouts } from "@/hooks/usePayments";
 import { useProviderVerifications, VERIFICATION_TYPES } from "@/hooks/useVerification";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -176,7 +176,7 @@ const ProviderDashboard = ({ onClose }: ProviderDashboardProps) => {
     return (
       <div className="fixed inset-0 z-50 bg-background overflow-y-auto">
         <div className="mx-auto max-w-lg min-h-screen">
-          <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
+          <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-xs border-b border-border px-4 py-3 flex items-center gap-3">
             <button onClick={onClose} className="rounded-full p-1.5 hover:bg-secondary">
               <X className="h-5 w-5" />
             </button>
@@ -186,7 +186,7 @@ const ProviderDashboard = ({ onClose }: ProviderDashboardProps) => {
             <div>
               <label className="text-xs font-semibold text-muted-foreground">Business / Clinic Name *</label>
               <input value={formName} onChange={(e) => setFormName(e.target.value)}
-                className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" placeholder="Happy Paws Vet" />
+                className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" placeholder="Happy Paws Vet" />
             </div>
             <div>
               <label className="text-xs font-semibold text-muted-foreground">Service Type *</label>
@@ -212,17 +212,17 @@ const ProviderDashboard = ({ onClose }: ProviderDashboardProps) => {
             <div>
               <label className="text-xs font-semibold text-muted-foreground">Description</label>
               <textarea value={formDesc} onChange={(e) => setFormDesc(e.target.value)} rows={3}
-                className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none resize-none" placeholder="Tell users about your services..." />
+                className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden resize-none" placeholder="Tell users about your services..." />
             </div>
             <div>
               <label className="text-xs font-semibold text-muted-foreground">Location</label>
               <input value={formLocation} onChange={(e) => setFormLocation(e.target.value)}
-                className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" placeholder="City, Address" />
+                className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" placeholder="City, Address" />
             </div>
             <div>
               <label className="text-xs font-semibold text-muted-foreground">Phone</label>
               <input value={formPhone} onChange={(e) => setFormPhone(e.target.value)}
-                className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" placeholder="+389 XX XXX XXX" />
+                className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" placeholder="+389 XX XXX XXX" />
             </div>
             <button onClick={handleCreateProvider} disabled={!formName.trim()}
               className="w-full petkeep-gradient rounded-xl py-3 text-sm font-bold text-primary-foreground disabled:opacity-50">
@@ -295,11 +295,11 @@ const ProviderDashboard = ({ onClose }: ProviderDashboardProps) => {
                         <div className="flex items-center gap-2 mt-2">
                           <input type="time" defaultValue={start}
                             onBlur={(e) => handleSetAvailability(i, e.target.value, end, true)}
-                            className="rounded-lg bg-secondary px-2 py-1.5 text-xs outline-none" />
+                            className="rounded-lg bg-secondary px-2 py-1.5 text-xs outline-hidden" />
                           <span className="text-xs text-muted-foreground">to</span>
                           <input type="time" defaultValue={end}
                             onBlur={(e) => handleSetAvailability(i, start, e.target.value, true)}
-                            className="rounded-lg bg-secondary px-2 py-1.5 text-xs outline-none" />
+                            className="rounded-lg bg-secondary px-2 py-1.5 text-xs outline-hidden" />
                         </div>
                       )}
                     </div>
@@ -322,17 +322,17 @@ const ProviderDashboard = ({ onClose }: ProviderDashboardProps) => {
                   <label className="text-[10px] font-semibold text-muted-foreground">Date to block</label>
                   <input type="date" value={blockDate} onChange={(e) => setBlockDate(e.target.value)}
                     min={new Date().toISOString().split("T")[0]}
-                    className="mt-0.5 w-full rounded-xl bg-secondary px-3 py-2 text-xs outline-none" />
+                    className="mt-0.5 w-full rounded-xl bg-secondary px-3 py-2 text-xs outline-hidden" />
                 </div>
                 <div>
                   <label className="text-[10px] font-semibold text-muted-foreground">Time slot (leave empty to block full day)</label>
                   <input type="time" value={blockTime} onChange={(e) => setBlockTime(e.target.value)}
-                    className="mt-0.5 w-full rounded-xl bg-secondary px-3 py-2 text-xs outline-none" />
+                    className="mt-0.5 w-full rounded-xl bg-secondary px-3 py-2 text-xs outline-hidden" />
                 </div>
                 <div>
                   <label className="text-[10px] font-semibold text-muted-foreground">Reason (optional)</label>
                   <input value={blockReason} onChange={(e) => setBlockReason(e.target.value)} placeholder="e.g. Personal day"
-                    className="mt-0.5 w-full rounded-xl bg-secondary px-3 py-2 text-xs outline-none" />
+                    className="mt-0.5 w-full rounded-xl bg-secondary px-3 py-2 text-xs outline-hidden" />
                 </div>
                 <button
                   onClick={async () => {
@@ -498,12 +498,12 @@ const ProviderDashboard = ({ onClose }: ProviderDashboardProps) => {
               <div>
                 <label className="text-xs text-muted-foreground">Free cancellation window (hours)</label>
                 <input value={cancelHours} onChange={(e) => setCancelHours(e.target.value)} type="number"
-                  className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+                  className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
               </div>
               <div>
                 <label className="text-xs text-muted-foreground">Policy description</label>
                 <textarea value={cancelPolicy} onChange={(e) => setCancelPolicy(e.target.value)} rows={2}
-                  className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none resize-none" />
+                  className="mt-1 w-full rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden resize-none" />
               </div>
             </div>
 
@@ -557,7 +557,7 @@ const ProviderDashboard = ({ onClose }: ProviderDashboardProps) => {
               </div>
               <div className="flex gap-2">
                 <input value={galleryUrl} onChange={(e) => setGalleryUrl(e.target.value)} placeholder="Image URL"
-                  className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-none" />
+                  className="flex-1 rounded-xl bg-secondary px-3 py-2.5 text-sm outline-hidden" />
                 <button onClick={handleAddGalleryImage} disabled={!galleryUrl.trim()}
                   className="petkeep-gradient rounded-xl px-3 py-2.5 text-xs font-bold text-primary-foreground disabled:opacity-50">
                   <Plus className="h-4 w-4" />

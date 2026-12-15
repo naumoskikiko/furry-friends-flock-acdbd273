@@ -20,7 +20,7 @@ interface Verification {
 
 interface PetVerificationSectionProps {
   petId: string;
-  onStatusChange?: () => void;
+  onStatusChange?: (() => void | Promise<void>) | undefined;
 }
 
 const STATUS_CONFIG: Record<string, { label: string; icon: React.ReactNode; className: string }> = {

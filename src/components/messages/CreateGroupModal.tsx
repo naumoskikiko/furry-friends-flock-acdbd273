@@ -142,7 +142,7 @@ const CreateGroupModal = ({ onClose, onCreated }: CreateGroupModalProps) => {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search users..."
-                  className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                  className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
                   autoFocus
                 />
               </div>
@@ -202,7 +202,7 @@ const CreateGroupModal = ({ onClose, onCreated }: CreateGroupModalProps) => {
                 value={groupName}
                 onChange={(e) => setGroupName(e.target.value)}
                 placeholder="Enter group name..."
-                className="w-full rounded-xl bg-secondary px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+                className="w-full rounded-xl bg-secondary px-4 py-3 text-sm outline-hidden focus:ring-2 focus:ring-primary/30"
                 autoFocus
               />
             </div>

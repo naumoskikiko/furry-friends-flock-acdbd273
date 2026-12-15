@@ -135,7 +135,7 @@ const PlatformDashboard = () => {
         </div>
         <div className="grid grid-cols-2 gap-2">
           {mainStats.map((s) => (
-            <div key={s.label} className="rounded-xl bg-card/80 backdrop-blur-sm border border-border p-3">
+            <div key={s.label} className="rounded-xl bg-card/80 backdrop-blur-xs border border-border p-3">
               <div className="flex items-center gap-2 mb-1">
                 <div className={`flex h-7 w-7 items-center justify-center rounded-full ${s.bg}`}>
                   <s.icon className={`h-3.5 w-3.5 ${s.color}`} />

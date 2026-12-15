@@ -28,7 +28,7 @@ export type AnalyticsEvent = {
   name: string;
   // Keep props simple — strings, numbers, booleans only. No nested objects
   // with user content; reviewers will ask what's in them.
-  props?: Record<string, string | number | boolean | null>;
+  props?: Record<string, string | number | boolean | null> | undefined;
 };
 
 interface QueuedEvent extends AnalyticsEvent {

@@ -174,11 +174,11 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
     if (!cropActive) return;
     e.stopPropagation();
     if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dx = e.touches[0]!.clientX - e.touches[1]!.clientX;
+      const dy = e.touches[0]!.clientY - e.touches[1]!.clientY;
       cropPinchRef.current = { initialDist: Math.sqrt(dx * dx + dy * dy), initialScale: cropScale };
     } else {
-      cropDragRef.current = { startX: e.touches[0].clientX, startY: e.touches[0].clientY, offsetX: cropOffset.x, offsetY: cropOffset.y };
+      cropDragRef.current = { startX: e.touches[0]!.clientX, startY: e.touches[0]!.clientY, offsetX: cropOffset.x, offsetY: cropOffset.y };
     }
   };
 
@@ -186,14 +186,14 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
     if (!cropActive) return;
     e.stopPropagation();
     if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dx = e.touches[0]!.clientX - e.touches[1]!.clientX;
+      const dy = e.touches[0]!.clientY - e.touches[1]!.clientY;
       const dist = Math.sqrt(dx * dx + dy * dy);
       const newScale = Math.max(0.5, Math.min(5, cropPinchRef.current.initialScale * (dist / cropPinchRef.current.initialDist)));
       setCropScale(newScale);
     } else if (e.touches.length === 1) {
-      const dx = e.touches[0].clientX - cropDragRef.current.startX;
-      const dy = e.touches[0].clientY - cropDragRef.current.startY;
+      const dx = e.touches[0]!.clientX - cropDragRef.current.startX;
+      const dy = e.touches[0]!.clientY - cropDragRef.current.startY;
       setCropOffset({ x: cropDragRef.current.offsetX + dx, y: cropDragRef.current.offsetY + dy });
     }
   };
@@ -249,9 +249,9 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
     for (let i = 0; i < files.length; i++) {
       setUploadProgress(Math.round(((i) / files.length) * 100));
       const item = files[i];
-      const ext = item.file.name.split(".").pop();
+      const ext = item!.file.name.split(".").pop();
       const filePath = `${user.id}/${Date.now()}_${i}.${ext}`;
-      const { error: uploadErr } = await supabase.storage.from("story-media").upload(filePath, item.file);
+      const { error: uploadErr } = await supabase.storage.from("story-media").upload(filePath, item!.file);
       if (uploadErr) {
         toast({ title: "Upload failed", description: uploadErr.message, variant: "destructive" });
         setUploading(false);
@@ -263,7 +263,7 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
       const storyData: any = {
         user_id: user.id,
         media_url: publicUrl,
-        media_type: item.mediaType,
+        media_type: item!.mediaType,
         caption: i === 0 ? caption : "",
         location: i === 0 ? location : "",
         text_overlay: i === 0 ? textOverlay : "",
@@ -323,7 +323,7 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
       <DialogContent className="fixed inset-0 max-w-none w-full h-full m-0 p-0 rounded-none border-none bg-black translate-x-0 translate-y-0 data-[state=open]:slide-in-from-bottom-4 data-[state=closed]:slide-out-to-bottom-4">
         <div className="flex flex-col h-full">
           {/* Top bar */}
-          <div className="flex items-center justify-between px-4 py-3 z-20 bg-black/60 backdrop-blur-sm">
+          <div className="flex items-center justify-between px-4 py-3 z-20 bg-black/60 backdrop-blur-xs">
             <button onClick={handleClose} className="text-white p-1">
               <X className="h-6 w-6" />
             </button>
@@ -460,7 +460,7 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
                 {showPreview && (
                   <div className="absolute inset-0 z-50 pointer-events-none">
                     <div className="absolute top-16 left-4 right-4 flex items-center justify-center">
-                      <span className="bg-black/60 text-white text-xs font-bold px-4 py-2 rounded-full backdrop-blur-sm">
+                      <span className="bg-black/60 text-white text-xs font-bold px-4 py-2 rounded-full backdrop-blur-xs">
                         📱 Preview — This is how your story will look
                       </span>
                     </div>
@@ -522,7 +522,7 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
                 )}
 
                 {activeTool === "sticker" && (
-                  <div className="absolute bottom-4 inset-x-4 z-40 flex flex-wrap gap-2 justify-center bg-black/60 backdrop-blur-sm rounded-2xl p-3 max-h-40 overflow-y-auto">
+                  <div className="absolute bottom-4 inset-x-4 z-40 flex flex-wrap gap-2 justify-center bg-black/60 backdrop-blur-xs rounded-2xl p-3 max-h-40 overflow-y-auto">
                     {EMOJI_LIST.map((e) => (
                       <button
                         key={e}
@@ -554,7 +554,7 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
                 {activeTool === "draw" && (
                   <div className="absolute bottom-4 inset-x-4 z-40 space-y-2">
                     {/* Color + size */}
-                    <div className="flex items-center gap-2 justify-center bg-black/60 backdrop-blur-sm rounded-full px-4 py-2">
+                    <div className="flex items-center gap-2 justify-center bg-black/60 backdrop-blur-xs rounded-full px-4 py-2">
                       {COLORS.slice(0, 8).map(c => (
                         <button
                           key={c}
@@ -621,7 +621,7 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
 
           {/* Bottom: thumbnail strip + caption */}
           {hasFiles && (
-            <div className="bg-black/80 backdrop-blur-sm border-t border-white/10">
+            <div className="bg-black/80 backdrop-blur-xs border-t border-white/10">
               {/* Thumbnails */}
               <div className="flex items-center gap-2 px-4 py-2 overflow-x-auto">
                 {files.map((item, i) => (
@@ -635,7 +635,7 @@ const CreateStoryModal = ({ open, onOpenChange, onStoryCreated, pets }: CreateSt
                     ) : (
                       <img src={item.preview} alt="" className="h-full w-full object-cover" />
                     )}
-                    <span className="absolute top-0.5 left-0.5 bg-black/70 text-white text-[8px] font-bold rounded px-1">{i + 1}</span>
+                    <span className="absolute top-0.5 left-0.5 bg-black/70 text-white text-[8px] font-bold rounded-sm px-1">{i + 1}</span>
                   </button>
                 ))}
                 <button

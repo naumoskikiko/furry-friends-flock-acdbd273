@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import AppLayout from "@/components/AppLayout";
 import { useAuth } from "@/contexts/AuthContext";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
@@ -72,7 +72,7 @@ const SettingsPage = () => {
   return (
     <AppLayout>
       <div className="mx-auto max-w-lg min-h-screen">
-        <div className="sticky top-0 z-10 flex items-center gap-3 bg-background/95 backdrop-blur-sm px-4 py-3 border-b border-border">
+        <div className="sticky top-0 z-10 flex items-center gap-3 bg-background/95 backdrop-blur-xs px-4 py-3 border-b border-border">
           <button onClick={handleBack} className="rounded-full p-1.5 hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>

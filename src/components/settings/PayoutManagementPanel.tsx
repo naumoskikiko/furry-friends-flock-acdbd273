@@ -217,7 +217,7 @@ const DetailRow = ({ label, value, onCopy }: { label: string; value: string; onC
     <div className="flex items-center gap-1">
       <span className="font-medium">{value}</span>
       {onCopy && (
-        <button onClick={onCopy} className="p-0.5 rounded hover:bg-secondary">
+        <button onClick={onCopy} className="p-0.5 rounded-sm hover:bg-secondary">
           <Copy className="h-3 w-3 text-muted-foreground" />
         </button>
       )}

@@ -188,7 +188,7 @@ const CrashReportsPanel = () => {
         </div>
         <Tabs value={sourceFilter} onValueChange={(v) => setSourceFilter(v as SourceFilter)}>
           <TabsList className="w-full justify-start overflow-x-auto">
-            <TabsTrigger value="all">All ({sourceCounts.all ?? 0})</TabsTrigger>
+            <TabsTrigger value="all">All ({sourceCounts["all"] ?? 0})</TabsTrigger>
             <TabsTrigger value="react-error-boundary">
               Boundary ({sourceCounts["react-error-boundary"] ?? 0})
             </TabsTrigger>
@@ -198,7 +198,7 @@ const CrashReportsPanel = () => {
             <TabsTrigger value="unhandled-rejection">
               Promise ({sourceCounts["unhandled-rejection"] ?? 0})
             </TabsTrigger>
-            <TabsTrigger value="manual">Manual ({sourceCounts.manual ?? 0})</TabsTrigger>
+            <TabsTrigger value="manual">Manual ({sourceCounts["manual"] ?? 0})</TabsTrigger>
           </TabsList>
         </Tabs>
       </div>
@@ -234,7 +234,7 @@ const CrashReportsPanel = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                      <span className="rounded-sm bg-secondary px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
                         {SOURCE_LABEL[r.source] ?? r.source}
                       </span>
                       {r.area && (

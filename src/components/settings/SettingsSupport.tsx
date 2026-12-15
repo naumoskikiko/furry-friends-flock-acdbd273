@@ -118,7 +118,7 @@ const SettingsSupport = () => {
         >
           v{APP_VERSION} · {APP_BUILD_ID}
           {APP_BUILD_MODE !== "production" && (
-            <span className="ml-2 rounded bg-primary/15 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-primary">
+            <span className="ml-2 rounded-sm bg-primary/15 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-primary">
               {APP_BUILD_MODE}
             </span>
           )}

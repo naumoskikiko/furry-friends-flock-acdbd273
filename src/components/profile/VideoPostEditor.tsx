@@ -364,7 +364,7 @@ const VideoPostEditor = ({ videoFile, onClose, onDone }: VideoPostEditorProps) =
 
               {/* Trim frame */}
               <div
-                className="absolute top-0 h-full border-2 border-primary rounded"
+                className="absolute top-0 h-full border-2 border-primary rounded-sm"
                 style={{
                   left: `${(trimStart / duration) * 100}%`,
                   width: `${((trimEnd - trimStart) / duration) * 100}%`,
@@ -534,7 +534,7 @@ const VideoPostEditor = ({ videoFile, onClose, onDone }: VideoPostEditorProps) =
             <div className="flex items-center justify-between text-sm">
               <span className="text-muted-foreground">Cover</span>
               {coverPreview && (
-                <img src={coverPreview} alt="" className="w-10 h-10 rounded object-cover" />
+                <img src={coverPreview} alt="" className="w-10 h-10 rounded-sm object-cover" />
               )}
             </div>
 

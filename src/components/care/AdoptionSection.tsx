@@ -5,7 +5,7 @@ import { useAdoptionListings, type AdoptionListing } from "@/hooks/useCare";
 import { animalTypes } from "@/data/petBreeds";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useAuth } from "@/contexts/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { getOrCreateConversation } from "@/hooks/useMessages";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -99,9 +99,9 @@ const AdoptionSection = ({ onClose }: Props) => {
           {/* Image */}
           {listing.images && listing.images.length > 0 ? (
             <div className="relative h-72">
-              <img src={listing.images[0].image_url} alt={listing.name} className="w-full h-full object-cover" />
+              <img src={listing.images[0]!.image_url} alt={listing.name} className="w-full h-full object-cover" />
               <button onClick={() => setSelectedListing(null)}
-                className="absolute top-4 left-4 rounded-full bg-background/80 backdrop-blur-sm p-2">
+                className="absolute top-4 left-4 rounded-full bg-background/80 backdrop-blur-xs p-2">
                 <ChevronLeft className="h-5 w-5" />
               </button>
               {isAdopted && (
@@ -111,7 +111,7 @@ const AdoptionSection = ({ onClose }: Props) => {
               )}
             </div>
           ) : (
-            <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
+            <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-xs border-b border-border px-4 py-3 flex items-center gap-3">
               <button onClick={() => setSelectedListing(null)} className="rounded-full p-1.5 hover:bg-secondary">
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -245,7 +245,7 @@ const AdoptionSection = ({ onClose }: Props) => {
                   value={requestName}
                   onChange={(e) => setRequestName(e.target.value)}
                   placeholder="Full name"
-                  className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-primary/30"
                 />
               </div>
               <div>
@@ -255,7 +255,7 @@ const AdoptionSection = ({ onClose }: Props) => {
                   onChange={(e) => setRequestMessage(e.target.value)}
                   placeholder="Tell the shelter why you'd be a great match..."
                   rows={3}
-                  className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none resize-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-hidden resize-none focus:ring-2 focus:ring-primary/30"
                 />
               </div>
               <button
@@ -278,7 +278,7 @@ const AdoptionSection = ({ onClose }: Props) => {
     <div className="fixed inset-0 z-50 bg-background overflow-y-auto">
       <div className="mx-auto max-w-lg min-h-screen">
         {/* Header */}
-        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
+        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-xs border-b border-border px-4 py-3 flex items-center gap-3">
           <button onClick={onClose} className="rounded-full p-1.5 hover:bg-secondary">
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -291,7 +291,7 @@ const AdoptionSection = ({ onClose }: Props) => {
             <Search className="h-4 w-4 text-muted-foreground" />
             <input value={searchInput} onChange={(e) => handleSearch(e.target.value)}
               placeholder="Search by name, breed..."
-              className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground" />
+              className="flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground" />
           </div>
         </div>
 
@@ -337,7 +337,7 @@ const AdoptionSection = ({ onClose }: Props) => {
                       )}
                       <div className="h-32 bg-secondary flex items-center justify-center">
                         {listing.images && listing.images.length > 0 ? (
-                          <img src={listing.images[0].image_url} alt={listing.name} className="w-full h-full object-cover" loading="lazy" />
+                          <img src={listing.images[0]!.image_url} alt={listing.name} className="w-full h-full object-cover" loading="lazy" />
                         ) : (
                           <span className="text-4xl">{emoji}</span>
                         )}

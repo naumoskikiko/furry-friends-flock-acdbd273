@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
@@ -47,7 +47,7 @@ const AuthPage = () => {
         apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
       };
       if (currentSession?.access_token) {
-        headers.Authorization = `Bearer ${currentSession.access_token}`;
+        headers["Authorization"] = `Bearer ${currentSession.access_token}`;
       }
       const res = await fetch(
         `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/totp`,
